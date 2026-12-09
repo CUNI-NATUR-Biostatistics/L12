@@ -891,7 +891,32 @@ Implementation (2026-12-09):
 - `data/ochmet_duby.csv` copied byte for byte from L11 `main` (SHA-256 `a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1`, the value pinned in the L11 README); its section in `data/README.md` replaces the Galápagos section; `data/druhy_galapagy.csv` and the three `l10-*.png` removed.
 - `R/render_pollslive_assets.R` refits the two L11 models from the copy, stops unless every number used in the questions, explanations and alt texts is reproduced (counts 919, 58, 17, 12, 5, 1, 1, 2; thickest stem 48 cm; probabilities and intervals; multiplier 1,163 and 1,139–1,188), and draws `l11-pocet-keru-ochmetu.png`, `l11-pravdepodobnost-napadeni.png` and `l11-nasobek-poissonova-modelu.png`. The console image prints R's default output, identical to the L11 slide. `R/verify_pollslive_assets.R` pins the three hashes.
 
-Checked: `Rscript R/render_pollslive_assets.R` (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0, `node pollslive/validate.mjs` passes, `Rscript R/render_presentation.R` offline exit 0 (71 slides, the same 13 warnings), slides 3–6 checked by eye in screenshots. Not done: the synchronised render, which needs the quiz inputs committed and pushed; the independent review of the quiz; activation in `_pollslive` after the merge.
+Checked at the first build: `Rscript R/render_pollslive_assets.R` (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0, `node pollslive/validate.mjs` passes, `Rscript R/render_presentation.R` offline exit 0 (71 slides, the same 13 warnings), slides 3–6 checked by eye in screenshots. The first synchronised render followed on 2026-12-09 from source SHA `3e3a254` (PollsLive poll created; `generated/receipt.json`: published, voting closed, results not public). The independent review and the batch of fixes that followed are recorded below; the questions in "Exact questions" are the text after that batch.
+
+### Independent review of the quiz and batch of fixes (2026-12-09)
+
+A separate read-only `vision-corrector` subagent reviewed the quiz block (slides 3–6, `quiz.json`, the three images, the asset and verification scripts, the data section) at head `3e3a254`. It recomputed every number from the CSV, confirmed that each question reads an artefact taught in L11, and confirmed the answer balance. No high findings; three medium and six low. The authoring assistant checked each finding against the files and a recomputation from the data (50 cm gives 82,8 %, 60 cm gives 96,3 %, the logistic curve is steepest at 40,6 cm, 12 stems have 40 cm or more); all held.
+
+- M1: the Q3 image title "Násobek očekávaného počtu ochmetů" gave the answer away.
+- M2: Q2 option B (50 cm, about 80 %) was numerically what the model returns (82,8 %), only 2 cm beyond the thickest stem, and the 48 cm limit was not in the evidence.
+- M3: the evidence images were small on the slide, and the Q3 console text was not readable at projector distance.
+- L1: Q2 option D ("u tlustších kmenů víc než u tenkých") over-generalised; above about 41 cm the increments shrink again.
+- L2: the derived numbers in the explanations (11 and 33 percentage points, 4,8krát and 3,3krát, 16 %) were not asserted by the asset script.
+- L3: the correct Q3 option was 40 characters longer than the others.
+- L4: the ellipsis in Q1 option A wrapped alone onto a third line; minor wording points.
+- L5: the Q1 alt text left out the counts for 1–7 shrubs.
+- L6: this record still said the sync render was not done; `_pollslive/pollslive/course-map-2026-27.md` still describes the pre-swap L11/L12 rows (outside this repository, to fix separately).
+
+Ondřej Mottl approved the batch on 2026-12-09 („Approved as written, apply the batch“). Applied:
+
+- Q3 image: neutral title "Výstup Poissonova modelu" (no model call; the stem already names the model), console output in one column, larger text.
+- Q2 option B: „Kmen o průměru 60 cm bude napaden téměř jistě, protože křivka dál stoupá.“ (option ID `sedesat-cm-temer-jiste`); end of the explanation: „…a za nejtlustší kmen v datech (48 cm) model spolehlivě nepředpovídá.“
+- Q2 option D: „Stejných 10 cm navíc zvýší pravděpodobnost napadení mezi 30 a 40 cm víc než mezi 20 a 30 cm.“
+- Q3 option B: „Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu.“ („stejně u tenkého i tlustého kmene“ stays in the explanation).
+- Wide, low image canvases (10,5 × 3,4 in, 160 dpi), so the shared quiz CSS (maximum height 235 px) shows them larger; larger text in all three images; Q1 alt text with all counts; non-breaking space before „…“ in Q1 option A.
+- `R/render_pollslive_assets.R` also stops unless the explanation numbers hold: increments 11 and 33 percentage points, table ratios 4,8 and 3,3, multiplier 16 %, model probability above 95 % at 60 cm, and the thickest stem below 60 cm.
+
+The key stays A–D–B. Checked after the batch: the asset script (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0 with the new hashes (also in the `quiz.json` provenance), `node pollslive/validate.mjs` passes, offline render exit 0, slides 4–6 checked by eye in screenshots. The Q3 console text now reads at slide size; its size is limited by the shared 235 px evidence height, not by the image. Not done yet: the re-sync (needs the changed inputs pushed) and the visual check of the PDF after it.
 
 ### Integration map
 
@@ -908,7 +933,7 @@ Each question reads an artefact that the GLM lecture showed. Values are from the
 #### 1. Which model for the number of mistletoe shrubs? (correct A)
 
 - Evidence: the L11 bar chart "Počet kmenů podle počtu keřů ochmetu na kmeni" (919 stems with 0 shrubs, then 58, 17, 12, 5, 1, 1, 2 stems with 1–7 shrubs), as on the L11 slide "Na většině kmenů neroste žádný ochmet".
-- Alt text: „Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: nejvyšší sloupec u nuly (919 kmenů), dál rychle klesající sloupce od jednoho do sedmi keřů.“
+- Alt text: „Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: 919 kmenů bez ochmetu a 58, 17, 12, 5, 1, 1 a 2 kmeny s jedním až sedmi keři.“
 - Stem: „Graf ukazuje, kolik kmenů dubu nese 0, 1, 2, … keřů ochmetu. Jaký model zvolíte pro počet keřů na kmeni podle průměru kmene?“
 - A ✓ „Poissonův model, `glm(..., family = poisson)`: počet nabývá jen hodnot 0, 1, 2, …“
 - B „Lineární model `lm()`: počet keřů je číslo, takže stačí přímka.“ (count treated as a measurement)
@@ -922,10 +947,10 @@ Each question reads an artefact that the GLM lecture showed. Values are from the
 - Alt text: „Tabulka se třemi řádky: průměr kmene 20, 30 a 40 cm, predikovaná pravděpodobnost napadení 3,0 %, 14,4 % a 47,3 % a 95% intervaly spolehlivosti 1,8–4,3 %, 11,6–17,1 % a 35,7–59,0 %.“
 - Stem: „Logistický model předpověděl pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne?“
 - A „Každých 10 cm průměru zvýší pravděpodobnost napadení o stejný počet procentních bodů.“ (straight-line reading)
-- B „Kmen o průměru 50 cm bude napaden asi s pravděpodobností 80 %, protože křivka dál stoupá.“ (extrapolation beyond the thickest stem, 48 cm)
+- B „Kmen o průměru 60 cm bude napaden téměř jistě, protože křivka dál stoupá.“ (extrapolation beyond the thickest stem, 48 cm, as on the L11 extrapolation slide)
 - C „Každých 10 cm průměru vynásobí pravděpodobnost napadení stejným číslem.“ (Poisson multiplier carried over to probabilities)
-- D ✓ „Stejných 10 cm navíc zvýší pravděpodobnost napadení u tlustších kmenů víc než u tenkých.“
-- Explanation: „Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model předpovídat nemá.“
+- D ✓ „Stejných 10 cm navíc zvýší pravděpodobnost napadení mezi 30 a 40 cm víc než mezi 20 a 30 cm.“
+- Explanation: „Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model spolehlivě nepředpovídá.“
 
 #### 3. Reading `exp()` of a Poisson coefficient (correct B)
 
@@ -933,7 +958,7 @@ Each question reads an artefact that the GLM lecture showed. Values are from the
 - Alt text: „Výstup R: exp(coef) Poissonova modelu počtu keřů ochmetu podle průměru kmene, v řádku dbh_cm 1,163; exp(confint) v řádku dbh_cm od 1,139 do 1,188.“
 - Stem: „Výstup Poissonova modelu počtu keřů ochmetu podle průměru kmene (`dbh_cm`, v cm). Co znamená hodnota 1,163 v řádku `dbh_cm`?“
 - A „Na kmeni tlustším o 1 cm roste v průměru o 1,163 keře ochmetu víc.“ (additive reading)
-- B ✓ „Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu, u tenkého i u tlustého kmene.“
+- B ✓ „Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu.“
 - C „Kmen tlustší o 1 cm bude napaden s pravděpodobností o 16 % vyšší.“ (count model read as a probability)
 - D „Na kmeni o průměru 1 cm čekáme 1,163 keře ochmetu.“ (row read as a prediction at 1 cm)
 - Explanation: „`exp(sklon)` je násobek očekávaného počtu: každý centimetr navíc znásobí očekávaný počet asi 1,163krát, tedy o 16 %, a to stejně u tenkého i tlustého kmene. S 95% spolehlivostí leží násobek mezi 1,139 a 1,188.“
@@ -973,7 +998,7 @@ Slide numbers of the deck as built (2026-12-09, 71 slides).
 - Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above)
 - Human review completed: [ ]
 - Credible findings resolved: [ ]
-- Presentation rendered and checked: [ ] (offline render exit 0 with 71 slides and the GLM quiz on 2026-12-09; the sync render needs the quiz inputs pushed)
+- Presentation rendered and checked: [ ] (offline render exit 0 with 71 slides and the revised GLM quiz on 2026-12-09; first sync render done from `3e3a254`, re-sync after the review batch needs the changed inputs pushed, then a visual check of the PDF)
 - Reviewer decision:
 
 ## Decision
