@@ -1,5 +1,5 @@
 #----------------------------------------------------------#
-# Verify approved local evidence for the L11 retrieval quiz
+# Verify approved local evidence for the L12 retrieval quiz
 #----------------------------------------------------------#
 
 here::i_am("R/verify_pollslive_assets.R")
@@ -10,12 +10,12 @@ here::i_am("R/verify_pollslive_assets.R")
 # local PollsLive preparation verifies the approved bytes instead.
 approved_assets <-
   c(
-    "l10-koeficienty-mocninneho-vztahu.png" =
-      "eca43a7aafe160d593d227628a7d47bbd473b80d238766efa72efc04d8192758",
-    "l10-hmotnost-savcu-kg-krabicovy-graf.png" =
-      "b06bf5c994eb2540071db6e1e7f36740ab77083d3c0f81318733eee171907161",
-    "l10-diagnostika-mocninneho-vztahu.png" =
-      "e46f371718d1940422d2b1561e2c51139c4bf0a027c657dd72dee6a9c77b870c"
+    "l11-pocet-keru-ochmetu.png" =
+      "486ccad1d023981af3313a5cd1414e91da43f32706c40590769b2b14a72d7ae1",
+    "l11-pravdepodobnost-napadeni.png" =
+      "3012cbe000862a88450753741158563f65d53d38329c09572ab7bdd1208de17b",
+    "l11-nasobek-poissonova-modelu.png" =
+      "d6a0bf70d8b6a9d52e2fc3aa17b1cee0b0afbb10cffbddce8a8133deaf7f5da4"
   )
 
 asset_paths <-

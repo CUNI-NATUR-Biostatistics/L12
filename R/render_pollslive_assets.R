@@ -1,24 +1,28 @@
 #----------------------------------------------------------#
 #
 #
-#                         L11
+#                         L12
 #
-#      Render PollsLive evidence assets (retrieves L10)
+#      Render PollsLive evidence assets (retrieves L11)
 #
+#
+#                       O. Mottl
+#                         2026
 #
 #----------------------------------------------------------#
 
-# The three evidence images reproduce familiar L10 displays. Two come from
-# the approved L10 teaching data (Galapagos islands, faraway::galamiss, GPL;
-# Johnson & Raven 1973). L11 keeps an unchanged copy in
-# data/druhy_galapagy.csv. The copy is verified by a line-ending-independent
+# The three evidence images reproduce displays from the L11 lecture on
+# generalised linear models: the bar chart of mistletoe shrubs per stem, the
+# table of predicted infection probabilities for three stem diameters and the
+# exp() output of the Poisson model. They come from the L11 teaching data
+# (Matula et al. 2015, Dryad, CC0); L12 keeps an unchanged copy in
+# data/ochmet_duby.csv. The copy is verified by a line-ending-independent
 # SHA-256 so that the check behaves the same on Windows and Linux checkouts.
-# The mammal box plot uses ggplot2::msleep (Savage & West 2007) directly.
 
 here::i_am("R/render_pollslive_assets.R")
 
 source_path <-
-  here::here("data", "druhy_galapagy.csv")
+  here::here("data", "ochmet_duby.csv")
 
 output_dir <-
   here::here("pollslive", "assets")
@@ -33,10 +37,10 @@ set.seed(seed_kurz)
 # 1. Verify the source -----
 #----------------------------------------------------------#
 
-# Same content as L10 data/druhy_galapagy.csv (raw file SHA-256
-# a60499f4070e59dfe729035bdb2d14fb84ca6c2db5fee3694ceca1ce84c98fb2)
+# Same content as L11 data/ochmet_duby.csv (raw file SHA-256
+# a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1)
 expected_source_hash <-
-  "c4b0cf72c00a91b4684425243d1ebcf47f9c958ce64c67f8fe4b92891fee346c"
+  "a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1"
 
 text_source <-
   readLines(
@@ -44,7 +48,8 @@ text_source <-
     warn = FALSE,
     encoding = "UTF-8"
   ) |>
-  stringr::str_c(collapse = "\n")
+  stringr::str_c(collapse = "\n") |>
+  stringr::str_c("\n")
 
 hash_source <-
   digest::digest(
@@ -57,56 +62,94 @@ if (
   !identical(hash_source, expected_source_hash)
 ) {
   stop(
-    "data/druhy_galapagy.csv does not match the pinned L10 source ",
+    "data/ochmet_duby.csv does not match the pinned L11 source ",
     "(normalised SHA-256 ", hash_source, ")."
   )
 }
 
 #----------------------------------------------------------#
-# 2. Rebuild the L10 power-law model and the mammal data -----
+# 2. Rebuild the two L11 models -----
 #----------------------------------------------------------#
 
-data_ostrovy <-
+data_ochmet <-
   readr::read_csv(
     file = source_path,
     show_col_types = FALSE
   )
 
-mod_mocninny <-
-  stats::lm(
-    formula = log(pocet_druhu) ~ log(plocha_km2),
-    data = data_ostrovy
+mod_napaden <-
+  stats::glm(
+    formula = napaden ~ dbh_cm,
+    family = stats::binomial,
+    data = data_ochmet
   )
 
-data_koeficienty <-
-  stats::confint(object = mod_mocninny, level = 0.95) |>
-  tibble::as_tibble(rownames = "clen") |>
-  dplyr::mutate(
-    odhad = stats::coef(object = mod_mocninny)
-  ) |>
-  dplyr::rename(
-    dolni = `2.5 %`,
-    horni = `97.5 %`
+mod_pocet <-
+  stats::glm(
+    formula = pocet_ochmetu ~ dbh_cm,
+    family = stats::poisson,
+    data = data_ochmet
   )
 
-data_savci <-
-  ggplot2::msleep |>
-  dplyr::select(hmotnost_kg = bodywt)
+data_cetnosti <-
+  data_ochmet |>
+  dplyr::count(pocet_ochmetu, name = "pocet_kmenu")
 
-# Numbers the quiz text and the alt texts rely on
-data_sklon <-
-  data_koeficienty |>
-  dplyr::filter(clen == "log(plocha_km2)")
+vec_dbh_predikce <-
+  c(20, 30, 40)
 
+predikce_napaden <-
+  stats::predict(
+    object = mod_napaden,
+    newdata = data.frame(dbh_cm = vec_dbh_predikce),
+    type = "response",
+    se.fit = TRUE
+  )
+
+data_predikce <-
+  tibble::tibble(
+    dbh_cm = vec_dbh_predikce,
+    pravdepodobnost = unname(predikce_napaden[["fit"]]),
+    dolni = unname(
+      predikce_napaden[["fit"]] - 1.96 * predikce_napaden[["se.fit"]]
+    ),
+    horni = unname(
+      predikce_napaden[["fit"]] + 1.96 * predikce_napaden[["se.fit"]]
+    )
+  )
+
+vec_nasobek <-
+  exp(stats::coef(object = mod_pocet))
+
+mat_nasobek_interval <-
+  exp(stats::confint(object = mod_pocet))
+
+# Numbers the quiz text, explanations and alt texts rely on
 stopifnot(
-  base::nrow(data_ostrovy) == 30L,
-  base::nrow(data_savci) == 83L,
-  base::round(dplyr::pull(data_sklon, odhad), 3) == 0.389,
-  base::round(dplyr::pull(data_sklon, dolni), 2) == 0.30,
-  base::round(dplyr::pull(data_sklon, horni), 2) == 0.47,
-  base::length(
-    grDevices::boxplot.stats(dplyr::pull(data_savci, hmotnost_kg))[["out"]]
-  ) == 11L
+  base::nrow(data_ochmet) == 1015L,
+  identical(
+    as.integer(dplyr::pull(data_cetnosti, pocet_ochmetu)),
+    0:7
+  ),
+  identical(
+    as.integer(dplyr::pull(data_cetnosti, pocet_kmenu)),
+    c(919L, 58L, 17L, 12L, 5L, 1L, 1L, 2L)
+  ),
+  base::max(dplyr::pull(data_ochmet, dbh_cm)) == 48,
+  isTRUE(all.equal(
+    base::round(100 * dplyr::pull(data_predikce, pravdepodobnost), 1),
+    c(3.0, 14.4, 47.3)
+  )),
+  isTRUE(all.equal(
+    base::round(100 * dplyr::pull(data_predikce, dolni), 1),
+    c(1.8, 11.6, 35.7)
+  )),
+  isTRUE(all.equal(
+    base::round(100 * dplyr::pull(data_predikce, horni), 1),
+    c(4.3, 17.1, 59.0)
+  )),
+  base::round(vec_nasobek[["dbh_cm"]], 3) == 1.163,
+  base::round(mat_nasobek_interval["dbh_cm", ], 3) == c(1.139, 1.188)
 )
 
 #----------------------------------------------------------#
@@ -173,269 +216,174 @@ format_cz <- function(x, digits) {
 }
 
 #----------------------------------------------------------#
-# 4. Q1: coefficient table of the power-law model -----
+# 4. Q1: mistletoe shrubs per stem -----
 #----------------------------------------------------------#
 
-# The L10 slide also shows the worked 2^0,389 result; it is left out here
-# because the quiz asks students to do that calculation themselves.
-vec_clenu <-
-  c("intercept", "log(plocha)")
-
-data_q1_bunky <-
-  tibble::tibble(
-    radek = rep(1:2, times = 2),
-    sloupec = rep(1:2, each = 2),
-    hodnota = c(
-      format_cz(dplyr::pull(data_koeficienty, odhad), 3),
-      stringr::str_c(
-        format_cz(dplyr::pull(data_koeficienty, dolni), 2),
-        " až ",
-        format_cz(dplyr::pull(data_koeficienty, horni), 2)
-      )
-    )
-  )
-
-vec_q1_x <-
-  c(0.62, 0.98)
-
+# Reproduces the L11 slide "Na vetsine kmenu neroste zadny ochmet": one bar per
+# number of shrubs, the number of stems written above each bar
 graf_q1 <-
-  ggplot2::ggplot() +
-  ggplot2::scale_x_continuous(limits = c(-0.02, 1.02)) +
-  ggplot2::scale_y_continuous(limits = c(0.5, 3.5)) +
-  ggplot2::labs(
-    title = "Koeficienty modelu Mocninný vztah",
-    subtitle = "log(pocet_druhu) ~ log(plocha_km2) · 30 ostrovů Galapág"
+  ggplot2::ggplot(
+    data = data_cetnosti,
+    mapping = ggplot2::aes(
+      x = factor(pocet_ochmetu),
+      y = pocet_kmenu
+    )
   ) +
-  theme_table +
-  ggplot2::annotate(
-    geom = "text",
-    x = c(0.02, vec_q1_x),
-    y = 3.1,
-    label = c("Člen", "Odhad", "95% interval"),
-    hjust = c(0, 1, 1),
-    size = 7,
-    colour = cols[["grey"]]
-  ) +
-  ggplot2::annotate(
-    geom = "text",
-    x = 0.02,
-    y = 2:1,
-    label = vec_clenu,
-    hjust = 0,
-    size = 9,
-    colour = cols[["graphite"]],
-    fontface = "bold"
+  ggplot2::geom_col(
+    fill = cols[["grey"]],
+    width = 0.7
   ) +
   ggplot2::geom_text(
-    data = data_q1_bunky,
-    mapping = ggplot2::aes(
-      x = vec_q1_x[sloupec],
-      y = 3 - radek,
-      label = hodnota
-    ),
-    hjust = 1,
-    size = 9,
-    colour = cols[["indigo"]]
+    mapping = ggplot2::aes(label = format_cz(pocet_kmenu, 0)),
+    vjust = -0.4,
+    size = 6,
+    colour = cols[["graphite"]]
+  ) +
+  ggplot2::scale_y_continuous(
+    expand = ggplot2::expansion(mult = c(0, 0.1)),
+    labels = function(x) format_cz(x, 0)
+  ) +
+  ggplot2::labs(
+    title = "Kolik ke\u0159\u016f ochmetu roste na kmeni?",
+    subtitle = "1 015 kmen\u016f dubu zimn\u00edho, Podyj\u00ed",
+    x = "Po\u010det ke\u0159\u016f ochmetu na kmeni",
+    y = "Po\u010det kmen\u016f"
+  ) +
+  theme_quiz +
+  ggplot2::theme(
+    panel.grid.major.x = ggplot2::element_blank()
   )
 
 save_quiz_plot(
   plot = graf_q1,
-  filename = "l10-koeficienty-mocninneho-vztahu.png"
+  filename = "l11-pocet-keru-ochmetu.png"
 )
 
 #----------------------------------------------------------#
-# 5. Q2: mammal body mass in kilograms -----
+# 5. Q2: predicted probabilities of infection -----
 #----------------------------------------------------------#
 
-# Reproduces the single vertical box plot of the L10 skripta (base R
-# boxplot() of ggplot2::msleep$bodywt in kilograms). The box and whiskers are
-# drawn from grDevices::boxplot.stats(), the same rule as boxplot(), so that
-# exactly the 11 species named in the quiz stem are flagged. The logarithmic
-# box plot is left out because it would answer the question.
-list_q2_stats <-
-  grDevices::boxplot.stats(x = dplyr::pull(data_savci, hmotnost_kg))
+# Same values and format as the L11 table "Predikovana pravdepodobnost
+# napadeni pro tri prumery kmene"
+format_procenta <- function(x) {
+  res_formatted <-
+    stringr::str_c(format_cz(100 * x, 1), " %")
 
-data_q2_box <-
-  tibble::tibble(
-    x = 1,
-    ymin = list_q2_stats[["stats"]][1],
-    lower = list_q2_stats[["stats"]][2],
-    middle = list_q2_stats[["stats"]][3],
-    upper = list_q2_stats[["stats"]][4],
-    ymax = list_q2_stats[["stats"]][5]
+  return(res_formatted)
+}
+
+data_q2_bunky <-
+  data_predikce |>
+  dplyr::mutate(
+    radek = dplyr::row_number(),
+    prumer = stringr::str_c(dbh_cm, " cm"),
+    pravdepodobnost = format_procenta(pravdepodobnost),
+    interval = stringr::str_c(
+      format_procenta(dolni),
+      " a\u017e ",
+      format_procenta(horni)
+    )
+  ) |>
+  dplyr::select(radek, prumer, pravdepodobnost, interval) |>
+  tidyr::pivot_longer(
+    cols = c(prumer, pravdepodobnost, interval),
+    names_to = "sloupec",
+    values_to = "hodnota"
+  ) |>
+  dplyr::mutate(
+    x = dplyr::case_when(
+      sloupec == "prumer" ~ 0.14,
+      sloupec == "pravdepodobnost" ~ 0.52,
+      .default = 0.98
+    )
   )
-
-data_q2_odlehle <-
-  tibble::tibble(
-    x = 1,
-    hmotnost_kg = list_q2_stats[["out"]]
-  )
-
-stopifnot(
-  base::nrow(data_q2_odlehle) == 11L
-)
 
 graf_q2 <-
   ggplot2::ggplot() +
-  ggplot2::scale_x_continuous(limits = c(0.4, 1.6)) +
-  ggplot2::scale_y_continuous(
-    labels = function(x) format_cz(x, 0)
-  ) +
+  ggplot2::scale_x_continuous(limits = c(-0.02, 1.02)) +
+  ggplot2::scale_y_continuous(limits = c(0.4, 4.6)) +
   ggplot2::labs(
-    title = "Tělesná hmotnost 83 druhů savců",
-    y = "Tělesná hmotnost (kg)"
+    title = "Predikovan\u00e1 pravd\u011bpodobnost napaden\u00ed",
+    subtitle = "Logistick\u00fd model: glm(napaden ~ dbh_cm, family = binomial)"
   ) +
-  theme_quiz +
-  ggplot2::theme(
-    axis.text.x = ggplot2::element_blank(),
-    axis.title.x = ggplot2::element_blank(),
-    panel.grid.major.x = ggplot2::element_blank()
+  theme_table +
+  ggplot2::annotate(
+    geom = "text",
+    x = c(0.14, 0.52, 0.98),
+    y = 4.1,
+    label = c(
+      "Pr\u016fm\u011br kmene",
+      "Pravd\u011bpodobnost napaden\u00ed",
+      "95% interval spolehlivosti"
+    ),
+    hjust = 1,
+    size = 6,
+    colour = cols[["grey"]]
   ) +
-  ggplot2::geom_boxplot(
-    data = data_q2_box,
+  ggplot2::geom_text(
+    data = data_q2_bunky,
     mapping = ggplot2::aes(
       x = x,
-      ymin = ymin,
-      lower = lower,
-      middle = middle,
-      upper = upper,
-      ymax = ymax
+      y = 4 - radek,
+      label = hodnota
     ),
-    stat = "identity",
-    width = 0.5,
-    fill = cols[["parchment"]],
-    colour = cols[["graphite"]],
-    linewidth = 1
-  ) +
-  ggplot2::geom_point(
-    data = data_q2_odlehle,
-    mapping = ggplot2::aes(x = x, y = hmotnost_kg),
-    shape = 1,
-    size = 3.2,
-    stroke = 1,
-    colour = cols[["graphite"]]
+    hjust = 1,
+    size = 8.5,
+    colour = cols[["indigo"]]
   )
 
 save_quiz_plot(
   plot = graf_q2,
-  filename = "l10-hmotnost-savcu-kg-krabicovy-graf.png"
+  filename = "l11-pravdepodobnost-napadeni.png"
 )
 
 #----------------------------------------------------------#
-# 6. Q3: diagnostics of the power-law model -----
+# 6. Q3: exp() output of the Poisson model -----
 #----------------------------------------------------------#
 
-# Same three panels as vykreslit_diagnostiku() in the L10 presentation:
-# residuals vs fitted values, residual histogram and residual Q-Q plot
-data_diagnostika <-
-  tibble::tibble(
-    odhad = stats::fitted(object = mod_mocninny),
-    residuum = stats::residuals(object = mod_mocninny)
+# The console text is captured from the refitted model, so it shows exactly
+# what R prints for the two calls of the L11 slide "O kolik procent vic
+# ochmetu cekame na kmeni tlustsim o 1 cm?"
+vec_vystup <-
+  c(
+    "> exp(x = coef(object = mod_pocet))",
+    utils::capture.output(print(vec_nasobek)),
+    "> exp(x = confint(object = mod_pocet))",
+    utils::capture.output(print(mat_nasobek_interval))
   )
 
-theme_panel <-
-  theme_quiz +
-  ggplot2::theme(
-    plot.title = ggplot2::element_text(size = 18),
-    axis.title = ggplot2::element_text(size = 13),
-    axis.text = ggplot2::element_text(size = 12),
-    plot.background = ggplot2::element_blank()
-  )
-
-graf_q3_rv <-
-  ggplot2::ggplot(
-    data = data_diagnostika,
-    mapping = ggplot2::aes(x = odhad, y = residuum)
-  ) +
-  ggplot2::labs(
-    x = "Odhadnutá hodnota",
-    y = "Residuum (log)",
-    title = "Residua"
-  ) +
-  theme_panel +
-  ggplot2::geom_hline(
-    yintercept = 0,
-    linetype = "dashed",
-    colour = cols[["graphite"]]
-  ) +
-  ggplot2::geom_point(
-    colour = cols[["grey"]],
-    size = 2.6,
-    alpha = 0.85
-  )
-
-graf_q3_hist <-
-  ggplot2::ggplot(
-    data = data_diagnostika,
-    mapping = ggplot2::aes(x = residuum)
-  ) +
-  ggplot2::scale_y_continuous(
-    breaks = function(limity) unique(floor(pretty(limity))),
-    labels = function(x) format_cz(x, 0)
-  ) +
-  ggplot2::labs(
-    x = "Residuum (log)",
-    y = "Počet ostrovů",
-    title = "Histogram"
-  ) +
-  theme_panel +
-  ggplot2::geom_histogram(
-    bins = 12,
-    fill = cols[["grey"]],
-    colour = "white"
-  )
-
-graf_q3_qq <-
-  ggplot2::ggplot(
-    data = data_diagnostika,
-    mapping = ggplot2::aes(sample = residuum)
-  ) +
-  ggplot2::labs(
-    x = "Teoretický kvantil",
-    y = "Residuum (log)",
-    title = "Q–Q graf"
-  ) +
-  theme_panel +
-  ggplot2::stat_qq(
-    colour = cols[["grey"]],
-    size = 2.6
-  ) +
-  ggplot2::stat_qq_line(
-    colour = cols[["graphite"]],
-    linetype = "dashed",
-    linewidth = 1
-  )
-
-graf_q3_panely <-
-  cowplot::plot_grid(
-    graf_q3_rv,
-    graf_q3_hist,
-    graf_q3_qq,
-    nrow = 1
-  )
-
-graf_q3_titulek <-
-  cowplot::ggdraw() +
-  cowplot::draw_label(
-    label = "Diagnostika modelu Mocninný vztah",
-    x = 0.02,
-    hjust = 0,
-    fontface = "bold",
-    size = 22,
-    colour = cols[["indigo"]]
-  )
+vec_vystup_y <-
+  rev(seq_along(vec_vystup))
 
 graf_q3 <-
-  cowplot::plot_grid(
-    graf_q3_titulek,
-    graf_q3_panely,
-    ncol = 1,
-    rel_heights = c(0.12, 1)
+  ggplot2::ggplot() +
+  ggplot2::scale_x_continuous(limits = c(0, 1)) +
+  ggplot2::scale_y_continuous(
+    limits = c(0.3, length(vec_vystup) + 0.7)
+  ) +
+  ggplot2::labs(
+    title = "N\u00e1sobek o\u010dek\u00e1van\u00e9ho po\u010dtu ochmet\u016f",
+    subtitle = "Poisson\u016fv model: glm(pocet_ochmetu ~ dbh_cm, family = poisson)"
+  ) +
+  theme_table +
+  ggplot2::annotate(
+    geom = "text",
+    x = 0.03,
+    y = vec_vystup_y,
+    label = vec_vystup,
+    hjust = 0,
+    family = "mono",
+    size = 6.5,
+    colour = dplyr::if_else(
+      stringr::str_starts(vec_vystup, ">"),
+      cols[["indigo"]],
+      cols[["graphite"]]
+    )
   )
 
 save_quiz_plot(
   plot = graf_q3,
-  filename = "l10-diagnostika-mocninneho-vztahu.png"
+  filename = "l11-nasobek-poissonova-modelu.png"
 )
 
-message("Rendered three L11 PollsLive evidence assets (retrieving L10).")
+message("Rendered three L12 PollsLive evidence assets (retrieving L11).")

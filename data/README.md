@@ -27,8 +27,12 @@ Soubor `pie_crab.csv` je nezměněná kopie tabulky jednotlivých krabů z lekce
 
 SHA-256 souboru `pie_crab.csv`: `4ea1b496f05c409602b0657ca95505025c254a2f5595bfb7aa5f9fa4f85fb258`.
 
-## Galapágy z předchozí lekce
+## Ochmet na dubech z předchozí lekce
 
-Soubor `druhy_galapagy.csv` je nezměněná kopie výukové tabulky z lekce L10 (30 ostrovů Galapág; počet druhů rostlin a endemitů, plocha, nejvyšší bod a vzdálenosti). V této lekci slouží jen k obrázku s koeficienty modelu Mocninný vztah a s diagnostickými grafy v opakovacím kvízu o předchozí lekci. Údaje pocházejí z článku M. P. Johnson a P. H. Raven (1973): Species number and endemism: The Galapagos Archipelago revisited. *Science* 179: 893–895. Tabulka je převzata z datasetu `galamiss` v balíčku [`faraway`](https://cran.r-project.org/package=faraway) (J. Faraway), který je šířen pod licencí GPL. Reprodukovatelnou přípravu obsahuje skript `R/prepare_galapagos_data.R` v repozitáři L10. Obrázek s hmotnostmi savců používá přímo dataset `ggplot2::msleep` z balíčku `ggplot2` (Savage a West 2007; licence MIT), proto pro něj v tomto repozitáři není žádný soubor.
+Soubor `ochmet_duby.csv` je nezměněná kopie výukové tabulky z lekce o zobecněných lineárních modelech (L11): 1 015 kmenů dubu zimního (*Quercus petraea*) na trvalé ploše Nad Šobesem v Národním parku Podyjí, s průměrem kmene, napadením ochmetem evropským (*Loranthus europaeus*), počtem keřů ochmetu, vzdáleností k nejbližšímu napadenému kmeni a indexem konkurence. V této lekci slouží jen k obrázkům v opakovacím kvízu o předchozí lekci (sloupcový graf počtu keřů, predikované pravděpodobnosti napadení a výstup Poissonova modelu); popis sloupců je v `data/README.md` repozitáře L11.
 
-SHA-256 souboru `druhy_galapagy.csv`: `a60499f4070e59dfe729035bdb2d14fb84ca6c2db5fee3694ceca1ce84c98fb2`.
+Údaje pocházejí z článku R. Matula, M. Svátek, M. Pálková, D. Volařík a T. Vrška (2015): Mistletoe infection in an oak forest is influenced by competition and host size. *PLoS ONE* 10(5): e0127055, <https://doi.org/10.1371/journal.pone.0127055>. Data autoři zveřejnili v repozitáři Dryad (<https://doi.org/10.5061/dryad.vk283>) pod licencí [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Reprodukovatelnou přípravu obsahuje skript `R/prepare_mistletoe_data.R` v repozitáři L11.
+
+SHA-256 souboru `ochmet_duby.csv`: `a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1` (shodný s L11).
+
+Na tato převzatá data se nevztahuje licence původního výukového obsahu v kořenovém `LICENSE.md`. Data jsou volná (CC0); při dalším použití přesto prosím citujte původní článek a datový záznam.

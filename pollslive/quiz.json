@@ -2,96 +2,96 @@
   "$schema": "https://raw.githubusercontent.com/CUNI-NATUR-Biostatistics/_internal/main/pollslive/quiz.schema.json",
   "schemaVersion": 2,
   "academicYear": "2026-27",
-  "lesson": "L11",
-  "retrievesLesson": "L10",
-  "lectureDate": "2026-12-14",
-  "title": "L11 – Opakování předchozí lekce – 2026/27",
+  "lesson": "L12",
+  "retrievesLesson": "L11",
+  "lectureDate": "2027-01-04",
+  "title": "L12 – Opakování předchozí lekce – 2026/27",
   "questions": [
     {
-      "id": "stokrat-vetsi-ostrov",
-      "text": "Kterým výpočtem zjistíte podle modelu Mocninný vztah, kolikrát víc druhů má ostrov stokrát větší?",
+      "id": "model-pro-pocet-keru",
+      "text": "Graf ukazuje, kolik kmenů dubu nese 0, 1, 2, … keřů ochmetu. Jaký model zvolíte pro počet keřů na kmeni podle průměru kmene?",
       "options": [
         {
-          "id": "sklon-krat-sto",
-          "label": "0,389 × 100 (sklon vynásobený stem)"
+          "id": "poissonuv-model",
+          "label": "Poissonův model, glm(..., family = poisson): počet nabývá jen hodnot 0, 1, 2, …"
         },
         {
-          "id": "sklon-krat-log-sto",
-          "label": "0,389 × log(100) (sklon vynásobený logaritmem stovky)"
+          "id": "linearni-model",
+          "label": "Lineární model lm(): počet keřů je číslo, takže stačí přímka."
         },
         {
-          "id": "sto-na-sklon",
-          "label": "100 na 0,389 (sto umocněné na sklon)"
+          "id": "logisticky-model",
+          "label": "Logistický model, family = binomial: většina kmenů má nulu."
         },
         {
-          "id": "intercept-plus-sklon-krat-sto",
-          "label": "2,904 + 0,389 × 100 (intercept plus sklon krát sto)"
+          "id": "logaritmus-poctu",
+          "label": "Lineární model pro logaritmus počtu, jako u ostrovů v lekci o tvaru rozdělení."
         }
       ],
-      "correctOptionId": "sto-na-sklon",
-      "explanation": "Na logaritmických osách je sklon exponent: násobek plochy umocníme na sklon. 100 na 0,389 je asi 6,0, totéž jako 10 na 0,389 dvakrát za sebou (2,45 × 2,45). Součin 0,389 × log(100) je jen změna na logaritmické ose, kterou je ještě potřeba převést zpět.",
+      "correctOptionId": "poissonuv-model",
+      "explanation": "Počet keřů je početní odezva, proto Poissonův model s logaritmem jako link funkcí. Přímka by u tenkých kmenů odhadla záporné počty, logaritmus nuly nejde spočítat a logistický model by počet zúžil na ano/ne.",
       "media": {
-        "path": "assets/l10-koeficienty-mocninneho-vztahu.png",
-        "alt": "Tabulka koeficientů modelu Mocninný vztah: intercept a sklon logaritmu plochy 0,389 s 95% intervalem spolehlivosti od 0,30 do 0,47.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the approved L10 teaching data (data/druhy_galapagy.csv, unchanged copy of L10 data/druhy_galapagy.csv; raw-file SHA-256 a60499f4070e59dfe729035bdb2d14fb84ca6c2db5fee3694ceca1ce84c98fb2; Johnson & Raven 1973 via faraway galamiss, GPL) and the L10 model Mocninný vztah, log(pocet_druhu) ~ log(plocha_km2); asset SHA-256 ECA43A7AAFE160D593D227628A7D47BBD473B80D238766EFA72EFC04D8192758."
+        "path": "assets/l11-pocet-keru-ochmetu.png",
+        "alt": "Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: nejvyšší sloupec u nuly (919 kmenů), dál rychle klesající sloupce od jednoho do sedmi keřů.",
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); number of stems by number of mistletoe shrubs (0 to 7), reproducing the L11 slide \"Na většině kmenů neroste žádný ochmet\"; asset SHA-256 486CCAD1D023981AF3313A5CD1414E91DA43F32706C40590769B2B14A72D7AE1."
       }
     },
     {
-      "id": "savci-z-skore",
-      "text": "Krabicový graf hmotností v kilogramech označil 11 z 83 druhů savců jako možná odlehlé. Kolik druhů označí krabicový graf stejných hmotností převedených na z-skóre?",
+      "id": "pravdepodobnost-napadeni",
+      "text": "Logistický model předpověděl pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne?",
       "options": [
         {
-          "id": "zadny-jako-log",
-          "label": "Žádný: z-skóre zkrátí dlouhý chvost podobně jako logaritmus."
+          "id": "stejne-procentni-body",
+          "label": "Každých 10 cm průměru zvýší pravděpodobnost napadení o stejný počet procentních bodů."
         },
         {
-          "id": "stejne-jedenact",
-          "label": "Stejně 11: z-skóre mění jen polohu a měřítko, ne tvar."
+          "id": "padesat-cm-osmdesat",
+          "label": "Kmen o průměru 50 cm bude napaden asi s pravděpodobností 80 %, protože křivka dál stoupá."
         },
         {
-          "id": "mene-mensi-rozptyl",
-          "label": "Méně než 11: z-skóre zmenší rozptyl hmotností na jedničku."
+          "id": "stejny-nasobek",
+          "label": "Každých 10 cm průměru vynásobí pravděpodobnost napadení stejným číslem."
         },
         {
-          "id": "nelze-bez-jednotek",
-          "label": "Nelze určit: z-skóre už nemá žádné jednotky hmotnosti."
+          "id": "tlustsi-vic",
+          "label": "Stejných 10 cm navíc zvýší pravděpodobnost napadení u tlustších kmenů víc než u tenkých."
         }
       ],
-      "correctOptionId": "stejne-jedenact",
-      "explanation": "Z-skóre od každé hmotnosti odečte průměr a vydělí ji směrodatnou odchylkou. Posune a zmenší osu, ale tvar rozdělení zůstane, a s ním i dlouhý chvost a stejní odlehlí savci. Tvar mění až transformace jako logaritmus.",
+      "correctOptionId": "tlustsi-vic",
+      "explanation": "Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model předpovídat nemá.",
       "media": {
-        "path": "assets/l10-hmotnost-savcu-kg-krabicovy-graf.png",
-        "alt": "Krabicový graf tělesné hmotnosti 83 druhů savců v kilogramech. Krabice je stlačená u nuly a nad ní leží mnoho bodů označených jako možná odlehlá pozorování.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from ggplot2::msleep$bodywt (83 mammal species; Savage & West 2007; ggplot2, MIT), reproducing the L10 skripta box plot in kilograms (single vertical box; box, whiskers and the 11 flagged points from grDevices::boxplot.stats) without the logarithmic box plot; asset SHA-256 B06BF5C994EB2540071DB6E1E7F36740AB77083D3C0F81318733EEE171907161."
+        "path": "assets/l11-pravdepodobnost-napadeni.png",
+        "alt": "Tabulka se třemi řádky: průměr kmene 20, 30 a 40 cm, predikovaná pravděpodobnost napadení 3,0 %, 14,4 % a 47,3 % a 95% intervaly spolehlivosti 1,8–4,3 %, 11,6–17,1 % a 35,7–59,0 %.",
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); predicted infection probabilities with 95% intervals (estimate ± 1.96 SE from predict(type = \"response\", se.fit = TRUE)) of the L11 logistic model glm(napaden ~ dbh_cm, family = binomial) for 20, 30 and 40 cm, reproducing the L11 prediction table; asset SHA-256 3012CBE000862A88450753741158563F65D53D38329C09572AB7BDD1208DE17B."
       }
     },
     {
-      "id": "co-residua-neukazou",
-      "text": "Grafy residuí modelu Mocninný vztah neukazují žádný zřetelný problém. Co z nich přesto poznat nemůžeme?",
+      "id": "nasobek-poissonova-modelu",
+      "text": "Výstup Poissonova modelu počtu keřů ochmetu podle průměru kmene (dbh_cm, v cm). Co znamená hodnota 1,163 v řádku dbh_cm?",
       "options": [
         {
-          "id": "nezavislost-ostrovu",
-          "label": "Zda jsou ostrovy jednoho souostroví navzájem nezávislá pozorování."
+          "id": "o-keru-vic",
+          "label": "Na kmeni tlustším o 1 cm roste v průměru o 1,163 keře ochmetu víc."
         },
         {
-          "id": "tvar-vztahu",
-          "label": "Zda je vztah na logaritmických osách přibližně přímý, nebo zakřivený."
+          "id": "o-sestnact-procent",
+          "label": "Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu, u tenkého i u tlustého kmene."
         },
         {
-          "id": "soumernost-residui",
-          "label": "Zda mají residua přibližně souměrné rozdělení bez dlouhého chvostu."
+          "id": "pravdepodobnost-napadeni-vyssi",
+          "label": "Kmen tlustší o 1 cm bude napaden s pravděpodobností o 16 % vyšší."
         },
         {
-          "id": "stejny-rozptyl",
-          "label": "Zda je rozptyl residuí podobný u malých i u velkých ostrovů."
+          "id": "predikce-pro-jeden-cm",
+          "label": "Na kmeni o průměru 1 cm čekáme 1,163 keře ochmetu."
         }
       ],
-      "correctOptionId": "nezavislost-ostrovu",
-      "explanation": "Graf residuí ukáže oblouk, vějíř i dlouhý chvost. Neukáže ale, zda si některé ostrovy nejsou podobné jen proto, že jsou sousedé a vyměňují si semena a živočichy. Nezávislost posuzujeme podle toho, jak data vznikla.",
+      "correctOptionId": "o-sestnact-procent",
+      "explanation": "exp(sklon) je násobek očekávaného počtu: každý centimetr navíc znásobí očekávaný počet asi 1,163krát, tedy o 16 %, a to stejně u tenkého i tlustého kmene. S 95% spolehlivostí leží násobek mezi 1,139 a 1,188.",
       "media": {
-        "path": "assets/l10-diagnostika-mocninneho-vztahu.png",
-        "alt": "Tři diagnostické grafy modelu Mocninný vztah. Residua tvoří přibližně stejně široký vodorovný pás kolem nuly, histogram je přibližně souměrný a body Q–Q grafu leží blízko přímky.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the approved L10 teaching data (data/druhy_galapagy.csv, unchanged copy of L10 data/druhy_galapagy.csv; raw-file SHA-256 a60499f4070e59dfe729035bdb2d14fb84ca6c2db5fee3694ceca1ce84c98fb2; Johnson & Raven 1973 via faraway galamiss, GPL); residuals vs fitted values, residual histogram and Q-Q plot of the L10 model Mocninný vztah, reproducing vykreslit_diagnostiku() from the L10 presentation; asset SHA-256 E46F371718D1940422D2B1561E2C51139C4BF0A027C657DD72DEE6A9C77B870C."
+        "path": "assets/l11-nasobek-poissonova-modelu.png",
+        "alt": "Výstup R: exp(coef) Poissonova modelu počtu keřů ochmetu podle průměru kmene, v řádku dbh_cm 1,163; exp(confint) v řádku dbh_cm od 1,139 do 1,188.",
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); console output of exp(coef()) and exp(confint()) of the L11 Poisson model glm(pocet_ochmetu ~ dbh_cm, family = poisson), as on the L11 slide \"O kolik procent víc ochmetů čekáme na kmeni tlustším o 1 cm?\"; asset SHA-256 D6A0BF70D8B6A9D52E2FC3AA17B1CEE0B0AFBB10CFFBDDCE8A8133DEAF7F5DA4."
       }
     }
   ]
