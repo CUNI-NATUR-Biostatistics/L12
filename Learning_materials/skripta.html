@@ -2947,8 +2947,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <h1 data-number="2"><span class="header-section-number">2</span> Co se v této lekci naučíte</h1>
 <p>Po prostudování lekce budete umět:</p>
 <ul>
-<li>pojmenovat hierarchii v datech (opakovaná měření, lokality, <a class="glossary" href>bloky<span class="def">Skupina pokusných jednotek s podobnými podmínkami, ve které porovnáváme všechna ošetření; rozdíly mezi bloky se tím z porovnání odstraní.</span></a>) a určit, na které úrovni se mění zkoumaný <a class="glossary" href>prediktor<span class="def">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci y ~ x je prediktor x.</span></a>;</li>
-<li>určit, které jednotky v datech představují nezávislá opakování, a vysvětlit, jak <a class="glossary" href>pseudoreplikace<span class="def">Chyba, kdy závislá pozorování (např. opakovaná měření téže jednotky) analyzujeme, jako by byla nezávislá; nadhodnotí se tím množství informace v datech.</span></a> zkresluje <a class="glossary" href>standardní chybu<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a>, <a class="glossary" href>intervaly spolehlivosti<span class="def">Rozsah hodnot vypočtený z dat postupem, který při opakovaných výběrech pokryje skutečnou hodnotu parametru ve zvoleném podílu případů (typicky 95 %).</span></a> a <a class="glossary" href>p-hodnoty<span class="def">Pravděpodobnost, že bychom při platnosti nulové hypotézy pozorovali data alespoň tak extrémní jako naše skutečná data.</span></a>;</li>
+<li>z toho, jak data vznikla, poznat, zda jsou pozorování nezávislá: pojmenovat <a class="glossary" href>hierarchii v datech<span class="def">Data, kde pozorování nejsou zcela nezávislá - jsou seskupena do vyšší úrovně (lokality, bloky, jedinci s opakovanými měřeními).</span></a> (<a class="glossary" href>opakovaná měření<span class="def">Data, kde stejná jednotka (jedinec, lokalita) je měřena opakovaně v čase nebo v různých podmínkách; vytváří korelaci mezi pozorováními.</span></a>, lokality, <a class="glossary" href>bloky<span class="def">Skupina pokusných jednotek s podobnými podmínkami, ve které porovnáváme všechna ošetření; rozdíly mezi bloky se tím z porovnání odstraní.</span></a>), určit, na které úrovni se mění zkoumaný <a class="glossary" href>prediktor<span class="def">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci y ~ x je prediktor x.</span></a>, a určit <a class="glossary" href>jednotku nezávislé replikace<span class="def">Nejmenší jednotka, které byla úprava nebo hodnota prediktoru přidělena nezávisle na ostatních; jejich počet určuje, kolik nezávislých odpovědí data dávají.</span></a>;</li>
+<li>vysvětlit, jak <a class="glossary" href>pseudoreplikace<span class="def">Chyba, kdy závislá pozorování (např. opakovaná měření téže jednotky) analyzujeme, jako by byla nezávislá; nadhodnotí se tím množství informace v datech.</span></a> zkresluje <a class="glossary" href>standardní chybu<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a>, <a class="glossary" href>intervaly spolehlivosti<span class="def">Rozsah hodnot vypočtený z dat postupem, který při opakovaných výběrech pokryje skutečnou hodnotu parametru ve zvoleném podílu případů (typicky 95 %).</span></a> a <a class="glossary" href>p-hodnoty<span class="def">Pravděpodobnost, že bychom při platnosti nulové hypotézy pozorovali data alespoň tak extrémní jako naše skutečná data.</span></a>;</li>
 <li>rozhodnout, zda má být skupinová proměnná <a class="glossary" href>pevným<span class="def">Faktor v modelu, jehož konkrétní úrovně jsou pro analýzu relevantní a vyčerpávají (nebo reprezentují) všechny zájmové kategorie.</span></a>, nebo <a class="glossary" href>náhodným faktorem<span class="def">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</span></a>, a zdůvodnit volbu biologickou otázkou;</li>
 <li>interpretovat výstup lineárního modelu s <a class="glossary" href>náhodným interceptem<span class="def">Člen smíšeného modelu, který každé skupině dovolí vlastní výchozí úroveň; posuny skupin od průměru model chápe jako tahy z normálního rozdělení.</span></a> a porovnat variabilitu mezi skupinami a uvnitř skupin;</li>
 <li>popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého <code>lm()</code>, a kdy stačí jednodušší řešení.</li>
@@ -3892,6 +3892,57 @@ vyschnutivyschla -5.087618 -2.439179</code></pre>
 <h2 data-number="4.8" class="anchored" data-anchor-id="proč-jsme-u-krabů-a-křídlatky-pracovali-s-průměry"><span class="header-section-number">4.8</span> Proč jsme u krabů a křídlatky pracovali s průměry</h2>
 <p>Stejná úvaha odpovídá na otázku, kterou jsme si položili u krabů. Zeměpisná šířka se mění jen mezi slanisky: všichni krabi z jednoho slaniska mají stejnou zeměpisnou šířku. Na otázku, zda jsou krabi na severu větší, tedy máme 13 nezávislých odpovědí, ne 392. Kdybychom do modelu dali všechny kraby, <a class="glossary" href>standardní chyba<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a> <a class="glossary" href>sklonu<span class="def">Parametr lineárního modelu udávající, o kolik se v průměru liší odezva dvou pozorování, jejichž prediktor se liší o jednu jednotku (při stejných hodnotách ostatních prediktorů).</span></a> by vyšla 0,034 mm na stupeň. Z <a class="glossary" href>průměrů<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> slanisek vychází 0,079 mm na stupeň, tedy zhruba 2,4krát víc. Průměry slanisek byly poctivé řešení.</p>
 <p>Stejně jsme postupovali u křídlatky: tloušťku listů jednotlivých rostlin jsme zprůměrovali za každou populaci, protože teplota místa původu se mění jen mezi populacemi.</p>
+<div class="callout callout-style-default callout-question no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Procvičte si: jsou pozorování nezávislá?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>U žabek, krabů i křídlatky jsme si kladli stejné tři otázky:</p>
+<ol type="1">
+<li>Na které úrovni se přiděluje úprava, nebo mění <a class="glossary" href>prediktor<span class="def">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci y ~ x je prediktor x.</span></a>, který nás zajímá?</li>
+<li>Sdílejí některá pozorování něco, co ostatní nesdílejí (nádrž, lokalitu, jedince, hnízdo, rok)?</li>
+<li>Kolik je takových jednotek a kolik z nich dostalo každou úpravu?</li>
+</ol>
+<p>Projděte je u šesti vymyšlených situací. Jsou pozorování nezávislá vzhledem k otázce? Co je <a class="glossary" href>jednotka nezávislé replikace<span class="def">Nejmenší jednotka, které byla úprava nebo hodnota prediktoru přidělena nezávisle na ostatních; jejich počet určuje, kolik nezávislých odpovědí data dávají.</span></a> a kolik jich je?</p>
+<ol type="1">
+<li>Semenáčky buku rostou každý ve vlastním květináči. Losem určíte, které z 80 květináčů pohnojíte. Zvýší hnojivo přírůstek?</li>
+<li>Ve dvou sklenících roste po 40 semenáčcích buku. Jeden skleník pohnojíte celý, druhý ne. Zvýší hnojivo přírůstek?</li>
+<li>Ve 12 hnízdech sýkory koňadry, šesti v různých lesích a šesti v různých parcích, zvážíte po 6 mláďatech. Liší se hmotnost mláďat mezi lesem a parkem?</li>
+<li>Na 60 náhodně vybraných loukách v kraji chytíte na každé jednoho modráska. Liší se délka křídla samců a samic?</li>
+<li>Na 15 bucích utrhnete jeden list z osluněné a jeden ze zastíněné strany koruny. Liší se tloušťka listu mezi oběma stranami?</li>
+<li>Na jedné louce náhodně vyberete 50 rostlin zvonku, vždy aspoň 10 m od sebe. Souvisí výška rostliny s počtem květů?</li>
+</ol>
+<div class="callout callout-style-default callout-important no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Důležité</span>Možná odpověď
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Ano. Hnojivo dostal každý květináč zvlášť a květináče nic dalšího nesdílejí: 80 nezávislých odpovědí.</li>
+<li>Ne. Hnojivo dostal celý skleník a semenáčky jednoho skleníku sdílejí světlo, teplotu i zálivku. Máme jeden pohnojený a jeden kontrolní skleník, takže rozdíl mezi nimi nelze oddělit od toho, čím se skleníky liší i bez hnojiva. Žádný model tuto chybu návrhu nespraví.</li>
+<li>Ne. Okolí se mění mezi hnízdy a mláďata jednoho hnízda mají stejné rodiče a stejné krmení: 12 nezávislých odpovědí, ne 72.</li>
+<li>Ano. Každý motýl je z jiné louky a pohlaví se mění mezi motýly: 60 nezávislých odpovědí.</li>
+<li>Ne. Dva listy jednoho stromu sdílejí strom (genotyp, stáří, stanoviště). Strana koruny se ale mění uvnitř stromu, takže každý strom sám porovná obě strany: jednotkou je strom, 15 párů, ne 30 listů. Je to stejná situace jako opakovaná měření jednoho jedince.</li>
+<li>Ano, ale jen pro tuto louku. Rostliny byly vybrány náhodně a dost daleko od sebe, aby nešlo o výhony jednoho trsu, a výška i počet květů se mění mezi nimi: 50 nezávislých odpovědí o této louce. O loukách obecně ale máme jedinou louku.</li>
+</ol>
+<p>Situace 1 a 2 mají stejně velkou tabulku s 80 řádky, a přesto se počet nezávislých odpovědí liší čtyřicetkrát. Nezávislost nepoznáte z tabulky, ale z toho, jak data vznikla: na které úrovni se mění prediktor (mezi skupinami, nebo uvnitř nich) a na co chcete odpověď zobecnit.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="co-průměry-nádrží-zahodí" class="level2" data-number="4.9">
 <h2 data-number="4.9" class="anchored" data-anchor-id="co-průměry-nádrží-zahodí"><span class="header-section-number">4.9</span> Co průměry nádrží zahodí</h2>
@@ -3914,7 +3965,7 @@ vyschnutivyschla -5.087618 -2.439179</code></pre>
 <div class="callout-body-container callout-body">
 <p>Vraťte se ke své studii. Na které úrovni se mění prediktor, který vás zajímá? Co je ve vaší studii <a class="glossary" href>jednotkou nezávislé replikace<span class="def">Nejmenší jednotka, které byla úprava nebo hodnota prediktoru přidělena nezávisle na ostatních; jejich počet určuje, kolik nezávislých odpovědí data dávají.</span></a>? Kolik takových jednotek byste reálně zvládli prozkoumat a kolik měření byste udělali v každé z nich?</p>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -3923,7 +3974,7 @@ vyschnutivyschla -5.087618 -2.439179</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Okolí tůně (les nebo pole) se mění mezi tůněmi, ne mezi larvami. Jednotkou nezávislé replikace je proto tůň. Raději prozkoumáme víc tůní s menším počtem larev, například 24 tůní po 10 larvách, než 4 tůně po 60 larvách.</p>
 </div>
@@ -3999,7 +4050,7 @@ F-statistic: 35.74 on 15 and 469 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <p>Tabulka koeficientů má pro každou nádrž kromě referenční vlastní řádek: rozdíl průměru této nádrže oproti nádrži N2. V posledním řádku, u vyschnutí, ale místo čísel stojí <code>NA</code> a nad tabulkou R upozorňuje <code>(1 not defined because of singularities)</code>: jeden koeficient nešel odhadnout. Rozdíl mezi vyschlými a nevyschlými nádržemi model neodhadl.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4008,7 +4059,7 @@ F-statistic: 35.74 on 15 and 469 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Když v zápisu modelu uvedeme vyschnutí před nádrží (<code>delka_tela_mm ~ vyschnuti + nadrz</code>), R vypíše pro vyschnutí číslo -1,98 mm a místo toho vynechá nádrž N54. Toto číslo ale není vliv vyschnutí. Je to jen rozdíl mezi průměrem nádrže N2 (26,68 mm) a nádrže N54 (28,67 mm). Podle toho, kterou nádrž R vynechá, by vyšlo pokaždé jiné číslo.</p>
 </div>
@@ -4135,7 +4186,7 @@ F-statistic: 35.74 on 15 and 469 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="callout-body-container callout-body">
 <p>Co ve vaší studii se mění uvnitř jednotek nezávislé replikace (datum odběru, místo v tůni, velikostní třída, pozorovatel)? Dalo by se jednotky seskupit do bloků s podobnými podmínkami?</p>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4144,7 +4195,7 @@ F-statistic: 35.74 on 15 and 469 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Uvnitř tůně se mění velikost a stadium larev a datum odběru. Lesní a polní tůně můžeme vybírat ve stejných oblastech, například v 6 oblastech po 2 lesních a 2 polních tůních. Oblast je pak blok: lesní a polní tůně porovnáváme v podobném podnebí.</p>
 </div>
@@ -4536,7 +4587,7 @@ vyschnutivyschla -4.912673 -2.543287 -3.72798</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4545,7 +4596,7 @@ vyschnutivyschla -4.912673 -2.543287 -3.72798</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Žabky uvnitř nádrže se liší víc než nádrže mezi sebou: směrodatná odchylka residuí je 1,90 mm, odchylek nádrží 1,14 mm. Rozdíly mezi nádržemi přesto nejsou zanedbatelné.</p>
 </div>
@@ -4592,7 +4643,7 @@ vyschnutivyschla -4.912673 -2.543287 -3.72798</code></pre>
 <p>Kdyby v každé z 16 nádrží vyrostla jediná žabka, měli bychom 16 nezávislých žabek. V našem pokusu vyrostlo v nádrži v <a class="glossary" href>průměru<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> asi 30 žabek a celkem 485 žabek přináší o vyschnutí asi tolik informace jako <strong>55 nádrží s jedinou žabkou</strong>. To je víc než 16, protože žabky z jedné nádrže si nejsou úplně stejné, ale mnohem méně než 485. Kdybychom v každé nádrži změřili 100 žabek, odpovídalo by to asi 58 nádržím s jedinou žabkou, tedy jen o málo víc. S 16 nádržemi se křivka zastaví u stropu asi 60 nádrží s jedinou žabkou, ať v nádržích změříme žabek kolik chceme. Víc informace o vyschnutí může přinést jen víc nádrží.</p>
 <p>Odhad souhlasí s tím, co ukázaly modely. Když 485 žabek vydá jen za asi 55 nezávislých, tedy za asi 8,8krát méně, <a class="glossary" href>standardní chyba<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a> vyjde zhruba 3,0krát větší. <a class="glossary" href>Smíšený model<span class="def">Model, který obsahuje pevné efekty (prediktory, které nás zajímají) i náhodné efekty (posuny skupin, jejichž úrovně chápeme jako výběr).</span></a> dal standardní chybu 3,0krát větší než model, který počítá každou žabku zvlášť.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4601,7 +4652,7 @@ vyschnutivyschla -4.912673 -2.543287 -3.72798</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Slovy: počet žabek vydělíme číslem, které roste s počtem žabek v nádrži a s podílem variability mezi nádržemi.</p>
 <p><span class="math display">\[
@@ -4776,7 +4827,7 @@ n_{\text{ef}} = \frac{n}{1 + (m - 1)\,\rho}
 <p>Stojí závěr o vyschnutí na tvaru residuí jednotlivých žabek? Model z <a class="glossary" href>průměrů<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> nádrží se o něj neopírá: jeho pozorováními jsou průměry nádrží a průměr z mnoha žabek má tvar mnohem bližší normálnímu rozdělení než jednotlivé žabky. Tento model dal rozdíl -3,76 mm, prakticky stejný jako -3,73 mm ze smíšeného modelu, a podobnou <a class="glossary" href>standardní chybu<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a>. <strong>Závěr o vyschnutí proto na šikmých residuích nestojí.</strong></p>
 <p>Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen 16, takže jejich tvar posuzujeme jen hrubě.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4785,7 +4836,7 @@ n_{\text{ef}} = \frac{n}{1 + (m - 1)\,\rho}
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Vliv jednotlivých pozorování známe z přímky pro kosatce: měří ho <a class="glossary" href>Cookova vzdálenost<span class="def">Míra vlivu jednoho pozorování na model: vyjadřuje, jak moc by se změnily odhadnuté hodnoty, kdybychom toto pozorování vynechali.</span></a>. U žabek nás nezajímá vliv jedné žabky, ale jedné nádrže, protože nezávislou odpověď dává nádrž. Cookovu vzdálenost proto spočítáme pro model průměrů nádrží a model pak odhadneme znovu bez nejvlivnější nádrže.</p>
 <div class="cell">
@@ -4821,7 +4872,7 @@ vyschnutivyschla -4.639676 -2.223346</code></pre>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-35-contents" aria-controls="callout-35" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4830,7 +4881,7 @@ vyschnutivyschla -4.639676 -2.223346</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-35" class="callout-35-contents callout-collapse collapse">
+<div id="callout-37" class="callout-37-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Suchá hmotnost dává stejný obraz. Podle smíšeného modelu vážily žabky z vyschlých nádrží v sušině o 0,096 g méně, se standardní chybou 0,023 g. Model se všemi žabkami by uvedl standardní chybu 0,0077 g, model z průměrů nádrží 0,024 g. Residua hmotnosti jsou ještě šikmější než residua délky, protože hmotnost roste s délkou zhruba třetí mocninou.</p>
 </div>
@@ -4917,7 +4968,7 @@ R^2 = \frac{\text{rozptyl zachycený vyschnutím}}{\text{rozptyl délek}} = \fra
 </div>
 </div>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-37-contents" aria-controls="callout-37" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -4926,7 +4977,7 @@ R^2 = \frac{\text{rozptyl zachycený vyschnutím}}{\text{rozptyl délek}} = \fra
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-37" class="callout-37-contents callout-collapse collapse">
+<div id="callout-39" class="callout-39-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Největší část variability připadá na rozdíly mezi žabkami jedné nádrže (46 %). Vyschnutí zachytí o něco méně (37 %) a rozdíly mezi nádržemi tvoří menší, ale zřetelnou část (17 %).</p>
 </div>
@@ -5023,7 +5074,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </ul>
 <p>Vyschnutí zachytí asi 37 % variability v délce žabek. Rozdíly mezi nádržemi přidají dalších asi 17 %, takže celý model zachytí asi 54 %. Zbylých 46 % tvoří rozdíly mezi žabkami jedné nádrže, které model nevysvětlí. Marginální a podmíněné R² zavedli S. Nakagawa a H. Schielzeth (2013).</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-39-contents" aria-controls="callout-39" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-41-contents" aria-controls="callout-41" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5032,7 +5083,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-39" class="callout-39-contents callout-collapse collapse">
+<div id="callout-41" class="callout-41-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Tři rozptyly můžeme z modelu získat přímo:</p>
 <div class="cell">
@@ -5133,7 +5184,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 <div class="callout-body-container callout-body">
 <p>Napište vzorec modelu pro svou studii ve tvaru <code>odezva ~ prediktor + (1 | jednotka)</code>. Co bude jeden řádek vaší tabulky?</p>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5142,7 +5193,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Jeden řádek tabulky je jedna larva. Vzorec modelu: <code>delka_larvy_mm ~ okoli + (1 | tun)</code>, kde <code>okoli</code> má úrovně <code>les</code> a <code>pole</code>. Pokud tůně vybíráme v oblastech jako v blocích, přibude do modelu i oblast.</p>
 </div>
@@ -5199,7 +5250,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 <li>Velikost ryb měříte jen ve třech jezerech.</li>
 </ol>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-43-contents" aria-controls="callout-43" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-45-contents" aria-controls="callout-45" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5208,7 +5259,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-43" class="callout-43-contents callout-collapse collapse">
+<div id="callout-45" class="callout-45-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li><strong>Pevný faktor</strong> druh. Zajímají nás právě tyto tři druhy a v novém pokusu bychom použili stejné.</li>
@@ -5253,7 +5304,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 <div class="callout-body-container callout-body">
 <p>Které skupinové proměnné ve vaší studii budou <a class="glossary" href>pevné<span class="def">Faktor v modelu, jehož konkrétní úrovně jsou pro analýzu relevantní a vyčerpávají (nebo reprezentují) všechny zájmové kategorie.</span></a> a které náhodné? Má každá úroveň zkoumaného <a class="glossary" href>prediktoru<span class="def">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci y ~ x je prediktor x.</span></a> několik nezávislých jednotek, nebo jen jednu?</p>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-48-contents" aria-controls="callout-48" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5262,7 +5313,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-46" class="callout-46-contents callout-collapse collapse">
+<div id="callout-48" class="callout-48-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Okolí tůně (les, pole) je pevný faktor. Tůň je <a class="glossary" href>náhodný faktor<span class="def">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</span></a>, stejně jako oblast, pokud jsme tůně vybírali v oblastech. Lesních i polních tůní musí být několik, ideálně v každé oblasti; jedna lesní a jedna polní tůň by byly stejná past jako jedno pohnojené povodí.</p>
 </div>
@@ -5301,7 +5352,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 </div>
 <div class="callout callout-style-default callout-important no-icon callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-50-contents" aria-controls="callout-50" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-52-contents" aria-controls="callout-52" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
@@ -5310,7 +5361,7 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-50" class="callout-50-contents callout-collapse collapse">
+<div id="callout-52" class="callout-52-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Žabky z nádrží, které před pokusem vyschly a znovu se naplnily, byly na konci metamorfózy v průměru o 3,7 mm kratší než žabky z nádrží, které nevyschly (95% interval spolehlivosti 2,5 až 4,9 mm). Vyschnutí zachycuje asi 37 % <a class="glossary" href>variability<span class="def">Obecný termín pro rozsah, v němž se hodnoty proměnné liší od sebe navzájem; kvantifikuje se pomocí rozptylu, SD, IQR nebo rozsahu.</span></a> v délce žabek a rozdíly mezi nádržemi dalších asi 17 %; zbytek tvoří rozdíly mezi žabkami jedné nádrže. Jednotkou nezávislé replikace byla nádrž (16 nádrží) a hlavním omezením je, že se vyschnutí v pokusu překrývá s hustotou pulců.</p>
 </div>
