@@ -1535,8 +1535,10 @@ vec_nadrze_matice <-
   dplyr::pull(.data$nadrz) |>
   as.character()
 
-pocet_nadrzi_matice <- length(vec_nadrze_matice)
-pozice_vyschla <- pocet_nadrzi_matice + 2
+pocet_nadrzi_matice <-
+  length(vec_nadrze_matice)
+pozice_vyschla <-
+  pocet_nadrzi_matice + 2
 
 data_uprava_nadrzi <-
   data_nadrze_skryte |>
@@ -1671,7 +1673,8 @@ Pravidlo se týká prediktoru, který se mění jen mezi nádržemi. Vymyšlený
 #| fig-alt: "Mřížka pro vymyšlený pokus se čtyřmi nádržemi A až D, každá rozdělená na dvě poloviny. Řádky jsou poloviny nádrží, sloupce koeficienty nádrží a oddělený sloupec přikrmeno. Každá nádrž má jedničky v obou svých řádcích; sloupec přikrmeno má jedničku jen u jedné poloviny každé nádrže, proto není součtem žádných sloupců nádrží."
 # Hypothetical teaching design: four tanks, each split into a fed and an
 #    unfed half, so that the treatment varies within tanks
-vec_nadrze_navrh <- c("A", "B", "C", "D")
+vec_nadrze_navrh <-
+  c("A", "B", "C", "D")
 
 data_navrh_poloviny <-
   tidyr::expand_grid(
@@ -1687,7 +1690,8 @@ data_navrh_poloviny <-
     y = dplyr::n() + 1 - dplyr::row_number()
   )
 
-pozice_prikrmeno <- length(vec_nadrze_navrh) + 2
+pozice_prikrmeno <-
+  length(vec_nadrze_navrh) + 2
 
 data_navrh_matice <-
   tidyr::expand_grid(
@@ -2176,7 +2180,8 @@ zabka_ukazka <-
     .data$poradi_zabky == 1
   )
 
-odchylka_ukazka <- odchylky_nadrzi[nadrz_ukazka, "(Intercept)"]
+odchylka_ukazka <-
+  odchylky_nadrzi[nadrz_ukazka, "(Intercept)"]
 vyschnuti_ukazka <-
   zabka_ukazka |>
   dplyr::pull(.data$vyschnuti) |>
@@ -2547,10 +2552,14 @@ Přibližně `r format_cz(100 * podil_nadrze, 0)` % `r render_glossary_term("var
 ```{r}
 #| label: spocitat-efektivni-pocet-zabek
 #| echo: false
-prumer_zabek_v_nadrzi <- pocet_zabek / pocet_nadrzi
-nasobek_navrhu <- 1 + (prumer_zabek_v_nadrzi - 1) * podil_nadrze
-efektivni_pocet_zabek <- pocet_zabek / nasobek_navrhu
-strop_efektivni <- pocet_nadrzi / podil_nadrze
+prumer_zabek_v_nadrzi <-
+  pocet_zabek / pocet_nadrzi
+nasobek_navrhu <-
+  1 + (prumer_zabek_v_nadrzi - 1) * podil_nadrze
+efektivni_pocet_zabek <-
+  pocet_zabek / nasobek_navrhu
+strop_efektivni <-
+  pocet_nadrzi / podil_nadrze
 
 # Teaching scenario for the prediction question below.
 zabek_v_nadrzi_scenar <- 100L
@@ -2558,7 +2567,8 @@ efektivni_pocet_scenar <-
   pocet_nadrzi * zabek_v_nadrzi_scenar /
   (1 + (zabek_v_nadrzi_scenar - 1) * podil_nadrze)
 
-pomer_se_smiseny <- se_smiseny / se_vsechny
+pomer_se_smiseny <-
+  se_smiseny / se_vsechny
 ```
 
 Představte si, že stejný pokus navrhujete od začátku a máte dvě možnosti. Můžete postavit mnoho malých nádrží a v každé nechat vyrůst jedinou žabku: každá žabka tak má vlastní vodu i vlastní potravu a je na ostatních nezávislá. Nebo postavíte méně větších nádrží a v každé vyroste víc žabek, jako v tomto pokusu. Pomiňme, že osamělý pulec by rostl jinak než pulec mezi ostatními; jde jen o to, kolik nezávislé informace o vyschnutí každý návrh přinese.
@@ -2752,7 +2762,8 @@ data_tri_nadrze <-
   data_vychozi_urovne |>
   dplyr::slice(c(1, 7, dplyr::n()))
 
-vec_tri_pocty <- dplyr::pull(data_tri_nadrze, .data$pocet_zabek)
+vec_tri_pocty <-
+  dplyr::pull(data_tri_nadrze, .data$pocet_zabek)
 ```
 
 `r render_glossary_term("smiseny-model", display = "Smíšený model")` odhadl pro každou nádrž její výchozí úroveň: `r render_glossary_term("prumer", display = "průměr")` úpravy plus posun nádrže. Leží tato úroveň přesně na průměru žabek z nádrže? Podívejme se na nejmenší nádrž (`r vec_tri_pocty[1]` žabek), jednu středně velkou (`r vec_tri_pocty[2]`) a největší (`r vec_tri_pocty[3]`).
@@ -2775,9 +2786,11 @@ set.seed(900723)
 data_tri_panely <-
   data_tri_nadrze |>
   dplyr::mutate(
-    panel = factor(
-      stringr::str_glue("nádrž {.data$nadrz}: {.data$pocet_zabek} žabek"),
-      levels = stringr::str_glue("nádrž {.data$nadrz}: {.data$pocet_zabek} žabek")
+    # Panel labels in the order of the rows (smallest, middle, largest)
+    panel = forcats::fct_inorder(
+      as.character(
+        stringr::str_glue("nádrž {.data$nadrz}: {.data$pocet_zabek} žabek")
+      )
     )
   )
 
@@ -3085,7 +3098,8 @@ qqline(y = vec_odchylky_nadrzi)
 ```{r}
 #| label: popsat-chvost-residui-smiseneho-modelu
 #| echo: false
-vec_residua_smiseny <- stats::residuals(mod_smiseny_skryty)
+vec_residua_smiseny <-
+  stats::residuals(mod_smiseny_skryty)
 
 # Skewness coefficient as defined in L10: mean of cubed z-scores.
 sikmost_residui_smiseny <-
@@ -3097,7 +3111,8 @@ sikmost_residui_smiseny <-
 # Teaching threshold: a froglet is "much larger than its tank" when its
 #    residual exceeds twice the residual SD of the mixed model.
 nasobek_sd_velke_residuum <- 2
-prah_velke_residuum_mm <- nasobek_sd_velke_residuum * sd_zabky
+prah_velke_residuum_mm <-
+  nasobek_sd_velke_residuum * sd_zabky
 
 data_velka_residua <-
   data_zabky_skryte |>
@@ -3111,7 +3126,8 @@ data_velka_residua <-
   dplyr::ungroup() |>
   dplyr::filter(.data$residuum > prah_velke_residuum_mm)
 
-pocet_velkych_residui <- nrow(data_velka_residua)
+pocet_velkych_residui <-
+  nrow(data_velka_residua)
 pocet_velkych_residui_pozdnich <-
   sum(dplyr::pull(data_velka_residua, .data$pozdni))
 ```
@@ -3153,17 +3169,39 @@ confint(object = mod_bez_nejvlivnejsi)
 #| label: vytahnout-vliv-nadrzi
 #| echo: false
 nadrz_nejvlivnejsi <-
-  as.character(data_nadrze$nadrz[which.max(vec_cook_nadrze)])
-cook_nejvetsi <- max(vec_cook_nadrze)
-hranice_cook_nadrze <- 4 / nrow(data_nadrze)
-pocet_nad_hranici_cook <- sum(vec_cook_nadrze > hranice_cook_nadrze)
+  dplyr::pull(data_nadrze, nadrz)[which.max(vec_cook_nadrze)] |>
+  as.character()
+
+cook_nejvetsi <-
+  max(vec_cook_nadrze)
+
+hranice_cook_nadrze <-
+  4 / nrow(data_nadrze)
+
+pocet_nad_hranici_cook <-
+  sum(vec_cook_nadrze > hranice_cook_nadrze)
+
+# Czech plural: 1 nadrz, 2-4 nadrze, 5 and more nadrzi
+text_nad_hranici_cook <-
+  dplyr::case_when(
+    pocet_nad_hranici_cook == 1 ~ "přesahuje jen ona",
+    pocet_nad_hranici_cook %in% 2:4 ~
+      as.character(
+        stringr::str_glue("přesahují {pocet_nad_hranici_cook} nádrže")
+      ),
+    .default = as.character(
+      stringr::str_glue("přesahuje {pocet_nad_hranici_cook} nádrží")
+    )
+  )
+
 odhad_bez_nejvlivnejsi <-
-  stats::coef(mod_bez_nejvlivnejsi)[["vyschnutivyschla"]]
+  coef(mod_bez_nejvlivnejsi)[["vyschnutivyschla"]]
+
 ci_bez_nejvlivnejsi <-
-  stats::confint(mod_bez_nejvlivnejsi)["vyschnutivyschla", ]
+  confint(mod_bez_nejvlivnejsi)["vyschnutivyschla", ]
 ```
 
-Největší Cookovu vzdálenost má nádrž `r nadrz_nejvlivnejsi` (`r format_cz(cook_nejvetsi, 2)`); orientační hranici 4/n = `r format_cz(hranice_cook_nadrze, 2)` `r if (pocet_nad_hranici_cook == 1) "přesahuje jen ona" else paste("přesahuje", pocet_nad_hranici_cook, "nádrží")`. Stejně jako u kosatců to není pravidlo pro mazání dat, jen upozornění, kterou nádrž si prohlédnout. Bez ní vychází rozdíl po vyschnutí `r format_cz(odhad_bez_nejvlivnejsi, 1)` mm místo `r format_cz(odhad_prumery, 1)` mm (95% `r render_glossary_term("interval-spolehlivosti", display = "interval spolehlivosti")` `r format_cz(ci_bez_nejvlivnejsi[1], 1)` až `r format_cz(ci_bez_nejvlivnejsi[2], 1)` mm). Závěr se tedy nemění: na jediné nádrži nestojí.
+Největší Cookovu vzdálenost má nádrž `r nadrz_nejvlivnejsi` (`r format_cz(cook_nejvetsi, 2)`); orientační hranici 4/n = `r format_cz(hranice_cook_nadrze, 2)` `r text_nad_hranici_cook`. Stejně jako u kosatců to není pravidlo pro mazání dat, jen upozornění, kterou nádrž si prohlédnout. Bez ní vychází rozdíl po vyschnutí `r format_cz(odhad_bez_nejvlivnejsi, 1)` mm místo `r format_cz(odhad_prumery, 1)` mm (95% `r render_glossary_term("interval-spolehlivosti", display = "interval spolehlivosti")` `r format_cz(ci_bez_nejvlivnejsi[1], 1)` až `r format_cz(ci_bez_nejvlivnejsi[2], 1)` mm). Závěr se tedy nemění: na jediné nádrži nestojí.
 :::
 
 ::: {.box-data title="Doplňující: platí totéž pro suchou hmotnost?" collapse="true"}
@@ -3741,7 +3779,7 @@ Vzorec modelu by vypadal takto:
 delka_larvy_mm ~ okoli + (1 | oblast) + (1 | tun)
 ```
 
-Na otázku o okolí tůně tak budeme mít `r pocet_tuni_navrh` nezávislých odpovědí, ne `r larev_celkem`. Kdybychom stejné úsilí věnovali `r tuni_maly_navrh` tůním po `r larev_v_tuni_maly` larvách, měli bychom jen `r tuni_maly_navrh / 2L` lesní a `r tuni_maly_navrh / 2L` polní tůně, a tedy skoro stejnou past jako jedno pohnojené povodí. Model s oblastí i tůní obsahuje dva `r render_glossary_term("nahodny-faktor", display = "náhodné faktory")`; takové modely v této lekci neodhadujeme, ale zápis ukazuje, kam návrh míří.
+Na otázku o okolí tůně tak budeme mít `r pocet_tuni_navrh` nezávislých odpovědí, ne `r larev_celkem`. Kdybychom stejné úsilí věnovali `r tuni_maly_navrh` tůním po `r larev_v_tuni_maly` larvách, měli bychom jen `r tuni_maly_navrh / 2L` lesní a `r tuni_maly_navrh / 2L` polní tůně, a tedy skoro stejnou past jako jedno pohnojené povodí. Model s oblastí i tůní obsahuje dva náhodné faktory; takové modely v této lekci neodhadujeme, ale zápis ukazuje, kam návrh míří.
 
 ## Váš návrh na jedné stránce
 

@@ -14,20 +14,20 @@ Every slot uses `include_optional_figure()`: until a file exists in this folder,
 
 ## Plan
 
-| ID | File | Slide (story map) | Teaching role | Source | Status |
+| ID | File | Slide (deck of 2026-12-09) | Teaching role | Source | Status |
 |---|---|---|---|---|---|
 | T | `zabky_titulni.png` | 1 | Introduce the drying pool, the tanks and the cast without implying a result. | New | generated locally; human review pending |
 | G1 | `zabky_vysychajici_tun.png` | 2 | Make the biological question concrete: a pool that dried out and refilled, froglets leaving the water. | Reuse of skripta S1 (v2) | in place |
 | G2 | `zabky_pokusne_nadrze.png` | 9 | Show a tank mesocosm as a physical object before the schematic. | Reuse of skripta S2 (v2) | in place |
-| G5 | `vazky_tune_les_pole.png` | 13a | Introduce the dragonfly reference example of the study-design thread. | Reuse of skripta S4 (v2) | in place |
-| G3 | `zabky_jedna_nadrz_mnoho_zabek.png` | 25 | Metaphor after the MCQ: more froglets from one tank refine that tank; the question needs more tanks. | New | generated locally; human review pending |
-| G4 | `zabky_tune_v_krajine.png` | 37 | Metaphor for a random factor: a few tanks stand for many possible pools. | Reuse of skripta S3 (v2) | in place |
-| G6 | `zabky_planovani_studie.png` | 27, 35a, 49a, 53a, 57 | Recurring icon of the study-design thread: the cast planning a study before fieldwork. | New | generated locally; human review pending |
+| G5 | `vazky_tune_les_pole.png` | 63 | Introduce the dragonfly reference example of the study-design thread. | Reuse of skripta S4 (v2) | in place |
+| G3 | `zabky_jedna_nadrz_mnoho_zabek.png` | 26 | Metaphor after the MCQ: more froglets from one tank refine that tank; the question needs more tanks. | New | generated locally; human review pending |
+| G4 | `zabky_tune_v_krajine.png` | 38 | Metaphor for a random factor: a few tanks stand for many possible pools. | Reuse of skripta S3 (v2) | in place |
+| G6 | `zabky_planovani_studie.png` | 64–68 | Recurring icon of the study-design thread: the cast planning a study before fieldwork. | New | generated locally; human review pending |
 | G7 | `zabky_jednotka_replikace.png` | 17 „Žabka je jednotka pozorování, nádrž jednotka nezávislé replikace“ | Two levels made visible: one froglet measured (unit of observation) versus the whole tank seen from above (unit of replication). | New (human review batch 1) | generated locally; human review pending |
-| G8 | `zabky_sbor_jedne_nadrze.png` | 23 „Proč 16 nádrží nevydá za 485 žabek“ | Metaphor for non-independence: froglets of one tank sing in unison, many voices but one opinion. | New (human review batch 1) | generated locally; human review pending |
-| G9 | `zabky_pevny_nahodny.png` | 51 „Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní?“ | Fixed versus random: picking three specific flowers versus drawing pebbles from a bag. | New (human review batch 1) | generated locally; human review pending |
-| G10 | `povodi_vapnik.png` | 53 „Když nepomůže ani model: jedno ošetřené povodí“ | Makes the design limit concrete: one whole valley treated, one untreated. | New (human review batch 1) | generated locally; human review pending |
-| G1 (callback) | `zabky_vysychajici_tun.png` | conclusion „Vylézají z vyschlých nádrží menší žabky?“ | The opening picture returns with the answer. | Reuse of G1 | in place |
+| G8 | `zabky_sbor_jedne_nadrze.png` | 24 „Proč 16 nádrží nevydá za 485 žabek“ | Metaphor for non-independence: froglets of one tank sing in unison, many voices but one opinion. | New (human review batch 1) | generated locally; human review pending |
+| G9 | `zabky_pevny_nahodny.png` | 56 „Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní?“ | Fixed versus random: picking three specific flowers versus drawing pebbles from a bag. | New (human review batch 1) | generated locally; human review pending |
+| G10 | `povodi_vapnik.png` | 58 „Když nepomůže ani model: jedno ošetřené povodí“ | Makes the design limit concrete: one whole valley treated, one untreated. | New (human review batch 1) | generated locally; human review pending |
+| G1 (callback) | `zabky_vysychajici_tun.png` | 61 „Vylézají z vyschlých nádrží menší žabky?“ | The opening picture returns with the answer. | Reuse of G1 | in place |
 
 ## Reused images (G1, G2, G4, G5)
 
@@ -51,13 +51,13 @@ Czech alt texts on the slides follow the skripta alt texts:
 
 Supply the active skripta images (S1–S4, version 2) as cast, colour and style references for every new image. Supply L10 `Presentation/Materials/ostrovy_titulni.png` only to the title image, and only as a composition, painterly-style and transparency reference, never as a source of subjects.
 
-### G3 — `zabky_jedna_nadrz_mnoho_zabek.png` (slide 25)
+### G3 — `zabky_jedna_nadrz_mnoho_zabek.png` (slide 26)
 
 - Prompt: Warm storybook natural-history watercolour/gouache illustration, landscape 4:3, transparent RGBA background with an irregular painterly vignette that fills most of the canvas. On a mown field-station meadow, the plains leopard frog field ecologist (brown-green frog with dark rounded spots and pale ridges along the back, small indigo notebook, plain measuring ruler) sits beside one round grey cattle tank filled with water and patiently measures a long queue of tiny froglets climbing out over the rim of that single tank, its notebook pages filling with blank lines of work. Behind it, a row of other identical round grey tanks stretches into the distance, untouched and quiet; the blue-green dragonfly assistant hovers above that row and gestures towards the other tanks. Gentle academic humour, natural anatomy, soft daylight. All froglets are the same size; the number of tanks in the row cannot be counted (the row fades into the distance). No text, letters, numbers, labels, arrows, charts, logos or watermarks; course colours only on the notebook and ruler.
 - Alt: „Žába ekoložka trpělivě měří dlouhou řadu žabek, které lezou z jediné nádrže, zatímco vážka nad ní ukazuje na řadu dalších nádrží, ke kterým se zatím nikdo nedostal. Ilustrace vytvořená pomocí AI.“
 - Acceptance: one tank clearly busy, many other tanks clearly untouched; no size differences between froglets; no text.
 
-### G6 — `zabky_planovani_studie.png` (slides 27, 35a, 49a, 53a, 57)
+### G6 — `zabky_planovani_studie.png` (slides 64–68)
 
 - Prompt: Warm storybook natural-history watercolour/gouache illustration, square 1:1, transparent RGBA background with an irregular painterly vignette, designed to stay readable at about 220 px wide. The plains leopard frog field ecologist sits at a small folding field table at the edge of a meadow with a few small pools in the background, sketching in its indigo notebook beside an unfolded blank map that shows only simple outlines of several pools, with small pebbles placed on some of them as markers; the blue-green dragonfly assistant hovers over the map and points at one pool with a leg. A dip net with an indigo rim and a plain ruler lean against the table, still unused. Gentle academic humour, natural anatomy. No text, letters, numbers, labels, arrows, charts, logos or watermarks; the map carries only outlines.
 - Alt: „Žába ekoložka u polního stolku plánuje studii nad prázdnou mapou s obrysy tůní, na které rozmisťuje oblázky; vážka ukazuje na jednu tůň a síťka zatím stojí opřená o stůl. Ilustrace vytvořená pomocí AI.“

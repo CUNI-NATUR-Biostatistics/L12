@@ -1,4 +1,4 @@
-# L11 presentation illustration revision 2 - generated candidates
+# L12 presentation illustration revision 2 - generated candidates
 
 Generated on 2026-10-23 through OpenAI built-in `image_gen`; the underlying model identifier is not exposed. No CLI/API fallback was used. Open `review.html` to review the seven candidates beside the current images. `REVIEW_OVERVIEW.png` places the new set beside retained G1, G4, G5 and G10. Exact generation and correction prompts, reference hashes, output identifiers and PNG metadata are recorded in `GENERATED_IMAGE_PROMPTS_20261023_revision2.json`.
 
@@ -17,3 +17,5 @@ The canonical plan says that installation needs the author's review of the outpu
 Asset QA: seven distinct compositions were inspected at full size, including the arched title, misty low view, overhead panorama, round flat lay, magnifier montage, lantern-lit choir and herbarium still life. G2 received a targeted edit to remove a regular alternating treatment-band sequence; G8 received a targeted edit to make background rim bands uniform per tank; G9 received a targeted edit removing an extra dragonfly wing while retaining the eye-covering gesture. Intermediate PNGs and their records are retained under `intermediates/`. No text or numerical results are used in the selected images. The natural colours and the scene-specific treatment/equipment colour assignments follow the revision brief.
 
 All seven files passed PNG decoding, requested aspect ratio, genuine alpha transparency, saved-versus-selected-output SHA-256 and reference-hash checks. The active assets/deck matched `BASELINE_ACTIVE_FILES.json` after generation. Human output review and installation are still pending. Reuse follows the CC BY 4.0 educational-content terms and attribution in `../../../../LICENSE.md`, retaining the Czech AI-disclosure captions and alternative text when installed.
+
+The PNG files named here (the seven candidates, `REVIEW_OVERVIEW.png` and the intermediates) are excluded from Git by `Presentation/Materials/versions/**/*.png` in `.gitignore` and are kept only in the author's local copy. The repository holds this README, `review.html` and the JSON records; the installed revision-2 images are the active files in `Presentation/Materials/`, whose SHA-256 values match the table above.
