@@ -217,10 +217,10 @@ Odpověď nebudeme hledat u krabů, ale v pokusu s žabkami. Ke krabům se vrát
 
 Po prostudování lekce budete umět:
 
-- pojmenovat hierarchii v datech (opakovaná měření, lokality, bloky) a určit, na které úrovni se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`;
+- pojmenovat hierarchii v datech (opakovaná měření, lokality, `r render_glossary_term("blok", display = "bloky")`) a určit, na které úrovni se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`;
 - určit, které jednotky v datech představují nezávislá opakování, a vysvětlit, jak `r render_glossary_term("pseudoreplikace", display = "pseudoreplikace")` zkresluje `r render_glossary_term("standardni-chyba", display = "standardní chybu")`, `r render_glossary_term("interval-spolehlivosti", display = "intervaly spolehlivosti")` a `r render_glossary_term("p-hodnota", display = "p-hodnoty")`;
 - rozhodnout, zda má být skupinová proměnná `r render_glossary_term("pevny-faktor", display = "pevným")`, nebo `r render_glossary_term("nahodny-faktor", display = "náhodným faktorem")`, a zdůvodnit volbu biologickou otázkou;
-- interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin;
+- interpretovat výstup lineárního modelu s `r render_glossary_term("nahodny-intercept", display = "náhodným interceptem")` a porovnat variabilitu mezi skupinami a uvnitř skupin;
 - popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého `lm()`, a kdy stačí jednodušší řešení.
 
 Kromě toho si postupně navrhnete vlastní terénní studii, ve které se stejné otázky objeví ještě před prvním měřením.
@@ -978,7 +978,7 @@ Hierarchie vzniká způsobem sběru dat a v biologii je velmi častá:
 
 - `r render_glossary_term("opakovana-mereni", display = "opakovaná měření")`: stejného jedince měříme několikrát, například ve více dnech;
 - lokality: na jedné lokalitě změříme mnoho organismů;
-- bloky: plochu rozdělíme na části s podobnými podmínkami a v každé části srovnáme několik ošetření.
+- `r render_glossary_term("blok", display = "bloky")`: plochu rozdělíme na části s podobnými podmínkami a v každé části srovnáme několik ošetření.
 
 Ve všech těchto případech jsou si pozorování ze stejné skupiny podobnější než pozorování z různých skupin.
 
@@ -997,7 +997,7 @@ O vyschnutí se rozhodovalo pro celou nádrž. Pokud by vyschnutí na žabky nem
 Proto rozlišujeme dvě různé jednotky:
 
 - **`r render_glossary_term("jednotka-pozorovani", display = "jednotka pozorování")`** je to, co popisuje jeden řádek tabulky, tady žabka;
-- **jednotka nezávislé replikace** je nejmenší jednotka, které byla úprava přidělena nezávisle na ostatních, tady nádrž. <!-- TODO: add slug jednotka-nezavisle-replikace to pojmy.yaml -->
+- **`r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotka nezávislé replikace")`** je nejmenší jednotka, které byla úprava přidělena nezávisle na ostatních, tady nádrž.
 
 Na otázku o vyschnutí tedy máme `r pocet_nadrzi` nezávislých odpovědí: `r pocet_nadrzi_vyschlych` vyschlých a `r pocet_nadrzi_nevyschlych` nevyschlých nádrží. Díky `r pocet_zabek` žabkám přesně víme, jak velké žabky byly v každé nádrži, ale počet nezávislých opakování úpravy se tím nezvyšuje.
 
@@ -1438,7 +1438,7 @@ larev_v_tuni_maly <- larev_celkem / tuni_maly_navrh
 ```
 
 ::: {.box-question title="Vaše vlastní studie: kolik nezávislých odpovědí?"}
-Vraťte se ke své studii. Na které úrovni se mění prediktor, který vás zajímá? Co je ve vaší studii jednotkou nezávislé replikace? Kolik takových jednotek byste reálně zvládli prozkoumat a kolik měření byste udělali v každé z nich?
+Vraťte se ke své studii. Na které úrovni se mění prediktor, který vás zajímá? Co je ve vaší studii `r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotkou nezávislé replikace")`? Kolik takových jednotek byste reálně zvládli prozkoumat a kolik měření byste udělali v každé z nich?
 
 :::: {.box-result title="Ukázka: larvy vážek v tůních" collapse="true"}
 Okolí tůně (les nebo pole) se mění mezi tůněmi, ne mezi larvami. Jednotkou nezávislé replikace je proto tůň. Raději prozkoumáme víc tůní s menším počtem larev, například `r pocet_tuni_navrh` tůní po `r larev_v_tuni` larvách, než `r tuni_maly_navrh` tůně po `r larev_v_tuni_maly` larvách.
@@ -1514,7 +1514,7 @@ Když v zápisu modelu uvedeme vyschnutí před nádrží (`delka_tela_mm ~ vysc
 
 ## Vyschnutí a nádrž nesou stejnou informaci
 
-Proč model selhal? Každá nádrž buď vyschla, nebo nevyschla. Jakmile má každá nádrž v modelu vlastní koeficient, je v nich zahrnuto i vyschnutí: `r render_glossary_term("prumer", display = "průměr")` vyschlých nádrží je jen průměr několika nádrží. Pro samostatný koeficient vyschnutí už v datech nezbývá žádná informace.
+Proč model selhal? Každá nádrž buď vyschla, nebo nevyschla. Jakmile má každá nádrž v modelu vlastní koeficient, je v nich zahrnuto i vyschnutí: `r render_glossary_term("prumer", display = "průměr")` vyschlých nádrží je jen průměr několika nádrží. Pro samostatný koeficient vyschnutí už v datech nezbývá žádná informace. Jde o krajní případ `r render_glossary_term("korelace-predikatoru", display = "korelace prediktorů")`, kterou známe z lekce o více prediktorech: vyschnutí se dá z nádrže dopočítat beze zbytku, takže model nemůže oddělit, co patří kterému z nich.
 
 Dobře to ukáže mřížka modelu. Každý řádek zastupuje všechny žabky jedné nádrže (nádrže jsou seřazené jako ve schématu pokusu), každý sloupec jeden koeficient modelu s nádrží jako kategoriálním prediktorem a poslední sloupec koeficient vyschnutí. Jednička znamená, že sloupec patří k řádku. Mřížka pro přehlednost ukazuje všechny nádrže; v R se jedna nádrž stává referenční a její úroveň je součástí interceptu, takže pro ni tabulka koeficientů nemá vlastní řádek.
 
@@ -1965,7 +1965,7 @@ den_prumer_nevyschla <-
 
 Z vyschlých nádrží vylézaly žabky v `r render_glossary_term("prumer", display = "průměru")` později (`r format_cz(den_prumer_vyschla, 0)`. den pokusu) než z nevyschlých (`r format_cz(den_prumer_nevyschla, 0)`. den pokusu), a přitom byly menší. Je to vidět na velkých prázdných kruzích v pravém grafu: nádrže, ze kterých žabky vylézaly později, mají v průměru menší žabky, zatímco uvnitř každé nádrže přímka stoupá. Když všechny žabky smícháme dohromady, rozdíly **mezi** nádržemi překryjí vztah **uvnitř** nádrží a přímka vyjde téměř vodorovná. Vztah se ukáže, až když model porovnává žabky ze stejné nádrže.
 
-Tady nádrž jako `r render_glossary_term("pevny-faktor", display = "pevný faktor")` pomohla, protože den metamorfózy se mění uvnitř nádrží. Model porovnává žabky ze stejné nádrže a rozdíly mezi nádržemi z porovnání odstraní. Stejnou situaci známe z terénních pokusů s **bloky**: pole rozdělíme na několik částí s podobnými podmínkami a v každé části porovnáme všechna ošetření. Blok jako kategoriální prediktor odstraní rozdíly mezi částmi pole a porovnání ošetření se zpřesní. Totéž platí pro `r render_glossary_term("opakovana-mereni", display = "opakovaná měření")` jednoho jedince. <!-- TODO: add slug blok to pojmy.yaml -->
+Tady nádrž jako `r render_glossary_term("pevny-faktor", display = "pevný faktor")` pomohla, protože den metamorfózy se mění uvnitř nádrží. Model porovnává žabky ze stejné nádrže a rozdíly mezi nádržemi z porovnání odstraní. Stejnou situaci známe z terénních pokusů s **`r render_glossary_term("blok", display = "bloky")`**: pole rozdělíme na několik částí s podobnými podmínkami a v každé části porovnáme všechna ošetření. Blok jako kategoriální prediktor odstraní rozdíly mezi částmi pole a porovnání ošetření se zpřesní. Totéž platí pro `r render_glossary_term("opakovana-mereni", display = "opakovaná měření")` jednoho jedince.
 
 Pro otázku o vyschnutí nám ale pevný faktor nepomůže. Potřebujeme model, který zachová všechny žabky a přitom pozná, že vyschnutí se mění jen mezi nádržemi.
 
@@ -2141,7 +2141,7 @@ ggplot2::ggplot() +
   )
 ```
 
-Posuny nádrží v prostředním panelu vedou na obě strany, některé nahoru, jiné dolů, a jen málokterý je velký. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný `r render_glossary_term("normalni-rozdeleni", display = "normálnímu rozdělení")` z lekce o tvaru rozdělení. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`. Posuny jednotlivých skupin od průměru jsou pak **náhodné efekty**. <!-- TODO: add slug nahodny-efekt to pojmy.yaml -->
+Posuny nádrží v prostředním panelu vedou na obě strany, některé nahoru, jiné dolů, a jen málokterý je velký. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný `r render_glossary_term("normalni-rozdeleni", display = "normálnímu rozdělení")` z lekce o tvaru rozdělení. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`. Posuny jednotlivých skupin od průměru jsou pak **náhodné efekty**.
 
 Dolní panel ukazuje, proč na rozlišení obou vrstev záleží: tenké šedé čáry od žabek k průměru jejich nádrže jsou odchylky žabek, tedy residua vůči nádrži. `r render_glossary_term("linearni-model", display = "Lineární model")`, který nádrže nezná, sloučí posun nádrže a odchylku žabky do jediného `r render_glossary_term("residuum", display = "residua")`. Model s náhodným faktorem je drží odděleně: ví, které žabky sdílejí stejný posun, protože pocházejí ze stejné nádrže.
 
@@ -2247,11 +2247,11 @@ $$
 - $u_j$ je odchylka nádrže $j$ od průměru její úpravy, tedy posun její **výchozí úrovně**;
 - $e_{ij}$ je residuum, odchylka žabky $i$ od výchozí úrovně její nádrže.
 
-Nové je $u_j$. Model neodhaduje každou odchylku nádrže jako samostatný koeficient, jako to dělal pevný faktor. Předpokládá, že odchylky nádrží pocházejí z `r render_glossary_term("normalni-rozdeleni", display = "normálního rozdělení")` s průměrem 0 a s neznámou `r render_glossary_term("smerodatna-odchylka", display = "směrodatnou odchylkou")`, kterou z dat odhadne. Protože odchylka $u_j$ posouvá intercept každé nádrže, nazýváme tento člen **náhodný intercept**. Model, který obsahuje pevné efekty (vyschnutí) i náhodné efekty (nádrže), je **smíšený model**. <!-- TODO: add slugs nahodny-intercept, smiseny-model and pevny-efekt to pojmy.yaml -->
+Nové je $u_j$. Model neodhaduje každou odchylku nádrže jako samostatný koeficient, jako to dělal `r render_glossary_term("pevny-faktor", display = "pevný faktor")`. Předpokládá, že odchylky nádrží pocházejí z `r render_glossary_term("normalni-rozdeleni", display = "normálního rozdělení")` s průměrem 0 a s neznámou `r render_glossary_term("smerodatna-odchylka", display = "směrodatnou odchylkou")`, kterou z dat odhadne. Protože odchylka $u_j$ posouvá intercept každé nádrže, nazýváme tento člen **`r render_glossary_term("nahodny-intercept", display = "náhodný intercept")`**. Model, který obsahuje pevné efekty (vyschnutí) i `r render_glossary_term("nahodny-faktor", display = "náhodné efekty")` (nádrže), je **`r render_glossary_term("smiseny-model", display = "smíšený model")`**.
 
 ## Model s náhodným interceptem v R
 
-Funkce `lm()` ani `glm()`, se kterými jsme dosud pracovali, náhodné efekty odhadnout neumějí. Každý prediktor v nich dostane vlastní koeficienty, takže nádrž by v nich mohla být jen pevným faktorem, a to jsme už viděli, že nefunguje. Pro smíšené modely existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:
+Funkce `lm()` ani `glm()`, se kterými jsme dosud pracovali, `r render_glossary_term("nahodny-faktor", display = "náhodné efekty")` odhadnout neumějí. Každý prediktor v nich dostane vlastní koeficienty, takže nádrž by v nich mohla být jen `r render_glossary_term("pevny-faktor", display = "pevným faktorem")`, a to jsme už viděli, že nefunguje. Pro `r render_glossary_term("smiseny-model", display = "smíšené modely")` existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:
 
 | Balíček a funkce | Složitost | Všestrannost | Nevýhody |
 |---|---|---|---|
@@ -2326,7 +2326,7 @@ shoda_glmmtmb_lm <-
   )
 ```
 
-`r if (shoda_glmmtmb_lm) "Oba modely odhadly stejný intercept i stejný rozdíl po vyschnutí." else "Oba modely odhadly téměř stejné koeficienty."` Do vzorce stačí přidat náhodný intercept pro nádrž:
+`r if (shoda_glmmtmb_lm) "Oba modely odhadly stejný intercept i stejný rozdíl po vyschnutí." else "Oba modely odhadly téměř stejné koeficienty."` Do vzorce stačí přidat `r render_glossary_term("nahodny-intercept", display = "náhodný intercept")` pro nádrž:
 
 ```{r}
 #| label: odhadnout-smiseny-model
@@ -2374,7 +2374,7 @@ ci_smiseny <-
   stats::confint(mod_smiseny_skryty, parm = "beta_")["vyschnutivyschla", 1:2]
 ```
 
-Horní část výstupu (`AIC`, `BIC`, `logLik`) zatím nepotřebujeme. Řádek začínající `Number of obs` potvrzuje, že model zná `r pocet_zabek` žabek v `r pocet_nadrzi` nádržích. V části `Conditional model` najdeme tabulku pevných efektů. Čte se stejně jako u `lm()`: `r render_glossary_term("intercept", display = "intercept")` je `r render_glossary_term("prumer", display = "průměr")` nevyschlých nádrží a koeficient `vyschnutivyschla` rozdíl vyschlých nádrží. Žabky z vyschlých nádrží jsou podle smíšeného modelu o `r format_cz(abs(odhad_smiseny), 2)` mm menší, se `r render_glossary_term("standardni-chyba", display = "standardní chybou")` `r format_cz(se_smiseny, 3)` mm a s 95% `r render_glossary_term("interval-spolehlivosti", display = "intervalem spolehlivosti")` od `r format_cz(ci_smiseny[1], 2)` do `r format_cz(ci_smiseny[2], 2)` mm.
+Horní část výstupu (`AIC`, `BIC`, `logLik`) zatím nepotřebujeme. Řádek začínající `Number of obs` potvrzuje, že model zná `r pocet_zabek` žabek v `r pocet_nadrzi` nádržích. V části `Conditional model` najdeme tabulku `r render_glossary_term("pevny-faktor", display = "pevných efektů")`. Čte se stejně jako u `lm()`: `r render_glossary_term("intercept", display = "intercept")` je `r render_glossary_term("prumer", display = "průměr")` nevyschlých nádrží a koeficient `vyschnutivyschla` rozdíl vyschlých nádrží. Žabky z vyschlých nádrží jsou podle `r render_glossary_term("smiseny-model", display = "smíšeného modelu")` o `r format_cz(abs(odhad_smiseny), 2)` mm menší, se `r render_glossary_term("standardni-chyba", display = "standardní chybou")` `r format_cz(se_smiseny, 3)` mm a s 95% `r render_glossary_term("interval-spolehlivosti", display = "intervalem spolehlivosti")` od `r format_cz(ci_smiseny[1], 2)` do `r format_cz(ci_smiseny[2], 2)` mm.
 
 **Standardní chyba je téměř stejná jako v modelu z průměrů nádrží (`r format_cz(se_prumery, 3)` mm), ačkoli model pracuje se všemi `r pocet_zabek` žabkami.** Smíšený model tedy „poznal", že vyschnutí se mění jen mezi `r pocet_nadrzi` nádržemi.
 
@@ -2401,7 +2401,7 @@ V části `Random effects` výstupu jsou dva řádky:
 - `nadrz (Intercept)`: `r render_glossary_term("smerodatna-odchylka", display = "směrodatná odchylka")` výchozích úrovní nádrží, `r format_cz(sd_nadrze, 2)` mm. Typická nádrž se od `r render_glossary_term("prumer", display = "průměru")` své úpravy liší asi o `r format_cz(sd_nadrze, 1)` mm.
 - `Residual`: směrodatná odchylka `r render_glossary_term("residuum", display = "residuí")`, `r format_cz(sd_zabky, 2)` mm. Typická žabka se od výchozí úrovně své nádrže liší asi o `r format_cz(sd_zabky, 1)` mm.
 
-Výchozí úrovně nádrží si lze nakreslit i bez dalších balíčků. Následující kód vezme žabky seřazené podle průměru jejich nádrže, obarví je podle úpravy, pro každou nádrž spočítá její výchozí úroveň (odhad pro danou úpravu plus odchylka nádrže z `glmmTMB::ranef()`) a vedle ní vykreslí odhad jen z pevných efektů pro obě úpravy.
+Výchozí úrovně nádrží si lze nakreslit i bez dalších balíčků. Následující kód vezme žabky seřazené podle průměru jejich nádrže, obarví je podle úpravy, pro každou nádrž spočítá její výchozí úroveň (odhad pro danou úpravu plus odchylka nádrže z `glmmTMB::ranef()`) a vedle ní vykreslí odhad jen z `r render_glossary_term("pevny-faktor", display = "pevných efektů")` pro obě úpravy.
 
 ```{r}
 #| label: nakreslit-smiseny-model
@@ -2649,7 +2649,7 @@ ggplot2::ggplot(
 
 Kdyby v každé z `r pocet_nadrzi` nádrží vyrostla jediná žabka, měli bychom `r pocet_nadrzi` nezávislých žabek. V našem pokusu vyrostlo v nádrži v `r render_glossary_term("prumer", display = "průměru")` asi `r format_cz(prumer_zabek_v_nadrzi, 0)` žabek a celkem `r pocet_zabek` žabek přináší o vyschnutí asi tolik informace jako **`r format_cz(efektivni_pocet_zabek, 0)` nádrží s jedinou žabkou**. To je víc než `r pocet_nadrzi`, protože žabky z jedné nádrže si nejsou úplně stejné, ale mnohem méně než `r pocet_zabek`. Kdybychom v každé nádrži změřili `r zabek_v_nadrzi_scenar` žabek, odpovídalo by to asi `r format_cz(efektivni_pocet_scenar, 0)` nádržím s jedinou žabkou, tedy jen o málo víc. S `r pocet_nadrzi` nádržemi se křivka zastaví u stropu asi `r format_cz(strop_efektivni, 0)` nádrží s jedinou žabkou, ať v nádržích změříme žabek kolik chceme. Víc informace o vyschnutí může přinést jen víc nádrží.
 
-Odhad souhlasí s tím, co ukázaly modely. Když `r pocet_zabek` žabek vydá jen za asi `r format_cz(efektivni_pocet_zabek, 0)` nezávislých, tedy za asi `r format_cz(pocet_zabek / efektivni_pocet_zabek, 1)`krát méně, `r render_glossary_term("standardni-chyba", display = "standardní chyba")` vyjde zhruba `r format_cz(sqrt(pocet_zabek / efektivni_pocet_zabek), 1)`krát větší. Smíšený model dal standardní chybu `r format_cz(pomer_se_smiseny, 1)`krát větší než model, který počítá každou žabku zvlášť.
+Odhad souhlasí s tím, co ukázaly modely. Když `r pocet_zabek` žabek vydá jen za asi `r format_cz(efektivni_pocet_zabek, 0)` nezávislých, tedy za asi `r format_cz(pocet_zabek / efektivni_pocet_zabek, 1)`krát méně, `r render_glossary_term("standardni-chyba", display = "standardní chyba")` vyjde zhruba `r format_cz(sqrt(pocet_zabek / efektivni_pocet_zabek), 1)`krát větší. `r render_glossary_term("smiseny-model", display = "Smíšený model")` dal standardní chybu `r format_cz(pomer_se_smiseny, 1)`krát větší než model, který počítá každou žabku zvlášť.
 
 ::: {.box-data title="Doplňující: jak se počet nádrží s jedinou žabkou odhaduje" collapse="true"}
 Slovy: počet žabek vydělíme číslem, které roste s počtem žabek v nádrži a s podílem variability mezi nádržemi.
@@ -2755,7 +2755,7 @@ data_tri_nadrze <-
 vec_tri_pocty <- dplyr::pull(data_tri_nadrze, .data$pocet_zabek)
 ```
 
-Smíšený model odhadl pro každou nádrž její výchozí úroveň: `r render_glossary_term("prumer", display = "průměr")` úpravy plus posun nádrže. Leží tato úroveň přesně na průměru žabek z nádrže? Podívejme se na nejmenší nádrž (`r vec_tri_pocty[1]` žabek), jednu středně velkou (`r vec_tri_pocty[2]`) a největší (`r vec_tri_pocty[3]`).
+`r render_glossary_term("smiseny-model", display = "Smíšený model")` odhadl pro každou nádrž její výchozí úroveň: `r render_glossary_term("prumer", display = "průměr")` úpravy plus posun nádrže. Leží tato úroveň přesně na průměru žabek z nádrže? Podívejme se na nejmenší nádrž (`r vec_tri_pocty[1]` žabek), jednu středně velkou (`r vec_tri_pocty[2]`) a největší (`r vec_tri_pocty[3]`).
 
 ::: {.box-question title="Odhadněte předem"}
 Kam podle vás model umístí výchozí úroveň malé nádrže a kam velké: na průměr žabek z nádrže, na průměr úpravy, nebo někam mezi?
@@ -2984,7 +2984,7 @@ Výchozí úrovně nádrží ze smíšeného modelu leží blízko průměrů n�
 
 ## Co prozradí residua a výchozí úrovně nádrží
 
-Ze čtyř podmínek, které musí být u `r render_glossary_term("linearni-model", display = "lineárního modelu")` rozumné, selhala u modelu se všemi žabkami nezávislost `r render_glossary_term("pozorovani", display = "pozorování")`. Smíšený model s podobností žabek z jedné nádrže počítá: ví, které žabky sdílejí nádrž, a `r render_glossary_term("nejistota", display = "nejistotu")` rozdílu po vyschnutí posuzuje podle počtu nádrží. Zbývá zkontrolovat tvar `r render_glossary_term("residuum", display = "residuí")`, podobně jako v lekci o tvaru rozdělení, a rozptýlení residuí kolem odhadů. U smíšeného modelu máme navíc odhadnuté odchylky nádrží, o kterých model předpokládá, že pocházejí z `r render_glossary_term("normalni-rozdeleni", display = "normálního rozdělení")`.
+Ze čtyř podmínek, které musí být u `r render_glossary_term("linearni-model", display = "lineárního modelu")` rozumné, selhala u modelu se všemi žabkami nezávislost `r render_glossary_term("pozorovani", display = "pozorování")`. `r render_glossary_term("smiseny-model", display = "Smíšený model")` s podobností žabek z jedné nádrže počítá: ví, které žabky sdílejí nádrž, a `r render_glossary_term("nejistota", display = "nejistotu")` rozdílu po vyschnutí posuzuje podle počtu nádrží. Zbývá zkontrolovat tvar `r render_glossary_term("residuum", display = "residuí")`, podobně jako v lekci o tvaru rozdělení, a rozptýlení residuí kolem odhadů. U smíšeného modelu máme navíc odhadnuté odchylky nádrží, o kterých model předpokládá, že pocházejí z `r render_glossary_term("normalni-rozdeleni", display = "normálního rozdělení")`.
 
 ```{r}
 #| label: zkontrolovat-residua-smiseneho-modelu
@@ -3124,6 +3124,48 @@ Stojí závěr o vyschnutí na tvaru residuí jednotlivých žabek? Model z `r r
 
 Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen `r pocet_nadrzi`, takže jejich tvar posuzujeme jen hrubě.
 
+::: {.box-data title="Doplňující: nestojí závěr na jediné nádrži?" collapse="true"}
+Vliv jednotlivých pozorování známe z přímky pro kosatce: měří ho `r render_glossary_term("cookova-vzdalenost", display = "Cookova vzdálenost")`. U žabek nás nezajímá vliv jedné žabky, ale jedné nádrže, protože nezávislou odpověď dává nádrž. Cookovu vzdálenost proto spočítáme pro model průměrů nádrží a model pak odhadneme znovu bez nejvlivnější nádrže.
+
+```{r}
+#| label: spocitat-cookovu-vzdalenost-nadrzi
+#| echo: true
+#| eval: true
+
+# Cookova vzdálenost každé nádrže v modelu průměrů nádrží
+vec_cook_nadrze <- cooks.distance(model = mod_prumery_nadrzi)
+
+# Nejvlivnější nádrž a její Cookova vzdálenost
+data_nadrze[which.max(vec_cook_nadrze), ]
+max(vec_cook_nadrze)
+
+# Model průměrů bez nejvlivnější nádrže
+mod_bez_nejvlivnejsi <-
+  lm(
+    formula = delka_tela_mm ~ vyschnuti,
+    data = data_nadrze[-which.max(vec_cook_nadrze), ]
+  )
+
+confint(object = mod_bez_nejvlivnejsi)
+```
+
+```{r}
+#| label: vytahnout-vliv-nadrzi
+#| echo: false
+nadrz_nejvlivnejsi <-
+  as.character(data_nadrze$nadrz[which.max(vec_cook_nadrze)])
+cook_nejvetsi <- max(vec_cook_nadrze)
+hranice_cook_nadrze <- 4 / nrow(data_nadrze)
+pocet_nad_hranici_cook <- sum(vec_cook_nadrze > hranice_cook_nadrze)
+odhad_bez_nejvlivnejsi <-
+  stats::coef(mod_bez_nejvlivnejsi)[["vyschnutivyschla"]]
+ci_bez_nejvlivnejsi <-
+  stats::confint(mod_bez_nejvlivnejsi)["vyschnutivyschla", ]
+```
+
+Největší Cookovu vzdálenost má nádrž `r nadrz_nejvlivnejsi` (`r format_cz(cook_nejvetsi, 2)`); orientační hranici 4/n = `r format_cz(hranice_cook_nadrze, 2)` `r if (pocet_nad_hranici_cook == 1) "přesahuje jen ona" else paste("přesahuje", pocet_nad_hranici_cook, "nádrží")`. Stejně jako u kosatců to není pravidlo pro mazání dat, jen upozornění, kterou nádrž si prohlédnout. Bez ní vychází rozdíl po vyschnutí `r format_cz(odhad_bez_nejvlivnejsi, 1)` mm místo `r format_cz(odhad_prumery, 1)` mm (95% `r render_glossary_term("interval-spolehlivosti", display = "interval spolehlivosti")` `r format_cz(ci_bez_nejvlivnejsi[1], 1)` až `r format_cz(ci_bez_nejvlivnejsi[2], 1)` mm). Závěr se tedy nemění: na jediné nádrži nestojí.
+:::
+
 ::: {.box-data title="Doplňující: platí totéž pro suchou hmotnost?" collapse="true"}
 ```{r}
 #| label: srovnat-suchou-hmotnost
@@ -3179,7 +3221,7 @@ Suchá hmotnost dává stejný obraz. Podle smíšeného modelu vážily žabky 
 
 ## Jakou část variability zachytil model se všemi žabkami?
 
-U lineárních modelů jsme se ptali, jakou část `r render_glossary_term("variabilita", display = "variability")` odezvy model zachytí. Odpověď dával `r render_glossary_term("r2", display = "koeficient determinace R²")`. Stejnou otázku si položíme i u smíšeného modelu. Abychom ji mohli zodpovědět, připomeneme si na modelu, který počítá každou žabku zvlášť, odkud se R² bere.
+U lineárních modelů jsme se ptali, jakou část `r render_glossary_term("variabilita", display = "variability")` odezvy model zachytí. Odpověď dával `r render_glossary_term("r2", display = "koeficient determinace R²")`. Stejnou otázku si položíme i u `r render_glossary_term("smiseny-model", display = "smíšeného modelu")`. Abychom ji mohli zodpovědět, připomeneme si na modelu, který počítá každou žabku zvlášť, odkud se R² bere.
 
 ```{r}
 #| label: spocitat-soucty-ctvercu-vsech-zabek
@@ -3246,11 +3288,11 @@ $$
 R^2 = \frac{\text{rozptyl zachycený vyschnutím}}{\text{rozptyl délek}} = \frac{`r format_cz_math(rozptyl_odhadu_vsechny, 2)`}{`r format_cz_math(rozptyl_delky, 2)`} = `r format_cz_math(r2_rozptyly_vsechny, 2)`
 $$
 
-Obě cesty vedou ke stejnému číslu. Pohled přes rozptyly se hodí pro smíšený model, protože ten ve výstupu neukazuje součty čtverců, ale směrodatné odchylky, ze kterých rozptyly snadno dostaneme.
+Obě cesty vedou ke stejnému číslu. Pohled přes rozptyly se hodí pro `r render_glossary_term("smiseny-model", display = "smíšený model")`, protože ten ve výstupu neukazuje součty čtverců, ale směrodatné odchylky, ze kterých rozptyly snadno dostaneme.
 
 ## Tři části variability v délce žabek
 
-V modelu se všemi žabkami tvořila residua jednu velkou část. Smíšený model z ní oddělil rozdíly mezi nádržemi. Z části `Random effects` jsme už přečetli rozptyl mezi nádržemi a rozptyl mezi žabkami v jedné nádrži. Spolu s rozptylem zachyceným vyschnutím tak máme tři části `r render_glossary_term("variabilita", display = "variability")`:
+V modelu se všemi žabkami tvořila residua jednu velkou část. `r render_glossary_term("smiseny-model", display = "Smíšený model")` z ní oddělil rozdíly mezi nádržemi. Z části `Random effects` jsme už přečetli rozptyl mezi nádržemi a rozptyl mezi žabkami v jedné nádrži. Spolu s rozptylem zachyceným vyschnutím tak máme tři části `r render_glossary_term("variabilita", display = "variability")`:
 
 $$
 \begin{aligned}
@@ -3451,10 +3493,8 @@ V části o rozdílech mezi nádržemi a mezi žabkami jsme spočítali, že na 
 
 Ze tří částí variability můžeme spočítat dvě různá `r render_glossary_term("r2", display = "R²")`. Liší se tím, které části počítáme jako zachycené modelem:
 
-<!-- TODO: add slugs marginalni-r2 and podminene-r2 to slovnik -->
-
-- **Marginální R²** počítá jako zachycenou jen část připadající na pevné efekty, tady na vyschnutí. Odpovídá na otázku: kolik variability zachytí prediktor, který nás zajímá?
-- **Podmíněné R²** počítá jako zachycené pevné i náhodné efekty, tady vyschnutí i rozdíly mezi nádržemi. Odpovídá na otázku: kolik variability zachytí celý model, když zná i výchozí úrovně nádrží?
+- **`r render_glossary_term("marginalni-r2", display = "Marginální R²")`** počítá jako zachycenou jen část připadající na `r render_glossary_term("pevny-faktor", display = "pevné efekty")`, tady na vyschnutí. Odpovídá na otázku: kolik variability zachytí prediktor, který nás zajímá?
+- **`r render_glossary_term("podminene-r2", display = "Podmíněné R²")`** počítá jako zachycené pevné i `r render_glossary_term("nahodny-faktor", display = "náhodné efekty")`, tady vyschnutí i rozdíly mezi nádržemi. Odpovídá na otázku: kolik variability zachytí celý model, když zná i výchozí úrovně nádrží?
 
 Slovy:
 
@@ -3520,9 +3560,9 @@ Argument `re.form = NA` říká funkci `predict()`, aby počítala odhady bez v�
 
 ## Co R² smíšeného modelu říká a co ne
 
-Pro R² smíšeného modelu platí stejná omezení jako pro R² lineárního modelu. Popisuje data, na kterých byl model odhadnut. Neříká, jestli jsou splněny předpoklady modelu, ty jsme kontrolovali na residuích. A neříká ani, jak přesně model odhadne délku jedné konkrétní žabky. U smíšeného modelu k tomu přibývají tři věci:
+Pro R² `r render_glossary_term("smiseny-model", display = "smíšeného modelu")` platí stejná omezení jako pro R² lineárního modelu. Popisuje data, na kterých byl model odhadnut. Neříká, jestli jsou splněny předpoklady modelu, ty jsme kontrolovali na residuích. A neříká ani, jak přesně model odhadne délku jedné konkrétní žabky. U smíšeného modelu k tomu přibývají tři věci:
 
-- **Vysoké podmíněné R² neznamená, že vyschnutí je důležité.** Velkou část podmíněného R² mohou tvořit rozdíly mezi nádržemi, které mají jiné příčiny. O vyschnutí vypovídá marginální R² a hlavně odhad rozdílu s jeho `r render_glossary_term("interval-spolehlivosti", display = "intervalem spolehlivosti")`.
+- **Vysoké `r render_glossary_term("podminene-r2", display = "podmíněné R²")` neznamená, že vyschnutí je důležité.** Velkou část podmíněného R² mohou tvořit rozdíly mezi nádržemi, které mají jiné příčiny. O vyschnutí vypovídá `r render_glossary_term("marginalni-r2", display = "marginální R²")` a hlavně odhad rozdílu s jeho `r render_glossary_term("interval-spolehlivosti", display = "intervalem spolehlivosti")`.
 - **Rozdíly mezi nádržemi model nevysvětluje, jen je popisuje.** Víme, že se nádrže liší, ale ne proč. Kdybychom v každé nádrži změřili třeba teplotu vody nebo hustotu pulců, mohli bychom je přidat jako prediktory a část rozptylu mezi nádržemi by se přesunula do zachycené části.
 - **R² smíšeného modelu nelze srovnávat s R² modelu z průměrů nádrží.** Model z průměrů nádrží má R² `r format_cz(r2_prumery, 2)`, ale jeho odezvou je průměr nádrže, ne délka žabky. Průměry kolísají mnohem méně než jednotlivé žabky, proto je podíl zachycené variability vyšší. R² se dá porovnávat jen mezi modely se stejnou odezvou a stejnými pozorováními.
 
@@ -3568,11 +3608,11 @@ knitr::kable(
 )
 ```
 
-Všechny postupy kromě `r render_glossary_term("pevny-faktor", display = "pevného faktoru")` odhadly podobný rozdíl. Liší se v tom, kolik nezávislé informace si myslí, že mají. Model se všemi žabkami `r render_glossary_term("nejistota", display = "nejistotu")` podhodnotil, model z `r render_glossary_term("prumer", display = "průměrů")` a smíšený model ji odhadly podobně. Smíšený model navíc zachoval všechny žabky, takže by do něj šly přidat i `r render_glossary_term("prediktor", display = "prediktory")`, které se mění u jednotlivých žabek, například den metamorfózy. U žabek to ale chce opatrnost: vyschnutí metamorfózu oddaluje, a model se dnem by proto odpovídal na jinou otázku než o celkovém rozdílu po vyschnutí.
+Všechny postupy kromě `r render_glossary_term("pevny-faktor", display = "pevného faktoru")` odhadly podobný rozdíl. Liší se v tom, kolik nezávislé informace si myslí, že mají. Model se všemi žabkami `r render_glossary_term("nejistota", display = "nejistotu")` podhodnotil, model z `r render_glossary_term("prumer", display = "průměrů")` a `r render_glossary_term("smiseny-model", display = "smíšený model")` ji odhadly podobně. Smíšený model navíc zachoval všechny žabky, takže by do něj šly přidat i `r render_glossary_term("prediktor", display = "prediktory")`, které se mění u jednotlivých žabek, například den metamorfózy. U žabek to ale chce opatrnost: vyschnutí metamorfózu oddaluje, a model se dnem by proto odpovídal na jinou otázku než o celkovém rozdílu po vyschnutí.
 
 Kdy tedy stačí jednodušší řešení? Pokud se zkoumaný prediktor mění jen mezi skupinami, skupiny mají podobný počet pozorování a žádný další prediktor se nemění uvnitř skupin, dá model z průměrů skupin prakticky stejnou odpověď jako smíšený model. Smíšený model se vyplatí, když se počty pozorování ve skupinách výrazně liší nebo když chceme do modelu přidat i prediktory, které se mění uvnitř skupin.
 
-Náhodný intercept dovoluje nádržím různou výchozí úroveň, ale sklon vztahu je pro všechny stejný; dalším krokem by byl **náhodný sklon** `(1 + den_pokusu | nadrz)`, ve kterém se podle nádrže liší i sklon, například vztahu délky ke dni metamorfózy; jeho interpretace ale přesahuje rámec této lekce.
+`r render_glossary_term("nahodny-intercept", display = "Náhodný intercept")` dovoluje nádržím různou výchozí úroveň, ale sklon vztahu je pro všechny stejný; dalším krokem by byl **náhodný sklon** `(1 + den_pokusu | nadrz)`, ve kterém se podle nádrže liší i sklon, například vztahu délky ke dni metamorfózy; jeho interpretace ale přesahuje rámec této lekce.
 
 ::: {.box-question title="Vaše vlastní studie: zápis modelu"}
 Napište vzorec modelu pro svou studii ve tvaru `odezva ~ prediktor + (1 | jednotka)`. Co bude jeden řádek vaší tabulky?
@@ -3604,7 +3644,7 @@ Pro každou situaci rozhodněte, zda byste skupinovou proměnnou použili jako `
 
 1. Pokus v květináčích porovnává růst tří konkrétních druhů trav.
 2. Na 20 lokalitách podél řeky měříte délku pstruhů a zajímá vás vliv teploty vody.
-3. Na poli je 8 bloků a v každém bloku jsou všechny čtyři dávky hnojiva.
+3. Na poli je 8 `r render_glossary_term("blok", display = "bloků")` a v každém bloku jsou všechny čtyři dávky hnojiva.
 4. Každého z 30 netopýrů zvážíte v pěti různých měsících.
 5. Porovnáváte délku křídla samců a samic.
 6. Velikost ryb měříte jen ve třech jezerech.
@@ -3621,7 +3661,7 @@ Pro každou situaci rozhodněte, zda byste skupinovou proměnnou použili jako `
 
 ## Když nepomůže ani model: jedno ošetřené povodí
 
-Smíšený model pozná, kolik nezávislých jednotek v datech je, ale nemůže je vytvořit. V experimentálním lese Hubbard Brook v USA výzkumníci pohnojili vápníkem celé jedno lesní povodí potoka a srovnávali ho s jedním sousedním, neošetřeným povodím. Ve dvou povodích změřili stovky semenáčků javoru. Úprava se ale týkala celého povodí a ošetřené povodí bylo jen jedno. Jakýkoli rozdíl mezi semenáčky může stejně dobře pocházet z vápníku jako z toho, čím se tato dvě povodí lišila odjakživa.
+`r render_glossary_term("smiseny-model", display = "Smíšený model")` pozná, kolik nezávislých jednotek v datech je, ale nemůže je vytvořit. V experimentálním lese Hubbard Brook v USA výzkumníci pohnojili vápníkem celé jedno lesní povodí potoka a srovnávali ho s jedním sousedním, neošetřeným povodím. Ve dvou povodích změřili stovky semenáčků javoru. Úprava se ale týkala celého povodí a ošetřené povodí bylo jen jedno. Jakýkoli rozdíl mezi semenáčky může stejně dobře pocházet z vápníku jako z toho, čím se tato dvě povodí lišila odjakživa.
 
 Podobně je tomu u pstruhů z potoka Mack Creek v Oregonu: jeden úsek potoka protéká pasekou, druhý starým lesem. Ryb je v datech stovky, ale každé prostředí (paseka, starý les) zastupuje jen jeden úsek.
 
@@ -3633,7 +3673,7 @@ Když má každá úprava jen jednu nezávislou jednotku, žádný model z dat n
 Které skupinové proměnné ve vaší studii budou `r render_glossary_term("pevny-faktor", display = "pevné")` a které náhodné? Má každá úroveň zkoumaného `r render_glossary_term("prediktor", display = "prediktoru")` několik nezávislých jednotek, nebo jen jednu?
 
 :::: {.box-result title="Ukázka: larvy vážek v tůních" collapse="true"}
-Okolí tůně (les, pole) je pevný faktor. Tůň je náhodný faktor, stejně jako oblast, pokud jsme tůně vybírali v oblastech. Lesních i polních tůní musí být několik, ideálně v každé oblasti; jedna lesní a jedna polní tůň by byly stejná past jako jedno pohnojené povodí.
+Okolí tůně (les, pole) je pevný faktor. Tůň je `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`, stejně jako oblast, pokud jsme tůně vybírali v oblastech. Lesních i polních tůní musí být několik, ideálně v každé oblasti; jedna lesní a jedna polní tůň by byly stejná past jako jedno pohnojené povodí.
 ::::
 :::
 
@@ -3642,11 +3682,11 @@ Okolí tůně (les, pole) je pevný faktor. Tůň je náhodný faktor, stejně j
 Se všemi nástroji z této lekce můžeme odpovědět na hlavní otázku.
 
 ::: {.box-result title="Odpověď na hlavní otázku"}
-V našem pokusu ano: žabky z vyschlých nádrží byly na konci metamorfózy v `r render_glossary_term("prumer", display = "průměru")` o `r format_cz(abs(odhad_smiseny), 1)` mm kratší (95% `r render_glossary_term("interval-spolehlivosti", display = "interval spolehlivosti")` `r format_cz(abs(ci_smiseny[2]), 1)` až `r format_cz(abs(ci_smiseny[1]), 1)` mm). **Jistotu tohoto závěru ale určuje `r pocet_nadrzi` nádrží, ne `r pocet_zabek` žabek:** `r render_glossary_term("standardni-chyba", display = "standardní chyba")` rozdílu je ve smíšeném modelu `r format_cz(se_smiseny, 3)` mm, zhruba `r format_cz(se_smiseny / se_vsechny, 1)`krát větší než v modelu, který počítá každou žabku zvlášť.
+V našem pokusu ano: žabky z vyschlých nádrží byly na konci metamorfózy v `r render_glossary_term("prumer", display = "průměru")` o `r format_cz(abs(odhad_smiseny), 1)` mm kratší (95% `r render_glossary_term("interval-spolehlivosti", display = "interval spolehlivosti")` `r format_cz(abs(ci_smiseny[2]), 1)` až `r format_cz(abs(ci_smiseny[1]), 1)` mm). **Jistotu tohoto závěru ale určuje `r pocet_nadrzi` nádrží, ne `r pocet_zabek` žabek:** `r render_glossary_term("standardni-chyba", display = "standardní chyba")` rozdílu je ve `r render_glossary_term("smiseny-model", display = "smíšeném modelu")` `r format_cz(se_smiseny, 3)` mm, zhruba `r format_cz(se_smiseny / se_vsechny, 1)`krát větší než v modelu, který počítá každou žabku zvlášť.
 :::
 
 ::: {.box-question title="Napište závěr"}
-Napište dvě až tři věty závěru: jak velký je rozdíl mezi žabkami z vyschlých a nevyschlých nádrží, jak přesně ho známe, co bylo jednotkou nezávislé replikace a jaké je hlavní omezení studie. Potom svůj závěr porovnejte s možnou odpovědí.
+Napište dvě až tři věty závěru: jak velký je rozdíl mezi žabkami z vyschlých a nevyschlých nádrží, jak přesně ho známe, co bylo `r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotkou nezávislé replikace")` a jaké je hlavní omezení studie. Potom svůj závěr porovnejte s možnou odpovědí.
 :::
 
 ::: {.box-result title="Možná odpověď" collapse="true"}
@@ -3669,9 +3709,9 @@ Celá lekce ukázala, že o tom, co z dat půjde říct, se rozhoduje dřív, ne
 ::: {.box-rule title="Sedm otázek před prvním měřením"}
 1. **Jaká je otázka a co budu měřit?** Organismus, `r render_glossary_term("odezva", display = "odezva")` a její jednotka.
 2. **Na které úrovni se mění `r render_glossary_term("prediktor", display = "prediktor")`, který mě zajímá?** U jednotlivých organismů, nebo jen mezi skupinami (tůně, lokality, nádrže)?
-3. **Co je jednotka nezávislé replikace?** Nejmenší jednotka, které byla úprava nebo hodnota prediktoru přidělena nezávisle na ostatních.
+3. **Co je `r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotka nezávislé replikace")`?** Nejmenší jednotka, které byla úprava nebo hodnota prediktoru přidělena nezávisle na ostatních.
 4. **Kolik jednotek a kolik měření v každé?** Pro prediktor, který se mění mezi skupinami, je počet skupin důležitější než počet měření ve skupině.
-5. **Co se mění uvnitř jednotek a dá se využít?** Bloky, dvojice, `r render_glossary_term("opakovana-mereni", display = "opakovaná měření")` stejného jedince.
+5. **Co se mění uvnitř jednotek a dá se využít?** `r render_glossary_term("blok", display = "Bloky")`, dvojice, `r render_glossary_term("opakovana-mereni", display = "opakovaná měření")` stejného jedince.
 6. **Které skupinové proměnné budou `r render_glossary_term("pevny-faktor", display = "pevné")` a které náhodné?** Zajímají mě konkrétní úrovně? Je jich dost?
 7. **Jak bude vypadat model?** Zapište vzorec dřív, než začnete sbírat data.
 :::
@@ -3687,10 +3727,10 @@ Ukázkovou studii z rámečků „Vaše vlastní studie" lze složit do jednoho 
 | Otázka | Mají larvy vážek v tůních obklopených lesem jinou délku těla než v tůních mezi poli? |
 | Odezva | délka těla larvy (mm) |
 | Prediktor | okolí tůně: `les`, nebo `pole`; mění se jen mezi tůněmi |
-| Jednotka nezávislé replikace | tůň |
+| `r render_glossary_term("jednotka-nezavisle-replikace", display = "Jednotka nezávislé replikace")` | tůň |
 | Rozsah | `r pocet_oblasti` oblastí, v každé `r tuni_typu_v_oblasti` lesní a `r tuni_typu_v_oblasti` polní tůně, v každé tůni `r larev_v_tuni` larev: `r pocet_tuni_navrh` tůní, `r larev_celkem` larev |
-| Co se mění uvnitř | velikost a stadium larev, datum odběru; oblast funguje jako blok |
-| Pevné a náhodné faktory | okolí pevný faktor; tůň a oblast náhodné faktory |
+| Co se mění uvnitř | velikost a stadium larev, datum odběru; oblast funguje jako `r render_glossary_term("blok", display = "blok")` |
+| Pevné a `r render_glossary_term("nahodny-faktor", display = "náhodné faktory")` | okolí `r render_glossary_term("pevny-faktor", display = "pevný faktor")`; tůň a oblast náhodné faktory |
 | Hlavní rizika | lesní a polní tůně se mohou lišit i velikostí nebo hloubkou; některé tůně mohou během léta vyschnout |
 
 : Návrh studie larev vážek od otázky po model.
@@ -3711,10 +3751,10 @@ Odpovědi z pěti rámečků „Vaše vlastní studie" můžete sepsat do jednoh
 1. **Otázka:** …
 2. **Organismus a odezva (jednotka):** …
 3. **Prediktor a úroveň, na které se mění:** …
-4. **Jednotka nezávislé replikace:** …
+4. **`r render_glossary_term("jednotka-nezavisle-replikace", display = "Jednotka nezávislé replikace")`:** …
 5. **Počet jednotek a počet měření v každé z nich:** …
-6. **Bloky, dvojice nebo opakovaná měření:** …
-7. **Pevné a náhodné faktory:** …
+6. **`r render_glossary_term("blok", display = "Bloky")`, dvojice nebo opakovaná měření:** …
+7. **Pevné a `r render_glossary_term("nahodny-faktor", display = "náhodné faktory")`:** …
 8. **Vzorec modelu:** `odezva ~ prediktor + (1 | jednotka)`
 9. **Největší riziko návrhu a jak ho zmenším:** …
 :::
@@ -3730,7 +3770,7 @@ Funkce `glmmTMB()`, kterou jsme použili, takové modely umí také. Stačí jí
 - Počet řádků v tabulce není totéž co počet nezávislých opakování. Rozhoduje úroveň, na které se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`.
 - `r render_glossary_term("pseudoreplikace", display = "Pseudoreplikace")` obvykle nezmění odhad `r render_glossary_term("efekt", display = "efektu")`, ale podhodnotí jeho `r render_glossary_term("nejistota", display = "nejistotu")`: příliš malá `r render_glossary_term("standardni-chyba", display = "standardní chyba")`, příliš úzký interval, příliš mnoho `r render_glossary_term("stupne-volnosti", display = "stupňů volnosti")` a častější falešné poplachy.
 - Model z `r render_glossary_term("prumer", display = "průměrů")` skupin je poctivé řešení, ale ztrácí informaci uvnitř skupin. Skupina jako `r render_glossary_term("pevny-faktor", display = "pevný faktor")` pomůže jen pro prediktory, které se mění uvnitř skupin.
-- Smíšený model s náhodným `r render_glossary_term("intercept", display = "interceptem")` dává každé skupině vlastní výchozí úroveň, zachová všechna pozorování a nejistotu prediktoru, který se mění mezi skupinami, posoudí podle počtu skupin.
+- `r render_glossary_term("smiseny-model", display = "Smíšený model")` s náhodným `r render_glossary_term("intercept", display = "interceptem")` dává každé skupině vlastní výchozí úroveň, zachová všechna pozorování a nejistotu prediktoru, který se mění mezi skupinami, posoudí podle počtu skupin.
 - Zda je skupinová proměnná pevný, nebo `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`, rozhoduje otázka: zajímají nás konkrétní úrovně, nebo jsou to zástupci mnoha možných? Náhodný faktor potřebuje dost úrovní.
 - Návrh studie rozhoduje o tom, co z dat půjde říct. Chybějící nezávislé jednotky žádný model nenahradí.
 
