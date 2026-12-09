@@ -38,7 +38,7 @@
     },
     {
       "id": "pravdepodobnost-napadeni",
-      "text": "Logistický model předpověděl pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne?",
+      "text": "Logistický model predikoval pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne?",
       "options": [
         {
           "id": "stejne-procentni-body",
@@ -58,7 +58,7 @@
         }
       ],
       "correctOptionId": "tlustsi-vic",
-      "explanation": "Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model spolehlivě nepředpovídá.",
+      "explanation": "Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model spolehlivě nepredikuje.",
       "media": {
         "path": "assets/l11-pravdepodobnost-napadeni.png",
         "alt": "Tabulka se třemi řádky: průměr kmene 20, 30 a 40 cm, predikovaná pravděpodobnost napadení 3,0 %, 14,4 % a 47,3 % a 95% intervaly spolehlivosti 1,8–4,3 %, 11,6–17,1 % a 35,7–59,0 %.",
