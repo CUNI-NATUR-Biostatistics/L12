@@ -916,7 +916,7 @@ Ondřej Mottl approved the batch on 2026-12-09 („Approved as written, apply th
 - Wide, low image canvases (10,5 × 3,4 in, 160 dpi), so the shared quiz CSS (maximum height 235 px) shows them larger; larger text in all three images; Q1 alt text with all counts; non-breaking space before „…“ in Q1 option A.
 - `R/render_pollslive_assets.R` also stops unless the explanation numbers hold: increments 11 and 33 percentage points, table ratios 4,8 and 3,3, multiplier 16 %, model probability above 95 % at 60 cm, and the thickest stem below 60 cm.
 
-The key stays A–D–B. Checked after the batch: the asset script (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0 with the new hashes (also in the `quiz.json` provenance), `node pollslive/validate.mjs` passes, offline render exit 0, slides 4–6 checked by eye in screenshots. The Q3 console text now reads at slide size; its size is limited by the shared 235 px evidence height, not by the image. Not done yet: the re-sync (needs the changed inputs pushed) and the visual check of the PDF after it.
+The key stays A–D–B. Checked after the batch: the asset script (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0 with the new hashes (also in the `quiz.json` provenance), `node pollslive/validate.mjs` passes, offline render exit 0, slides 4–6 checked by eye in screenshots. The Q3 console text now reads at slide size; its size is limited by the shared 235 px evidence height, not by the image. Re-synchronised on 2026-12-09 from source SHA `3c90cb9` (the same poll, updated; `generated/receipt.json`: published, voting closed, results not public); render exit 0. PDF pages 3–6 (collection slide and the three static quiz pages) checked by eye: complete and readable. In the PDF answer box, the text after the „Správná odpověď“ label starts with a stray colon; L10 and L11 show the same, so it comes from the shared quiz styling, not from this lesson.
 
 ### Integration map
 
@@ -998,7 +998,7 @@ Slide numbers of the deck as built (2026-12-09, 71 slides).
 - Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above)
 - Human review completed: [ ]
 - Credible findings resolved: [ ]
-- Presentation rendered and checked: [ ] (offline render exit 0 with 71 slides and the revised GLM quiz on 2026-12-09; first sync render done from `3e3a254`, re-sync after the review batch needs the changed inputs pushed, then a visual check of the PDF)
+- Presentation rendered and checked: [x] (2026-12-09: synchronised render from `3c90cb9` exit 0, 71 slides; quiz slides checked in HTML screenshots and PDF pages)
 - Reviewer decision:
 
 ## Decision
