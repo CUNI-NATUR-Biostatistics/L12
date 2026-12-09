@@ -13,7 +13,7 @@
       "options": [
         {
           "id": "poissonuv-model",
-          "label": "Poissonův model, glm(..., family = poisson): počet nabývá jen hodnot 0, 1, 2, …"
+          "label": "Poissonův model, glm(..., family = poisson): počet nabývá jen hodnot 0, 1, 2, …"
         },
         {
           "id": "linearni-model",
@@ -32,8 +32,8 @@
       "explanation": "Počet keřů je početní odezva, proto Poissonův model s logaritmem jako link funkcí. Přímka by u tenkých kmenů odhadla záporné počty, logaritmus nuly nejde spočítat a logistický model by počet zúžil na ano/ne.",
       "media": {
         "path": "assets/l11-pocet-keru-ochmetu.png",
-        "alt": "Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: nejvyšší sloupec u nuly (919 kmenů), dál rychle klesající sloupce od jednoho do sedmi keřů.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); number of stems by number of mistletoe shrubs (0 to 7), reproducing the L11 slide \"Na většině kmenů neroste žádný ochmet\"; asset SHA-256 486CCAD1D023981AF3313A5CD1414E91DA43F32706C40590769B2B14A72D7AE1."
+        "alt": "Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: 919 kmenů bez ochmetu a 58, 17, 12, 5, 1, 1 a 2 kmeny s jedním až sedmi keři.",
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); number of stems by number of mistletoe shrubs (0 to 7), reproducing the L11 slide \"Na většině kmenů neroste žádný ochmet\"; asset SHA-256 E7A4EEA33FBE70E3BC01A87BA2C5D16E23610D36DA358999A46828033B459899."
       }
     },
     {
@@ -45,8 +45,8 @@
           "label": "Každých 10 cm průměru zvýší pravděpodobnost napadení o stejný počet procentních bodů."
         },
         {
-          "id": "padesat-cm-osmdesat",
-          "label": "Kmen o průměru 50 cm bude napaden asi s pravděpodobností 80 %, protože křivka dál stoupá."
+          "id": "sedesat-cm-temer-jiste",
+          "label": "Kmen o průměru 60 cm bude napaden téměř jistě, protože křivka dál stoupá."
         },
         {
           "id": "stejny-nasobek",
@@ -54,15 +54,15 @@
         },
         {
           "id": "tlustsi-vic",
-          "label": "Stejných 10 cm navíc zvýší pravděpodobnost napadení u tlustších kmenů víc než u tenkých."
+          "label": "Stejných 10 cm navíc zvýší pravděpodobnost napadení mezi 30 a 40 cm víc než mezi 20 a 30 cm."
         }
       ],
       "correctOptionId": "tlustsi-vic",
-      "explanation": "Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model předpovídat nemá.",
+      "explanation": "Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model spolehlivě nepředpovídá.",
       "media": {
         "path": "assets/l11-pravdepodobnost-napadeni.png",
         "alt": "Tabulka se třemi řádky: průměr kmene 20, 30 a 40 cm, predikovaná pravděpodobnost napadení 3,0 %, 14,4 % a 47,3 % a 95% intervaly spolehlivosti 1,8–4,3 %, 11,6–17,1 % a 35,7–59,0 %.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); predicted infection probabilities with 95% intervals (estimate ± 1.96 SE from predict(type = \"response\", se.fit = TRUE)) of the L11 logistic model glm(napaden ~ dbh_cm, family = binomial) for 20, 30 and 40 cm, reproducing the L11 prediction table; asset SHA-256 3012CBE000862A88450753741158563F65D53D38329C09572AB7BDD1208DE17B."
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); predicted infection probabilities with 95% intervals (estimate ± 1.96 SE from predict(type = \"response\", se.fit = TRUE)) of the L11 logistic model glm(napaden ~ dbh_cm, family = binomial) for 20, 30 and 40 cm, reproducing the L11 prediction table; asset SHA-256 FEF021F7B26B49C4E85F60667E5BE3D042D4B8551ACDACA035C3D682280D62A2."
       }
     },
     {
@@ -75,7 +75,7 @@
         },
         {
           "id": "o-sestnact-procent",
-          "label": "Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu, u tenkého i u tlustého kmene."
+          "label": "Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu."
         },
         {
           "id": "pravdepodobnost-napadeni-vyssi",
@@ -91,7 +91,7 @@
       "media": {
         "path": "assets/l11-nasobek-poissonova-modelu.png",
         "alt": "Výstup R: exp(coef) Poissonova modelu počtu keřů ochmetu podle průměru kmene, v řádku dbh_cm 1,163; exp(confint) v řádku dbh_cm od 1,139 do 1,188.",
-        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); console output of exp(coef()) and exp(confint()) of the L11 Poisson model glm(pocet_ochmetu ~ dbh_cm, family = poisson), as on the L11 slide \"O kolik procent víc ochmetů čekáme na kmeni tlustším o 1 cm?\"; asset SHA-256 D6A0BF70D8B6A9D52E2FC3AA17B1CEE0B0AFBB10CFFBDDCE8A8133DEAF7F5DA4."
+        "provenance": "Deterministically rendered by R/render_pollslive_assets.R from the L11 teaching data (data/ochmet_duby.csv, unchanged copy of L11 data/ochmet_duby.csv; raw-file SHA-256 a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1; Matula et al. 2015, PLoS ONE 10: e0127055, Dryad doi:10.5061/dryad.vk283, CC0); console output of exp(coef()) and exp(confint()) of the L11 Poisson model glm(pocet_ochmetu ~ dbh_cm, family = poisson), under a neutral title, as on the L11 slide \"O kolik procent víc ochmetů čekáme na kmeni tlustším o 1 cm?\"; asset SHA-256 F90A7C3A1323669C228B07C6D70D5971FFEF67C6C146DE2E952D14C42E235BE1."
       }
     }
   ]

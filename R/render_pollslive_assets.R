@@ -152,10 +152,38 @@ stopifnot(
   base::round(mat_nasobek_interval["dbh_cm", ], 3) == c(1.139, 1.188)
 )
 
+# Derived numbers used in the explanations and in option B of Q2: the
+# increments and multiples are read from the rounded table, as students do
+vec_tabulka_procent <-
+  base::round(100 * dplyr::pull(data_predikce, pravdepodobnost), 1)
+
+pst_60_cm <-
+  stats::predict(
+    object = mod_napaden,
+    newdata = data.frame(dbh_cm = 60),
+    type = "response"
+  )
+
+stopifnot(
+  identical(base::round(base::diff(vec_tabulka_procent)), c(11, 33)),
+  isTRUE(all.equal(
+    base::round(
+      vec_tabulka_procent[-1] / vec_tabulka_procent[-3],
+      1
+    ),
+    c(4.8, 3.3)
+  )),
+  base::round(100 * (vec_nasobek[["dbh_cm"]] - 1)) == 16,
+  pst_60_cm > 0.95,
+  base::max(dplyr::pull(data_ochmet, dbh_cm)) < 60
+)
+
 #----------------------------------------------------------#
 # 3. Shared styling -----
 #----------------------------------------------------------#
 
+# The quiz slide shows the evidence at most 235 px high and 76 % of the slide
+# wide, so the canvases are wide and low (about 3:1) and the text is large
 cols <-
   c(
     parchment = "#F4F1EC",
@@ -166,7 +194,7 @@ cols <-
   )
 
 theme_quiz <-
-  ggplot2::theme_minimal(base_size = 20) +
+  ggplot2::theme_minimal(base_size = 26) +
   ggplot2::theme(
     plot.background = ggplot2::element_rect(
       fill = cols[["parchment"]],
@@ -176,9 +204,13 @@ theme_quiz <-
     plot.title = ggplot2::element_text(
       colour = cols[["indigo"]],
       face = "bold",
-      size = 26
+      size = 28
     ),
-    plot.subtitle = ggplot2::element_text(colour = cols[["graphite"]]),
+    plot.subtitle = ggplot2::element_text(
+      colour = cols[["graphite"]],
+      size = 24
+    ),
+    plot.margin = ggplot2::margin(8, 16, 8, 16),
     text = ggplot2::element_text(colour = cols[["graphite"]])
   )
 
@@ -190,12 +222,12 @@ theme_table <-
     panel.grid = ggplot2::element_blank()
   )
 
-save_quiz_plot <- function(plot, filename) {
+save_quiz_plot <- function(plot, filename, height = 3.4) {
   ggplot2::ggsave(
     filename = here::here(output_dir, filename),
     plot = plot,
-    width = 10,
-    height = 5.625,
+    width = 10.5,
+    height = height,
     dpi = 160,
     bg = cols[["parchment"]]
   )
@@ -235,17 +267,17 @@ graf_q1 <-
   ) +
   ggplot2::geom_text(
     mapping = ggplot2::aes(label = format_cz(pocet_kmenu, 0)),
-    vjust = -0.4,
-    size = 6,
+    vjust = -0.35,
+    size = 8,
     colour = cols[["graphite"]]
   ) +
   ggplot2::scale_y_continuous(
-    expand = ggplot2::expansion(mult = c(0, 0.1)),
+    breaks = c(0, 500, 1000),
+    expand = ggplot2::expansion(mult = c(0, 0.3)),
     labels = function(x) format_cz(x, 0)
   ) +
   ggplot2::labs(
-    title = "Kolik ke\u0159\u016f ochmetu roste na kmeni?",
-    subtitle = "1 015 kmen\u016f dubu zimn\u00edho, Podyj\u00ed",
+    title = "1 015 kmen\u016f dubu zimn\u00edho, Podyj\u00ed",
     x = "Po\u010det ke\u0159\u016f ochmetu na kmeni",
     y = "Po\u010det kmen\u016f"
   ) +
@@ -272,6 +304,9 @@ format_procenta <- function(x) {
   return(res_formatted)
 }
 
+vec_q2_x <-
+  c(0.18, 0.55, 0.99)
+
 data_q2_bunky <-
   data_predikce |>
   dplyr::mutate(
@@ -292,32 +327,39 @@ data_q2_bunky <-
   ) |>
   dplyr::mutate(
     x = dplyr::case_when(
-      sloupec == "prumer" ~ 0.14,
-      sloupec == "pravdepodobnost" ~ 0.52,
-      .default = 0.98
+      sloupec == "prumer" ~ vec_q2_x[1],
+      sloupec == "pravdepodobnost" ~ vec_q2_x[2],
+      .default = vec_q2_x[3]
     )
   )
 
 graf_q2 <-
   ggplot2::ggplot() +
-  ggplot2::scale_x_continuous(limits = c(-0.02, 1.02)) +
-  ggplot2::scale_y_continuous(limits = c(0.4, 4.6)) +
+  ggplot2::scale_x_continuous(limits = c(-0.01, 1.01)) +
+  ggplot2::scale_y_continuous(limits = c(0.55, 4.6)) +
   ggplot2::labs(
-    title = "Predikovan\u00e1 pravd\u011bpodobnost napaden\u00ed",
-    subtitle = "Logistick\u00fd model: glm(napaden ~ dbh_cm, family = binomial)"
+    title = "Logistick\u00fd model: glm(napaden ~ dbh_cm, family = binomial)"
   ) +
   theme_table +
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(
+      colour = cols[["graphite"]],
+      face = "plain",
+      size = 24
+    )
+  ) +
   ggplot2::annotate(
     geom = "text",
-    x = c(0.14, 0.52, 0.98),
-    y = 4.1,
+    x = vec_q2_x,
+    y = 4.05,
+    lineheight = 0.9,
     label = c(
       "Pr\u016fm\u011br kmene",
-      "Pravd\u011bpodobnost napaden\u00ed",
-      "95% interval spolehlivosti"
+      "Pravd\u011bpodobnost\nnapaden\u00ed",
+      "95% interval\nspolehlivosti"
     ),
     hjust = 1,
-    size = 6,
+    size = 7,
     colour = cols[["grey"]]
   ) +
   ggplot2::geom_text(
@@ -328,7 +370,7 @@ graf_q2 <-
       label = hodnota
     ),
     hjust = 1,
-    size = 8.5,
+    size = 9.5,
     colour = cols[["indigo"]]
   )
 
@@ -343,42 +385,65 @@ save_quiz_plot(
 
 # The console text is captured from the refitted model, so it shows exactly
 # what R prints for the two calls of the L11 slide "O kolik procent vic
-# ochmetu cekame na kmeni tlustsim o 1 cm?"
-vec_vystup <-
+# ochmetu cekame na kmeni tlustsim o 1 cm?". The title is neutral: it must not
+# say what the numbers mean, because the question asks exactly that.
+vec_vystup_coef <-
   c(
     "> exp(x = coef(object = mod_pocet))",
-    utils::capture.output(print(vec_nasobek)),
+    utils::capture.output(print(vec_nasobek))
+  )
+
+vec_vystup_confint <-
+  c(
     "> exp(x = confint(object = mod_pocet))",
     utils::capture.output(print(mat_nasobek_interval))
   )
 
-vec_vystup_y <-
-  rev(seq_along(vec_vystup))
+data_q3_radky <-
+  tibble::tibble(
+    text = c(vec_vystup_coef, vec_vystup_confint)
+  ) |>
+  dplyr::mutate(
+    y = rev(dplyr::row_number()),
+    prikaz = stringr::str_starts(text, ">")
+  )
 
 graf_q3 <-
-  ggplot2::ggplot() +
+  ggplot2::ggplot(
+    data = data_q3_radky,
+    mapping = ggplot2::aes(
+      x = 0.02,
+      y = y,
+      label = text,
+      colour = prikaz
+    )
+  ) +
   ggplot2::scale_x_continuous(limits = c(0, 1)) +
   ggplot2::scale_y_continuous(
-    limits = c(0.3, length(vec_vystup) + 0.7)
+    limits = c(0.5, nrow(data_q3_radky) + 0.5)
+  ) +
+  ggplot2::scale_colour_manual(
+    values = c(
+      "TRUE" = cols[["indigo"]],
+      "FALSE" = cols[["graphite"]]
+    ),
+    guide = "none"
   ) +
   ggplot2::labs(
-    title = "N\u00e1sobek o\u010dek\u00e1van\u00e9ho po\u010dtu ochmet\u016f",
-    subtitle = "Poisson\u016fv model: glm(pocet_ochmetu ~ dbh_cm, family = poisson)"
+    title = "V\u00fdstup Poissonova modelu"
   ) +
   theme_table +
-  ggplot2::annotate(
-    geom = "text",
-    x = 0.03,
-    y = vec_vystup_y,
-    label = vec_vystup,
+  ggplot2::theme(
+    plot.title = ggplot2::element_text(
+      colour = cols[["graphite"]],
+      face = "plain",
+      size = 24
+    )
+  ) +
+  ggplot2::geom_text(
     hjust = 0,
     family = "mono",
-    size = 6.5,
-    colour = dplyr::if_else(
-      stringr::str_starts(vec_vystup, ">"),
-      cols[["indigo"]],
-      cols[["graphite"]]
-    )
+    size = 7.2
   )
 
 save_quiz_plot(

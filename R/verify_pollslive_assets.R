@@ -11,11 +11,11 @@ here::i_am("R/verify_pollslive_assets.R")
 approved_assets <-
   c(
     "l11-pocet-keru-ochmetu.png" =
-      "486ccad1d023981af3313a5cd1414e91da43f32706c40590769b2b14a72d7ae1",
+      "e7a4eea33fbe70e3bc01a87ba2c5d16e23610d36da358999a46828033b459899",
     "l11-pravdepodobnost-napadeni.png" =
-      "3012cbe000862a88450753741158563f65d53d38329c09572ab7bdd1208de17b",
+      "fef021f7b26b49c4e85f60667e5be3d042d4b8551acdaca035c3d682280d62a2",
     "l11-nasobek-poissonova-modelu.png" =
-      "d6a0bf70d8b6a9d52e2fc3aa17b1cee0b0afbb10cffbddce8a8133deaf7f5da4"
+      "f90a7c3a1323669c228b07c6d70d5971ffef67c6c146de2e952d14c42e235be1"
   )
 
 asset_paths <-
