@@ -361,3 +361,35 @@ Independent review (2026-12-09): separate read-only subagent (Sonnet, default ef
 
 Rendered again after these fixes with `R/render_skripta.R` (R 4.5.1).
 
+## Content renumbering after the L11/L12 swap (2026-12-09)
+
+Context: for 2026/27 the hierarchical-data lesson moved from L11 to L12 (lecture 4. 1. 2027, lecture only) and GLM became L11 (`_internal/obecne/nove/plan_zapocet_a_prohozeni_L11_L12_2026-27.md`, Phase 3a step 2). The repository identity was renumbered on 2026-11-16; this pass renumbers the content. Branch `lesson/l12-renumber-content`, created from `main` at `5a0c9db` with Ondřej Mottl's authorization (2026-12-09).
+
+Changes in `Learning_materials/skripta.qmd`:
+
+- Opening callback: heading "Co zůstalo otevřené u krabů, ostrovů a dubů?", "dvakrát" changed to "třikrát". The Galapagos paragraph now says "Před dvěma lekcemi" (L10). A new paragraph recalls the question that closes L11 ("Jsou kmeny jednoho stromu nezávislá pozorování?", section of the same name in `L11/Learning_materials/skripta.qmd`): stems from one coppice stool share roots and crown.
+- Learning outcome 4: "odhadnout lineární model s náhodným interceptem, interpretovat jeho výsledek …" changed to "interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin", as the plan requires for a lecture-only lesson. The fitting code stays in the text as a worked example.
+- Package choice: "Funkce `lm()`, se kterou jsme dosud pracovali …" now names `lm()` and `glm()`; the bullet on one function for several response types now points back to `glm()` in L11 and to the shared `family` argument instead of forward to "následující lekce".
+- Closing section on survival: "Modely pro počty a pro odezvy typu ano/ne probereme v následující lekci" replaced by a backward reference to the generalised linear model of L11; `glmmTMB()` takes the response distribution through `family` "stejně jako funkci `glm()`".
+- Three references to "předchozí lekce" that meant L10 (right-skewed sizes, the normal distribution, the Q–Q shape of sizes produced by growth) now say "lekce o tvaru rozdělení" (L10 title: "Tvar rozdělení, transformace a nelinearita").
+
+Other files:
+
+- `Exercises/cviceni.R` removed. It was the untouched `_L-template` scaffold ("LXX — téma lekce"). This lecture-only lesson has no exercise by decision of Ondřej Mottl (2026-10-29, plan Phase 3a step 2); it is a deliberate exception to the three-artifact rule in `_internal/.ai/authoring/lesson-workflow.md` and the exercise requirement in `_internal/.ai/core/publication.md`. The release packager treats `resources.exercises` as optional (`CUNI-NATUR-Biostatistics.github.io/.github/actions/package-website-release/package_website_release.rb`), so the manifest without it is valid.
+- `website-release.yml`: the `exercises` entry removed.
+- `README.md`: the exercise paragraph and the `Exercises/` line removed; the bridge sentence now builds on linear and generalised linear models; the learning outcome matches the skripta.
+
+Prior knowledge (`_internal/.ai/authoring/prior-knowledge.md`): the lesson can now assume L11, summarised in `_internal/moodle/knowledge/L11.yaml` (`glm()`, `family`, link function, binomial and Poisson response, observed against expected counts, overdispersion, Cook's distance for GLM). `Rscript R/check_prior_practices.R L12` (from `_internal`, 2026-12-09): 19 applied, 24 not triggered, 3 missing. `standing_practices.csv` has no rows from L09–L11 yet, so GLM habits are not checked.
+
+| Practice | File | Result |
+| --- | --- | --- |
+| `check_influential_observations` (L03) | `skripta.qmd` | open: no Cook's distance for the fitted models; predates this pass; decision for the author (apply in a `Doplňující` box or record an omission reason) |
+| `check_predictor_correlation` (L07) | `skripta.qmd` | open: predates this pass; likely a false positive or a short omission reason (the models with two predictors combine a tank-level treatment with a froglet-level day), to be confirmed by the author |
+| `stay_within_observed_range` (L03) | `Presentation/presentation.qmd` | not applicable on `main`: the file is the template; the deck lives on `lesson/l12-presentation` and is checked in Stage 4 |
+
+Render: `Rscript R/render_skripta.R` with R 4.5.1 (as pinned in `renv.lock`), exit 0, no R errors; the rendered HTML contains every changed sentence and no "následující lekci"; `NaN` occurs only in embedded JavaScript. The render rewrote four synced theme files (`Learning_materials/skripta_theme.typ`, `R/render_presentation.R`, `theme/brand_manifest.json`, `theme/presentation_components.scss`) with line-ending changes only.
+
+Independent review (2026-12-09): separate read-only subagent (Sonnet, default effort, because a bounded check of changed passages against fixed rules is the capable general-purpose tier in `.ai/core/behaviour.md`), prompts `vision-corrector.md` and `glossary-coverage-reviewer.md` on the changed passages, plus a search of the whole skripta and README for references made wrong by the swap. It confirmed every backward reference against `L10` and `L11` `skripta.qmd`, found no must-change and no remaining stale reference, and found the learning outcome identical in skripta and README and consistent with the text (no task asks students to fit the model). Applied: glossary wrappers `standardni-chyba` and `interval-spolehlivosti` in the oak paragraph and `glm` in the survival section; the survival sentence reworded to "Stejně jako v minulé lekci bychom použili zobecněný lineární model …"; "se jí zadává stejným argumentem `family`"; README `lm` changed to `lm()`. Rendered again with `R/render_skripta.R` (R 4.5.1), exit 0; the three glossary links appear in the HTML. Not checked: the PDF by eye; glossary coverage of unchanged prose.
+
+Note for Stage 4: the skripta revisions made on `lesson/l12-presentation` in October (tank labels `N2`–`N54`, illustrations removed, new figures, the `stripchart()` box) are not on `main`. A read-only test merge of `main` into that branch (`git merge-tree`, 2026-12-09, before this branch) conflicts in four places in `skripta.qmd` and in `STAGE_LOG.md`, `theme/brand_manifest.json` and the rendered skripta. The box, figure and decimal-comma conventions of 2026-12-08 were applied only to the `main` version, so the October additions still need that check after the merge.
+

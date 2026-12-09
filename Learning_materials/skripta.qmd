@@ -214,13 +214,15 @@ Vylézají z tůní, které vyschly a znovu se naplnily, menší žabky? A jak j
 
 Na první část otázky odpoví graf a známý lineární model. Druhá část je zrádnější a celá tato lekce se točí kolem ní.
 
-# Co zůstalo otevřené u krabů a u ostrovů?
+# Co zůstalo otevřené u krabů, ostrovů a dubů?
 
-S podobnou otázkou jsme se už dvakrát setkali, ale pokaždé jsme ji odložili.
+S podobnou otázkou jsme se už třikrát setkali, ale pokaždé jsme ji odložili.
 
 Při hledání odpovědi, zda jsou krabi houslisti na severnějších slaniskách větší, jsme nepracovali s jednotlivými kraby. Každý řádek tabulky představoval jedno slanisko a v modelu byly `r render_glossary_term("prumer", display = "průměry")` krabů z jednotlivých slanisek. Tehdy jsme si slíbili, že důvod vysvětlíme později, až se budeme zabývat `r render_glossary_term("hierarchicka-data", display = "hierarchickými daty")`.
 
-V předchozí lekci jsme zase modelovali počty druhů na třiceti ostrovech Galapág. Na konci jsme se ptali, zda je třicet ostrovů jednoho souostroví opravdu třicet nezávislých kousků informace, když si sousední ostrovy vyměňují semena a sdílejí podnebí.
+Před dvěma lekcemi jsme modelovali počty druhů na třiceti ostrovech Galapág. Na konci jsme se ptali, zda je třicet ostrovů jednoho souostroví opravdu třicet nezávislých kousků informace, když si sousední ostrovy vyměňují semena a sdílejí podnebí.
+
+V minulé lekci jsme v modelech pro napadení dubů ochmetem počítali každý kmen jako samostatné pozorování. V bývalé pařezině ale mnoho dubů vyrůstá z jednoho pařezu v několika kmenech, které sdílejí kořeny i korunu. Na konci jsme se ptali, zda jsou kmeny jednoho stromu opravdu nezávislá pozorování a co to znamená pro `r render_glossary_term("standardni-chyba", display = "standardní chyby")` a `r render_glossary_term("interval-spolehlivosti", display = "intervaly spolehlivosti")`, které jsme spočítali.
 
 ::: {.box-question title="Zkuste odpovědět dřív, než budete číst dál"}
 Proč jsme u krabů modelovali průměry slanisek, a ne všechny změřené kraby? Co by se mohlo pokazit, kdybychom každého kraba počítali jako samostatné pozorování?
@@ -235,7 +237,7 @@ Po prostudování lekce budete umět:
 - pojmenovat hierarchii v datech (opakovaná měření, lokality, bloky) a určit, na které úrovni se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`;
 - určit, které jednotky v datech představují nezávislá opakování, a vysvětlit, jak `r render_glossary_term("pseudoreplikace", display = "pseudoreplikace")` zkresluje `r render_glossary_term("standardni-chyba", display = "standardní chybu")`, `r render_glossary_term("interval-spolehlivosti", display = "intervaly spolehlivosti")` a `r render_glossary_term("p-hodnota", display = "p-hodnoty")`;
 - rozhodnout, zda má být skupinová proměnná `r render_glossary_term("pevny-faktor", display = "pevným")`, nebo `r render_glossary_term("nahodny-faktor", display = "náhodným faktorem")`, a zdůvodnit volbu biologickou otázkou;
-- odhadnout lineární model s náhodným interceptem, interpretovat jeho výsledek a porovnat variabilitu mezi skupinami a uvnitř skupin;
+- interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin;
 - popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého `lm()`, a kdy stačí jednodušší řešení.
 
 Kromě toho si postupně navrhnete vlastní terénní studii, ve které se stejné otázky objeví ještě před prvním měřením.
@@ -544,7 +546,7 @@ pocet_chybejicich <- sum(is.na(data_zabky_skryte))
 delka_median <- median(vec_delka)
 ```
 
-Tabulka má `r pocet_zabek` řádků a `r if (pocet_chybejicich == 0) "žádné chybějící hodnoty" else paste(pocet_chybejicich, "chybějících hodnot")`. Délka těla se pohybuje od `r delka_min` do `r delka_max` mm a výzkumníci ji zapisovali na celé milimetry. To odpovídá velikosti žabek krátce po metamorfóze. Suchá hmotnost má `r render_glossary_term("median", display = "medián")` `r format_cz(hmotnost_median, 3)` g, ale největší žabka vážila `r format_cz(hmotnost_max, 3)` g: `r render_glossary_term("rozdeleni", display = "rozdělení")` hmotnosti má dlouhý chvost vpravo, podobně jako mnoho velikostí z předchozí lekce.
+Tabulka má `r pocet_zabek` řádků a `r if (pocet_chybejicich == 0) "žádné chybějící hodnoty" else paste(pocet_chybejicich, "chybějících hodnot")`. Délka těla se pohybuje od `r delka_min` do `r delka_max` mm a výzkumníci ji zapisovali na celé milimetry. To odpovídá velikosti žabek krátce po metamorfóze. Suchá hmotnost má `r render_glossary_term("median", display = "medián")` `r format_cz(hmotnost_median, 3)` g, ale největší žabka vážila `r format_cz(hmotnost_max, 3)` g: `r render_glossary_term("rozdeleni", display = "rozdělení")` hmotnosti má dlouhý chvost vpravo, podobně jako mnoho velikostí z lekce o tvaru rozdělení.
 
 ## Kolik žabek vylezlo z které nádrže?
 
@@ -1712,7 +1714,7 @@ ggplot2::ggplot(
   )
 ```
 
-Výchozí úrovně nádrží se rozptylují kolem `r render_glossary_term("prumer", display = "průměru")` své úpravy, některé výš, jiné níž. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný `r render_glossary_term("normalni-rozdeleni", display = "normálnímu rozdělení")` z předchozí lekce. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`. Odchylky jednotlivých skupin od průměru jsou pak **náhodné efekty**. <!-- TODO: add slug nahodny-efekt to pojmy.yaml -->
+Výchozí úrovně nádrží se rozptylují kolem `r render_glossary_term("prumer", display = "průměru")` své úpravy, některé výš, jiné níž. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný `r render_glossary_term("normalni-rozdeleni", display = "normálnímu rozdělení")` z lekce o tvaru rozdělení. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme `r render_glossary_term("nahodny-faktor", display = "náhodný faktor")`. Odchylky jednotlivých skupin od průměru jsou pak **náhodné efekty**. <!-- TODO: add slug nahodny-efekt to pojmy.yaml -->
 
 ## Z čeho se skládá délka jedné žabky
 
@@ -1820,7 +1822,7 @@ Nové je $u_j$. Model neodhaduje každou odchylku nádrže jako samostatný koef
 
 ## Model s náhodným interceptem v R
 
-Funkce `lm()`, se kterou jsme dosud pracovali, náhodné efekty odhadnout neumí. Každý prediktor v ní dostane vlastní koeficienty, takže nádrž by v ní mohla být jen pevným faktorem, a to jsme už viděli, že nefunguje. Pro smíšené modely existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:
+Funkce `lm()` ani `glm()`, se kterými jsme dosud pracovali, náhodné efekty odhadnout neumějí. Každý prediktor v nich dostane vlastní koeficienty, takže nádrž by v nich mohla být jen pevným faktorem, a to jsme už viděli, že nefunguje. Pro smíšené modely existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:
 
 | Balíček a funkce | Složitost | Všestrannost | Nevýhody |
 |---|---|---|---|
@@ -1834,7 +1836,7 @@ Funkce `lm()`, se kterou jsme dosud pracovali, náhodné efekty odhadnout neumí
 V kurzu použijeme `glmmTMB()`, a to z několika důvodů:
 
 - **Stejný zápis vzorce jako `lm()`.** Model zapíšeme stejně jako dosud, jen přidáme náhodný efekt. Zápis `(1 | nadrz)` je navíc stejný jako v balíčku `lme4`, takže mu porozumíte i ve většině vědeckých článků.
-- **Jedna funkce pro různé typy odezvy.** V následující lekci budeme modelovat odezvy typu ano/ne a počty. `glmmTMB()` takové modely umí také, včetně náhodných efektů, takže se nemusíme učit novou funkci.
+- **Jedna funkce pro různé typy odezvy.** V minulé lekci jsme odezvy typu ano/ne a počty modelovali funkcí `glm()`. `glmmTMB()` takové modely umí také, včetně náhodných efektů, a rozdělení odezvy se jí zadává stejným argumentem `family`.
 - **Přehledný výstup.** Souhrn modelu obsahuje odhady, standardní chyby i p-hodnoty pevných efektů a směrodatné odchylky náhodných efektů.
 - **Spolehlivost.** Balíček je aktivně vyvíjený, rychlý a i složitější modely obvykle odhadne bez potíží.
 
@@ -2196,7 +2198,7 @@ qqnorm(
 qqline(y = vec_odchylky_nadrzi)
 ```
 
-Residua jsou `r render_glossary_term("sikmost", display = "pravostranně šikmá")`: několik žabek bylo mnohem větších, než by odpovídalo jejich nádrži, a na `r render_glossary_term("qq-graf", display = "Q–Q grafu")` se body vpravo nahoře odklánějí od přímky. Stejný tvar jsme v předchozí lekci viděli u velikostí, které vznikají růstem. Odchylka od normálního tvaru je mírná a závěr o vyschnutí na ní nestojí: stejný rozdíl ukázal i model z průměrů nádrží, jehož residua se týkají celých nádrží. Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen `r pocet_nadrzi`, takže jejich tvar posuzujeme jen hrubě.
+Residua jsou `r render_glossary_term("sikmost", display = "pravostranně šikmá")`: několik žabek bylo mnohem větších, než by odpovídalo jejich nádrži, a na `r render_glossary_term("qq-graf", display = "Q–Q grafu")` se body vpravo nahoře odklánějí od přímky. Stejný tvar jsme v lekci o tvaru rozdělení viděli u velikostí, které vznikají růstem. Odchylka od normálního tvaru je mírná a závěr o vyschnutí na ní nestojí: stejný rozdíl ukázal i model z průměrů nádrží, jehož residua se týkají celých nádrží. Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen `r pocet_nadrzi`, takže jejich tvar posuzujeme jen hrubě.
 
 ::: {.box-data title="Doplňující: platí totéž pro suchou hmotnost?" collapse="true"}
 ```{r}
@@ -2834,9 +2836,9 @@ Odpovědi z pěti rámečků „Vaše vlastní studie" můžete sepsat do jednoh
 
 # Co když nás nezajímá délka, ale přežití?
 
-V pokusu se dalo měřit i něco jiného než délka žabek: kolik z 50 pulců v každé nádrži přežilo až do metamorfózy. Taková odezva není spojité měření, ale počet z daného maxima, a normální rozdělení ji nepopíše dobře. Modely pro počty a pro odezvy typu ano/ne probereme v následující lekci.
+V pokusu se dalo měřit i něco jiného než délka žabek: kolik z 50 pulců v každé nádrži přežilo až do metamorfózy. Taková odezva není spojité měření, ale počet z daného maxima, a normální rozdělení ji nepopíše dobře. Stejně jako v minulé lekci bychom použili `r render_glossary_term("glm", display = "zobecněný lineární model")` s jiným rozdělením odezvy.
 
-Funkce `glmmTMB()`, kterou jsme použili, takové modely umí také. Stačí jí říct, jaké rozdělení má odezva, a člen `(1 | nadrz)` může zůstat stejný. Hierarchie dat totiž nezávisí na tom, co měříme, ale na tom, jak jsme data sebrali.
+Funkce `glmmTMB()`, kterou jsme použili, takové modely umí také. Stačí jí argumentem `family` říct, jaké rozdělení má odezva, stejně jako funkci `glm()`, a člen `(1 | nadrz)` může zůstat stejný. Hierarchie dat totiž nezávisí na tom, co měříme, ale na tom, jak jsme data sebrali.
 
 # Shrnutí {.unnumbered}
 

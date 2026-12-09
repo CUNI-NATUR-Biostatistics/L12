@@ -2750,7 +2750,7 @@ window.Quarto = {
     <h2 id="toc-title">Obsah</h2>
    
   <ul>
-  <li><a href="#co-zůstalo-otevřené-u-krabů-a-u-ostrovů" id="toc-co-zůstalo-otevřené-u-krabů-a-u-ostrovů" class="nav-link active" data-scroll-target="#co-zůstalo-otevřené-u-krabů-a-u-ostrovů"><span class="header-section-number">1</span> Co zůstalo otevřené u krabů a u ostrovů?</a></li>
+  <li><a href="#co-zůstalo-otevřené-u-krabů-ostrovů-a-dubů" id="toc-co-zůstalo-otevřené-u-krabů-ostrovů-a-dubů" class="nav-link active" data-scroll-target="#co-zůstalo-otevřené-u-krabů-ostrovů-a-dubů"><span class="header-section-number">1</span> Co zůstalo otevřené u krabů, ostrovů a dubů?</a></li>
   <li><a href="#co-se-v-této-lekci-naučíte" id="toc-co-se-v-této-lekci-naučíte" class="nav-link" data-scroll-target="#co-se-v-této-lekci-naučíte"><span class="header-section-number">2</span> Co se v této lekci naučíte</a></li>
   <li><a href="#žabky-z-pokusných-nádrží" id="toc-žabky-z-pokusných-nádrží" class="nav-link" data-scroll-target="#žabky-z-pokusných-nádrží"><span class="header-section-number">3</span> Žabky z pokusných nádrží</a>
   <ul class="collapse">
@@ -2931,11 +2931,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 </div>
 <p>Na první část otázky odpoví graf a známý lineární model. Druhá část je zrádnější a celá tato lekce se točí kolem ní.</p>
-<section id="co-zůstalo-otevřené-u-krabů-a-u-ostrovů" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Co zůstalo otevřené u krabů a u ostrovů?</h1>
-<p>S podobnou otázkou jsme se už dvakrát setkali, ale pokaždé jsme ji odložili.</p>
+<section id="co-zůstalo-otevřené-u-krabů-ostrovů-a-dubů" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Co zůstalo otevřené u krabů, ostrovů a dubů?</h1>
+<p>S podobnou otázkou jsme se už třikrát setkali, ale pokaždé jsme ji odložili.</p>
 <p>Při hledání odpovědi, zda jsou krabi houslisti na severnějších slaniskách větší, jsme nepracovali s jednotlivými kraby. Každý řádek tabulky představoval jedno slanisko a v modelu byly <a class="glossary" href>průměry<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> krabů z jednotlivých slanisek. Tehdy jsme si slíbili, že důvod vysvětlíme později, až se budeme zabývat <a class="glossary" href>hierarchickými daty<span class="def">Data, kde pozorování nejsou zcela nezávislá - jsou seskupena do vyšší úrovně (lokality, bloky, jedinci s opakovanými měřeními).</span></a>.</p>
-<p>V předchozí lekci jsme zase modelovali počty druhů na třiceti ostrovech Galapág. Na konci jsme se ptali, zda je třicet ostrovů jednoho souostroví opravdu třicet nezávislých kousků informace, když si sousední ostrovy vyměňují semena a sdílejí podnebí.</p>
+<p>Před dvěma lekcemi jsme modelovali počty druhů na třiceti ostrovech Galapág. Na konci jsme se ptali, zda je třicet ostrovů jednoho souostroví opravdu třicet nezávislých kousků informace, když si sousední ostrovy vyměňují semena a sdílejí podnebí.</p>
+<p>V minulé lekci jsme v modelech pro napadení dubů ochmetem počítali každý kmen jako samostatné pozorování. V bývalé pařezině ale mnoho dubů vyrůstá z jednoho pařezu v několika kmenech, které sdílejí kořeny i korunu. Na konci jsme se ptali, zda jsou kmeny jednoho stromu opravdu nezávislá pozorování a co to znamená pro <a class="glossary" href>standardní chyby<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a> a <a class="glossary" href>intervaly spolehlivosti<span class="def">Rozsah hodnot vypočtený z dat postupem, který při opakovaných výběrech pokryje skutečnou hodnotu parametru ve zvoleném podílu případů (typicky 95 %).</span></a>, které jsme spočítali.</p>
 <div class="callout callout-style-default callout-question no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2958,7 +2959,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <li>pojmenovat hierarchii v datech (opakovaná měření, lokality, bloky) a určit, na které úrovni se mění zkoumaný <a class="glossary" href>prediktor<span class="def">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci y ~ x je prediktor x.</span></a>;</li>
 <li>určit, které jednotky v datech představují nezávislá opakování, a vysvětlit, jak <a class="glossary" href>pseudoreplikace<span class="def">Chyba, kdy závislá pozorování (např. opakovaná měření téže jednotky) analyzujeme, jako by byla nezávislá; nadhodnotí se tím množství informace v datech.</span></a> zkresluje <a class="glossary" href>standardní chybu<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a>, <a class="glossary" href>intervaly spolehlivosti<span class="def">Rozsah hodnot vypočtený z dat postupem, který při opakovaných výběrech pokryje skutečnou hodnotu parametru ve zvoleném podílu případů (typicky 95 %).</span></a> a <a class="glossary" href>p-hodnoty<span class="def">Pravděpodobnost, že bychom při platnosti nulové hypotézy pozorovali data alespoň tak extrémní jako naše skutečná data.</span></a>;</li>
 <li>rozhodnout, zda má být skupinová proměnná <a class="glossary" href>pevným<span class="def">Faktor v modelu, jehož konkrétní úrovně jsou pro analýzu relevantní a vyčerpávají (nebo reprezentují) všechny zájmové kategorie.</span></a>, nebo <a class="glossary" href>náhodným faktorem<span class="def">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</span></a>, a zdůvodnit volbu biologickou otázkou;</li>
-<li>odhadnout lineární model s náhodným interceptem, interpretovat jeho výsledek a porovnat variabilitu mezi skupinami a uvnitř skupin;</li>
+<li>interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin;</li>
 <li>popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého <code>lm()</code>, a kdy stačí jednodušší řešení.</li>
 </ul>
 <p>Kromě toho si postupně navrhnete vlastní terénní studii, ve které se stejné otázky objeví ještě před prvním měřením.</p>
@@ -3194,7 +3195,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 0                 0                 0                 0 </code></pre>
 </div>
 </div>
-<p>Tabulka má 485 řádků a žádné chybějící hodnoty. Délka těla se pohybuje od 19 do 35 mm a výzkumníci ji zapisovali na celé milimetry. To odpovídá velikosti žabek krátce po metamorfóze. Suchá hmotnost má <a class="glossary" href>medián<span class="def">Hodnota rozdělující seřazená data na dvě stejně početné poloviny; 50% kvantil (prostřední kvartil).</span></a> 0,178 g, ale největší žabka vážila 0,851 g: <a class="glossary" href>rozdělení<span class="def">Popis toho, jaké hodnoty proměnná nabývá a jak často se vyskytují; může jít o pozorované rozdělení dat nebo o teoretické pravděpodobnostní rozdělení.</span></a> hmotnosti má dlouhý chvost vpravo, podobně jako mnoho velikostí z předchozí lekce.</p>
+<p>Tabulka má 485 řádků a žádné chybějící hodnoty. Délka těla se pohybuje od 19 do 35 mm a výzkumníci ji zapisovali na celé milimetry. To odpovídá velikosti žabek krátce po metamorfóze. Suchá hmotnost má <a class="glossary" href>medián<span class="def">Hodnota rozdělující seřazená data na dvě stejně početné poloviny; 50% kvantil (prostřední kvartil).</span></a> 0,178 g, ale největší žabka vážila 0,851 g: <a class="glossary" href>rozdělení<span class="def">Popis toho, jaké hodnoty proměnná nabývá a jak často se vyskytují; může jít o pozorované rozdělení dat nebo o teoretické pravděpodobnostní rozdělení.</span></a> hmotnosti má dlouhý chvost vpravo, podobně jako mnoho velikostí z lekce o tvaru rozdělení.</p>
 </section>
 <section id="kolik-žabek-vylezlo-z-které-nádrže" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="kolik-žabek-vylezlo-z-které-nádrže"><span class="header-section-number">3.3</span> Kolik žabek vylezlo z které nádrže?</h2>
@@ -4094,7 +4095,7 @@ F-statistic: 35.74 on 15 and 469 DF,  p-value: &lt; 2.2e-16</code></pre>
 </div>
 </div>
 </div>
-<p>Výchozí úrovně nádrží se rozptylují kolem <a class="glossary" href>průměru<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> své úpravy, některé výš, jiné níž. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný <a class="glossary" href>normálnímu rozdělení<span class="def">Souměrné zvonovité pravděpodobnostní rozdělení určené průměrem a směrodatnou odchylkou; lineární model předpokládá přibližně normální rozdělení residuí.</span></a> z předchozí lekce. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme <a class="glossary" href>náhodný faktor<span class="def">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</span></a>. Odchylky jednotlivých skupin od průměru jsou pak <strong>náhodné efekty</strong>. <!-- TODO: add slug nahodny-efekt to pojmy.yaml --></p>
+<p>Výchozí úrovně nádrží se rozptylují kolem <a class="glossary" href>průměru<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> své úpravy, některé výš, jiné níž. Můžeme si je představit jako náhodné tahy z rozdělení, které má tvar podobný <a class="glossary" href>normálnímu rozdělení<span class="def">Souměrné zvonovité pravděpodobnostní rozdělení určené průměrem a směrodatnou odchylkou; lineární model předpokládá přibližně normální rozdělení residuí.</span></a> z lekce o tvaru rozdělení. Takovou skupinovou proměnnou, jejíž úrovně chápeme jako výběr z většího souboru možných úrovní, nazýváme <a class="glossary" href>náhodný faktor<span class="def">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</span></a>. Odchylky jednotlivých skupin od průměru jsou pak <strong>náhodné efekty</strong>. <!-- TODO: add slug nahodny-efekt to pojmy.yaml --></p>
 </section>
 <section id="z-čeho-se-skládá-délka-jedné-žabky" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="z-čeho-se-skládá-délka-jedné-žabky"><span class="header-section-number">6.2</span> Z čeho se skládá délka jedné žabky</h2>
@@ -4167,7 +4168,7 @@ y_{ij} = \beta_0 + \beta_1 x_{j} + u_j + e_{ij}
 </section>
 <section id="model-s-náhodným-interceptem-v-r" class="level2" data-number="6.3">
 <h2 data-number="6.3" class="anchored" data-anchor-id="model-s-náhodným-interceptem-v-r"><span class="header-section-number">6.3</span> Model s náhodným interceptem v R</h2>
-<p>Funkce <code>lm()</code>, se kterou jsme dosud pracovali, náhodné efekty odhadnout neumí. Každý prediktor v ní dostane vlastní koeficienty, takže nádrž by v ní mohla být jen pevným faktorem, a to jsme už viděli, že nefunguje. Pro smíšené modely existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:</p>
+<p>Funkce <code>lm()</code> ani <code>glm()</code>, se kterými jsme dosud pracovali, náhodné efekty odhadnout neumějí. Každý prediktor v nich dostane vlastní koeficienty, takže nádrž by v nich mohla být jen pevným faktorem, a to jsme už viděli, že nefunguje. Pro smíšené modely existuje v R několik balíčků. Všechny dělají v jádru totéž. Liší se tím, jak složité je s nimi pracovat, kolik různých úloh zvládnou a jaké mají nevýhody:</p>
 <table class="caption-top table">
 <caption>Nejčastější balíčky pro smíšené modely v R.</caption>
 <colgroup>
@@ -4214,7 +4215,7 @@ y_{ij} = \beta_0 + \beta_1 x_{j} + u_j + e_{ij}
 <p>V kurzu použijeme <code>glmmTMB()</code>, a to z několika důvodů:</p>
 <ul>
 <li><strong>Stejný zápis vzorce jako <code>lm()</code>.</strong> Model zapíšeme stejně jako dosud, jen přidáme náhodný efekt. Zápis <code>(1 | nadrz)</code> je navíc stejný jako v balíčku <code>lme4</code>, takže mu porozumíte i ve většině vědeckých článků.</li>
-<li><strong>Jedna funkce pro různé typy odezvy.</strong> V následující lekci budeme modelovat odezvy typu ano/ne a počty. <code>glmmTMB()</code> takové modely umí také, včetně náhodných efektů, takže se nemusíme učit novou funkci.</li>
+<li><strong>Jedna funkce pro různé typy odezvy.</strong> V minulé lekci jsme odezvy typu ano/ne a počty modelovali funkcí <code>glm()</code>. <code>glmmTMB()</code> takové modely umí také, včetně náhodných efektů, a rozdělení odezvy se jí zadává stejným argumentem <code>family</code>.</li>
 <li><strong>Přehledný výstup.</strong> Souhrn modelu obsahuje odhady, standardní chyby i p-hodnoty pevných efektů a směrodatné odchylky náhodných efektů.</li>
 <li><strong>Spolehlivost.</strong> Balíček je aktivně vyvíjený, rychlý a i složitější modely obvykle odhadne bez potíží.</li>
 </ul>
@@ -4471,7 +4472,7 @@ vyschnutivyschla -4.912673 -2.543287 -3.72798</code></pre>
 </div>
 </div>
 </div>
-<p>Residua jsou <a class="glossary" href>pravostranně šikmá<span class="def">Nesouměrnost rozdělení: u pravostranně šikmého rozdělení se hodnoty táhnou dlouhým chvostem vpravo k vysokým hodnotám a průměr bývá větší než medián.</span></a>: několik žabek bylo mnohem větších, než by odpovídalo jejich nádrži, a na <a class="glossary" href>Q–Q grafu<span class="def">Graf, který porovnává seřazené hodnoty (typicky residua) s kvantily očekávanými u zvoleného rozdělení, nejčastěji normálního.</span></a> se body vpravo nahoře odklánějí od přímky. Stejný tvar jsme v předchozí lekci viděli u velikostí, které vznikají růstem. Odchylka od normálního tvaru je mírná a závěr o vyschnutí na ní nestojí: stejný rozdíl ukázal i model z průměrů nádrží, jehož residua se týkají celých nádrží. Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen 16, takže jejich tvar posuzujeme jen hrubě.</p>
+<p>Residua jsou <a class="glossary" href>pravostranně šikmá<span class="def">Nesouměrnost rozdělení: u pravostranně šikmého rozdělení se hodnoty táhnou dlouhým chvostem vpravo k vysokým hodnotám a průměr bývá větší než medián.</span></a>: několik žabek bylo mnohem větších, než by odpovídalo jejich nádrži, a na <a class="glossary" href>Q–Q grafu<span class="def">Graf, který porovnává seřazené hodnoty (typicky residua) s kvantily očekávanými u zvoleného rozdělení, nejčastěji normálního.</span></a> se body vpravo nahoře odklánějí od přímky. Stejný tvar jsme v lekci o tvaru rozdělení viděli u velikostí, které vznikají růstem. Odchylka od normálního tvaru je mírná a závěr o vyschnutí na ní nestojí: stejný rozdíl ukázal i model z průměrů nádrží, jehož residua se týkají celých nádrží. Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen 16, takže jejich tvar posuzujeme jen hrubě.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -5124,8 +5125,8 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 </section>
 <section id="co-když-nás-nezajímá-délka-ale-přežití" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Co když nás nezajímá délka, ale přežití?</h1>
-<p>V pokusu se dalo měřit i něco jiného než délka žabek: kolik z 50 pulců v každé nádrži přežilo až do metamorfózy. Taková odezva není spojité měření, ale počet z daného maxima, a normální rozdělení ji nepopíše dobře. Modely pro počty a pro odezvy typu ano/ne probereme v následující lekci.</p>
-<p>Funkce <code>glmmTMB()</code>, kterou jsme použili, takové modely umí také. Stačí jí říct, jaké rozdělení má odezva, a člen <code>(1 | nadrz)</code> může zůstat stejný. Hierarchie dat totiž nezávisí na tom, co měříme, ale na tom, jak jsme data sebrali.</p>
+<p>V pokusu se dalo měřit i něco jiného než délka žabek: kolik z 50 pulců v každé nádrži přežilo až do metamorfózy. Taková odezva není spojité měření, ale počet z daného maxima, a normální rozdělení ji nepopíše dobře. Stejně jako v minulé lekci bychom použili <a class="glossary" href>zobecněný lineární model<span class="def">Rozšíření lineárního modelu pro případy, kdy odezva není normálně rozložena; skládá se z náhodné složky, systematické složky a link funkce.</span></a> s jiným rozdělením odezvy.</p>
+<p>Funkce <code>glmmTMB()</code>, kterou jsme použili, takové modely umí také. Stačí jí argumentem <code>family</code> říct, jaké rozdělení má odezva, stejně jako funkci <code>glm()</code>, a člen <code>(1 | nadrz)</code> může zůstat stejný. Hierarchie dat totiž nezávisí na tom, co měříme, ale na tom, jak jsme data sebrali.</p>
 </section>
 <section id="shrnutí" class="level1 unnumbered">
 <h1 class="unnumbered">Shrnutí</h1>
@@ -5171,150 +5172,154 @@ R^2_{m} = \frac{\sigma^2_f}{\sigma^2_f + \sigma^2_u + \sigma^2_e}, \qquad R^2_{c
 <td style="text-align: left;">Kvantitativní popis toho, jak se podle modelu mění odezva s prediktorem; zahrnuje směr, velikost a nejistotu odhadu, ale sám o sobě nedokládá příčinu.</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">glm</td>
+<td style="text-align: left;">Rozšíření lineárního modelu pro případy, kdy odezva není normálně rozložena; skládá se z náhodné složky, systematické složky a link funkce.</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">graf-residui</td>
 <td style="text-align: left;">Diagnostický bodový graf residuí proti odhadnutým hodnotám (nebo prediktoru); vzor v něm ukazuje na nelinearitu nebo nekonstantní rozptyl.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">hierarchicka-data</td>
 <td style="text-align: left;">Data, kde pozorování nejsou zcela nezávislá - jsou seskupena do vyšší úrovně (lokality, bloky, jedinci s opakovanými měřeními).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">hladina-vyznamnosti</td>
 <td style="text-align: left;">Předem zvolená hranice pro p-hodnotu (typicky α = 0,05); je to zároveň přijatelná pravděpodobnost chyby I. typu, tedy zamítnutí platné nulové hypotézy.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">houslovy-graf</td>
 <td style="text-align: left;">Graf rozdělení numerické proměnné v jedné nebo více skupinách, který zrcadlově kreslí graf hustoty; šířka &#39;houslí&#39; ukazuje, kde jsou hodnoty nahuštěné.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">intercept</td>
 <td style="text-align: left;">Parametr modelu: odhadnutá hodnota odezvy, když jsou všechny numerické prediktory rovny nule a kategoriální prediktory jsou v referenční skupině; geometricky jde o úsek na ose y.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">interval-spolehlivosti</td>
 <td style="text-align: left;">Rozsah hodnot vypočtený z dat postupem, který při opakovaných výběrech pokryje skutečnou hodnotu parametru ve zvoleném podílu případů (typicky 95 %).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jednotka-pozorovani</td>
 <td style="text-align: left;">Entita nebo děj, o kterém jedno pozorování nese informace, například jedinec, plocha, vzorek vody nebo jedna erupce.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">kategoricka-promenna</td>
 <td style="text-align: left;">Proměnná nabývající hodnot z omezeného počtu kategorií; může být nominální (bez pořadí) nebo ordinální (s pořadím).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">konfundovani</td>
 <td style="text-align: left;">Jev, kdy zdánlivý efekt jednoho prediktoru je (zcela nebo zčásti) způsoben třetí proměnnou korelující s oběma.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">linearni-model</td>
 <td style="text-align: left;">Statistický model, v němž je průměrná odezva součtem interceptu a prediktorů násobených koeficienty; lineární je v koeficientech, takže nemusí jít jen o přímku.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">median</td>
 <td style="text-align: left;">Hodnota rozdělující seřazená data na dvě stejně početné poloviny; 50% kvantil (prostřední kvartil).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">nahodny-faktor</td>
 <td style="text-align: left;">Faktor ve smíšeném modelu, jehož úrovně považujeme za výběr z většího souboru možných úrovní; zajímá nás rozptyl, který přináší, ne konkrétní úrovně.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">nejistota</td>
 <td style="text-align: left;">Rozsah, v němž nevíme přesnou hodnotu parametru kvůli omezenému výběru a výběrové variabilitě; kvantifikuje se pomocí standardních chyb a intervalů spolehlivosti.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">normalni-rozdeleni</td>
 <td style="text-align: left;">Souměrné zvonovité pravděpodobnostní rozdělení určené průměrem a směrodatnou odchylkou; lineární model předpokládá přibližně normální rozdělení residuí.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">odezva</td>
 <td style="text-align: left;">Proměnná, jejíž variabilitu se snažíme vysvětlit nebo předpovědět; v notaci modelu `y ~ x` je odezva `y`.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">opakovana-mereni</td>
 <td style="text-align: left;">Data, kde stejná jednotka (jedinec, lokalita) je měřena opakovaně v čase nebo v různých podmínkách; vytváří korelaci mezi pozorováními.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">p-hodnota</td>
 <td style="text-align: left;">Pravděpodobnost, že bychom při platnosti nulové hypotézy pozorovali data alespoň tak extrémní jako naše skutečná data.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">pevny-faktor</td>
 <td style="text-align: left;">Faktor v modelu, jehož konkrétní úrovně jsou pro analýzu relevantní a vyčerpávají (nebo reprezentují) všechny zájmové kategorie.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">prediktor</td>
 <td style="text-align: left;">Proměnná, pomocí níž vysvětlujeme variabilitu odezvy; v notaci `y ~ x` je prediktor `x`.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">prumer</td>
 <td style="text-align: left;">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">pseudoreplikace</td>
 <td style="text-align: left;">Chyba, kdy závislá pozorování (např. opakovaná měření téže jednotky) analyzujeme, jako by byla nezávislá; nadhodnotí se tím množství informace v datech.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">qq-graf</td>
 <td style="text-align: left;">Graf, který porovnává seřazené hodnoty (typicky residua) s kvantily očekávanými u zvoleného rozdělení, nejčastěji normálního.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">r2</td>
 <td style="text-align: left;">Podíl variability odezvy zachycený modelem: R² = 1 − RSS / celkový součet čtverců (0 = model nezachytí nic navíc oproti průměru, 1 = zachytí vše).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">referencni-skupina</td>
 <td style="text-align: left;">Úroveň kategoriálního prediktoru, vůči které model vyjadřuje rozdíly ostatních skupin; její průměr (při nulových numerických prediktorech) je intercept.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">residuum</td>
 <td style="text-align: left;">Rozdíl mezi pozorovanou hodnotou odezvy a hodnotou odhadnutou modelem: eᵢ = yᵢ − ŷᵢ.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">rozdeleni</td>
 <td style="text-align: left;">Popis toho, jaké hodnoty proměnná nabývá a jak často se vyskytují; může jít o pozorované rozdělení dat nebo o teoretické pravděpodobnostní rozdělení.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">rozptyl</td>
 <td style="text-align: left;">Součet čtverců odchylek od průměru dělený n − 1; míra variability dat. Odmocnina rozptylu je směrodatná odchylka.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">sikmost</td>
 <td style="text-align: left;">Nesouměrnost rozdělení: u pravostranně šikmého rozdělení se hodnoty táhnou dlouhým chvostem vpravo k vysokým hodnotám a průměr bývá větší než medián.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">sklon</td>
 <td style="text-align: left;">Parametr lineárního modelu udávající, o kolik se v průměru liší odezva dvou pozorování, jejichž prediktor se liší o jednu jednotku (při stejných hodnotách ostatních prediktorů).</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">smerodatna-odchylka</td>
 <td style="text-align: left;">Odmocnina rozptylu; vyjadřuje typickou vzdálenost hodnot od průměru ve stejných jednotkách jako původní data.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">soucet-ctvercu-residui</td>
 <td style="text-align: left;">Součet druhých mocnin všech residuí (RSS); vyjadřuje celkovou čtvercovou odchylku pozorovaných hodnot od hodnot odhadnutých modelem.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">standardni-chyba</td>
 <td style="text-align: left;">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">stupne-volnosti</td>
 <td style="text-align: left;">Počet nezávislých informací dostupných pro odhad parametru; počet pozorování minus počet odhadovaných parametrů.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">t-rozdeleni</td>
 <td style="text-align: left;">Souměrné rozdělení podobné normálnímu, ale s těžšími chvosty; jeho tvar určují stupně volnosti a používá se pro t-statistiku a intervaly spolehlivosti.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">testova-statistika</td>
 <td style="text-align: left;">Číslo vypočtené z dat, které porovnáváme s referenčním rozdělením platným při nulové hypotéze; z tohoto porovnání získáme p-hodnotu.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">variabilita</td>
 <td style="text-align: left;">Obecný termín pro rozsah, v němž se hodnoty proměnné liší od sebe navzájem; kvantifikuje se pomocí rozptylu, SD, IQR nebo rozsahu.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">vyber</td>
 <td style="text-align: left;">Soubor pozorování, z něhož počítáme statistiky a pomocí něhož se snažíme popsat širší populaci nebo proces.</td>
 </tr>
