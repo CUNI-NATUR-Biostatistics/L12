@@ -217,8 +217,8 @@ Odpověď nebudeme hledat u krabů, ale v pokusu s žabkami. Ke krabům se vrát
 
 Po prostudování lekce budete umět:
 
-- pojmenovat hierarchii v datech (opakovaná měření, lokality, `r render_glossary_term("blok", display = "bloky")`) a určit, na které úrovni se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`;
-- určit, které jednotky v datech představují nezávislá opakování, a vysvětlit, jak `r render_glossary_term("pseudoreplikace", display = "pseudoreplikace")` zkresluje `r render_glossary_term("standardni-chyba", display = "standardní chybu")`, `r render_glossary_term("interval-spolehlivosti", display = "intervaly spolehlivosti")` a `r render_glossary_term("p-hodnota", display = "p-hodnoty")`;
+- z toho, jak data vznikla, poznat, zda jsou pozorování nezávislá: pojmenovat `r render_glossary_term("hierarchicka-data", display = "hierarchii v datech")` (`r render_glossary_term("opakovana-mereni", display = "opakovaná měření")`, lokality, `r render_glossary_term("blok", display = "bloky")`), určit, na které úrovni se mění zkoumaný `r render_glossary_term("prediktor", display = "prediktor")`, a určit `r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotku nezávislé replikace")`;
+- vysvětlit, jak `r render_glossary_term("pseudoreplikace", display = "pseudoreplikace")` zkresluje `r render_glossary_term("standardni-chyba", display = "standardní chybu")`, `r render_glossary_term("interval-spolehlivosti", display = "intervaly spolehlivosti")` a `r render_glossary_term("p-hodnota", display = "p-hodnoty")`;
 - rozhodnout, zda má být skupinová proměnná `r render_glossary_term("pevny-faktor", display = "pevným")`, nebo `r render_glossary_term("nahodny-faktor", display = "náhodným faktorem")`, a zdůvodnit volbu biologickou otázkou;
 - interpretovat výstup lineárního modelu s `r render_glossary_term("nahodny-intercept", display = "náhodným interceptem")` a porovnat variabilitu mezi skupinami a uvnitř skupin;
 - popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého `lm()`, a kdy stačí jednodušší řešení.
@@ -1412,6 +1412,34 @@ pocet_slanisek <- nrow(data_kraby_slaniska)
 Stejná úvaha odpovídá na otázku, kterou jsme si položili u krabů. Zeměpisná šířka se mění jen mezi slanisky: všichni krabi z jednoho slaniska mají stejnou zeměpisnou šířku. Na otázku, zda jsou krabi na severu větší, tedy máme `r pocet_slanisek` nezávislých odpovědí, ne `r pocet_krabu`. Kdybychom do modelu dali všechny kraby, `r render_glossary_term("standardni-chyba", display = "standardní chyba")` `r render_glossary_term("sklon", display = "sklonu")` by vyšla `r format_cz(se_kraby_vsichni, 3)` mm na stupeň. Z `r render_glossary_term("prumer", display = "průměrů")` slanisek vychází `r format_cz(se_kraby_slaniska, 3)` mm na stupeň, tedy zhruba `r format_cz(se_kraby_slaniska / se_kraby_vsichni, 1)`krát víc. Průměry slanisek byly poctivé řešení.
 
 Stejně jsme postupovali u křídlatky: tloušťku listů jednotlivých rostlin jsme zprůměrovali za každou populaci, protože teplota místa původu se mění jen mezi populacemi.
+
+::: {.box-question title="Procvičte si: jsou pozorování nezávislá?"}
+U žabek, krabů i křídlatky jsme si kladli stejné tři otázky:
+
+1. Na které úrovni se přiděluje úprava, nebo mění `r render_glossary_term("prediktor", display = "prediktor")`, který nás zajímá?
+2. Sdílejí některá pozorování něco, co ostatní nesdílejí (nádrž, lokalitu, jedince, hnízdo, rok)?
+3. Kolik je takových jednotek a kolik z nich dostalo každou úpravu?
+
+Projděte je u šesti vymyšlených situací. Jsou pozorování nezávislá vzhledem k otázce? Co je `r render_glossary_term("jednotka-nezavisle-replikace", display = "jednotka nezávislé replikace")` a kolik jich je?
+
+1. Semenáčky buku rostou každý ve vlastním květináči. Losem určíte, které z 80 květináčů pohnojíte. Zvýší hnojivo přírůstek?
+2. Ve dvou sklenících roste po 40 semenáčcích buku. Jeden skleník pohnojíte celý, druhý ne. Zvýší hnojivo přírůstek?
+3. Ve 12 hnízdech sýkory koňadry, šesti v různých lesích a šesti v různých parcích, zvážíte po 6 mláďatech. Liší se hmotnost mláďat mezi lesem a parkem?
+4. Na 60 náhodně vybraných loukách v kraji chytíte na každé jednoho modráska. Liší se délka křídla samců a samic?
+5. Na 15 bucích utrhnete jeden list z osluněné a jeden ze zastíněné strany koruny. Liší se tloušťka listu mezi oběma stranami?
+6. Na jedné louce náhodně vyberete 50 rostlin zvonku, vždy aspoň 10 m od sebe. Souvisí výška rostliny s počtem květů?
+
+:::: {.box-result title="Možná odpověď" collapse="true"}
+1. Ano. Hnojivo dostal každý květináč zvlášť a květináče nic dalšího nesdílejí: 80 nezávislých odpovědí.
+2. Ne. Hnojivo dostal celý skleník a semenáčky jednoho skleníku sdílejí světlo, teplotu i zálivku. Máme jeden pohnojený a jeden kontrolní skleník, takže rozdíl mezi nimi nelze oddělit od toho, čím se skleníky liší i bez hnojiva. Žádný model tuto chybu návrhu nespraví.
+3. Ne. Okolí se mění mezi hnízdy a mláďata jednoho hnízda mají stejné rodiče a stejné krmení: 12 nezávislých odpovědí, ne 72.
+4. Ano. Každý motýl je z jiné louky a pohlaví se mění mezi motýly: 60 nezávislých odpovědí.
+5. Ne. Dva listy jednoho stromu sdílejí strom (genotyp, stáří, stanoviště). Strana koruny se ale mění uvnitř stromu, takže každý strom sám porovná obě strany: jednotkou je strom, 15 párů, ne 30 listů. Je to stejná situace jako opakovaná měření jednoho jedince.
+6. Ano, ale jen pro tuto louku. Rostliny byly vybrány náhodně a dost daleko od sebe, aby nešlo o výhony jednoho trsu, a výška i počet květů se mění mezi nimi: 50 nezávislých odpovědí o této louce. O loukách obecně ale máme jedinou louku.
+
+Situace 1 a 2 mají stejně velkou tabulku s 80 řádky, a přesto se počet nezávislých odpovědí liší čtyřicetkrát. Nezávislost nepoznáte z tabulky, ale z toho, jak data vznikla: na které úrovni se mění prediktor (mezi skupinami, nebo uvnitř nich) a na co chcete odpověď zobecnit.
+::::
+:::
 
 ## Co průměry nádrží zahodí
 

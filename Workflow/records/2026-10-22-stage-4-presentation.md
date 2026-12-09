@@ -881,6 +881,142 @@ Run on the render of 2026-12-09 (`Presentation/presentation.html`), slide by sli
 - **Read-aloud pass:** not done by the assistant; left for the author's Stage 5 read.
 - **Comparison with the approved map:** every row of the revision-2 map is present except the five "Vaše vlastní studie" steps, which revision 3 moved into the parallel-study block (62–68), and slide 40 of revision 1, folded into the layered decomposition. Added after the approved map: 20 (assumption callback, revision 3), 33 (fixed-tank counter-example, revision 3), the second one-froglet slide (43) and the parallel-study divider (62).
 
+## Revision 4: detection of non-independence as the spine (proposed 2026-12-09)
+
+- Story-map status: complete
+- Human story-map approval: **approved** (Ondřej Mottl, 2026-12-09: „Approved, go with all five recommendations“; no revisions requested)
+
+### Why
+
+Ondřej Mottl, 2026-12-09, after reading the rendered deck: the main learning outcome should be that students detect whether observations are independent, or not; the implementation is less crucial. In the deck as built (71 slides), detection and its consequences take about 15 slides (14–28, 64, 71), all on the froglet data, where the tank structure is pointed out to students. Implementation takes about 25 slides (29–54). Students never judge independence themselves on a new design, and never see a design whose observations *are* independent, so they cannot practise telling the two apart. Ondřej approved drafting this revision on 2026-12-09 („yes, draft the revised story map“).
+
+This reverses part of scope revision 2 (Stage 0, 2026-10-21), which moved the random-intercept model into the core. The model stays, shortened to what a student needs to read its output; the shortened material stays in the skripta, which already covers all of it.
+
+### Structure
+
+- 60 slides instead of 71; 7 H1 dividers instead of 8 (one above the guidance of 3–6, as before).
+- New section after the pseudoreplication block: a detection routine of three questions, earned on the froglets, then six new designs (three independent, three not), then the rule that independence comes from how the data were collected.
+- "Nádrž jako další prediktor?" and "Každá nádrž má vlastní výchozí úroveň" merge into one section; "Pevný, nebo náhodný faktor?" joins it without its own divider.
+- Moved to the skripta only (all already there): the mid-lecture spine card (28), the day-of-metamorphosis sequence (34–36), two of the three layered build slides (40–41), the symbol slide (43), partial pooling (49–50), mixed-model diagnostics (51), variance shares and R² (52–53).
+- Unchanged: the opening and PollsLive quiz (1–7, quiz needs no re-sync), the experiment (8–13), the independence and pseudoreplication block (15–27), all generated illustrations (G10 moves with its slide).
+
+### Story map
+
+Old slide numbers refer to "Deck as built" above.
+
+| Order | Old | Internal role | Student-facing heading | Speaker note |
+|---|---|---|---|---|
+| 1 | 1 | Question-first title (T) | Vylézají z tůní, které vyschly, menší žabky? | Unchanged. |
+| 2 | 2 | Visual hook plus personal prediction (G1) | Jak velké žabky vylezou z tůně, která vyschla? | Unchanged. |
+| 3 | 3 | PollsLive collection | Co si pamatujete z minulé lekce? | Unchanged (generated). |
+| 4 | 4 | Retrieval Q1 (generated) | *(as now)* | Unchanged. |
+| 5 | 5 | Retrieval Q2 (generated) | *(as now)* | Unchanged. |
+| 6 | 6 | Retrieval Q3 (generated) | *(as now)* | Unchanged. |
+| 7 | 7 | Learning outcomes, detection first | Výsledky učení | First outcome: recognise from how the data were collected whether observations are independent, and name the unit of independent replication. Wording depends on open decision 1. |
+| 8 | 8 | Section divider | Žabky z pokusných nádrží | — |
+| 9 | 9 | Source and design (G2) | Pokus se `r pocet_nadrzi` nádržemi | Unchanged. |
+| 10 | 10 | Design schematic, noticing task | Které nádrže vyschly a kolik žabek z nich vylezlo? | Unchanged: unequal froglet counts still return in the limitations of the conclusion (row 51). |
+| 11 | 11 | Data inspection habit | Jeden řádek tabulky představuje jednu žabku | Unchanged. |
+| 12 | 12 | First data moment, answers slide 2 | Jak velké jsou žabky z vyschlých a nevyschlých nádrží? | Unchanged. |
+| 13 | 13 | Same data by tank, think–pair–share (anchor graph) | Stejné žabky rozdělené podle nádrží | Unchanged. |
+| 14 | 14 | Section divider | Kolik nezávislých odpovědí máme? | — |
+| 15 | 15 | Hierarchy named from the design | Žabky v nádržích, nádrže v pokusu | Unchanged. |
+| 16 | 16 | Prediction vote, partner convince | Na které úrovni se rozhodovalo o vyschnutí? | Unchanged. |
+| 17 | 17 | Concept naming, contrasted panels (G7) | Žabka je jednotka pozorování, nádrž jednotka nezávislé replikace | Unchanged. |
+| 18 | 18 | Familiar model on all rows | Model, který počítá každou žabku zvlášť | Unchanged. |
+| 19 | 19 | Residual check, pair, reveal by tank | Vypadají residua tohoto modelu v pořádku? | Unchanged. |
+| 20 | 20 | Assumption callback | Lineární model potřebuje nezávislá pozorování | One wording fix: the residuals-against-fitted plot cannot show the problem; the plot by tank shows it only because we know how the data were collected. Today the slide says that neither residuals nor output show it, while slide 19 has just shown it by tank. |
+| 21 | 21 | Familiar model on unit means | Model, který počítá každou nádrž jednou | Unchanged. |
+| 22 | 22 | Prediction vote | Který model dá širší interval spolehlivosti? | Unchanged. |
+| 23 | 23 | Evidence reveal and interpretation | Stejný rozdíl, mnohem větší nejistota | Unchanged. |
+| 24 | 24 | Explanation and naming (G8) | Proč `r pocet_nadrzi` nádrží nevydá za `r pocet_zabek` žabek | Unchanged. |
+| 25 | 25 | Misconception MCQ (blank heading) | *(prázdný nadpis)* | Unchanged. |
+| 26 | 26 | Interpretation with metaphor (G3) | Víc žabek zpřesní nádrž, víc nádrží zpřesní odpověď | Pointer to the number moves from 48 to 45. |
+| 27 | 27 | Callback, bridge to the routine | Proč jsme u krabů a křídlatky pracovali s průměry | No longer optional: the crabs and knotweed are the first two "other designs" judged with the same question; bridges to the next section. |
+| 28 | new | Section divider | Kdy jsou pozorování nezávislá? | — |
+| 29 | new | Rule card earned from the froglets | Tři otázky, které položíte dřív, než spustíte model | Three questions, each answered for the froglets in a second column: (1) at which level is the treatment assigned, or does the predictor of interest change; (2) do some observations share something that others do not (tank, site, individual, nest, year); (3) how many such units are there, and how many received each treatment. A plot of residuals by group can confirm dependence; a plot without a pattern does not prove independence. |
+| 30 | new | Small-group drill, part 1, answers in fragments | Nezávislá, nebo ne? Situace 1–3 | Groups of 3–4, about 3 min. Card 1: 40 seedlings, each in its own pot, fertiliser assigned to pots by lot (independent; pot). Card 2: two greenhouses, all 40 seedlings in one fertilised, all 40 in the other not (not; greenhouse, one per treatment, see row 33). Card 3: 12 tit nests in forest or park, 6 nestlings weighed per nest (not; nest, 12). |
+| 31 | new | Small-group drill, part 2, answers in fragments | Nezávislá, nebo ne? Situace 4–6 | Card 4: wing length of 60 butterflies, each caught on a different, randomly chosen meadow, males versus females (independent; individual). Card 5 (replaced after the review): one sunlit and one shaded leaf from each of 15 beeches, leaf thickness (not independent; tree, 15; the predictor changes within trees, so each tree carries the comparison). Card 6: 50 plants at least 10 m apart chosen at random in one meadow, plant height and number of flowers (independent for this question; the answer holds for this meadow only). |
+| 32 | new | Interpretation, contrasted pairs of cards | Nezávislost určuje sběr dat, ne tabulka | Cards 1 and 2 have the same table of 80 rows but a different number of independent answers; card 6 shows that independence depends on the question. Same rule as for the froglets: the level at which the predictor changes. |
+| 33 | 58 | Design limit, warning (G10) | Když nepomůže ani model: jedno ošetřené povodí | Moved from the fixed-or-random section: it answers card 2. Hubbard Brook and Mack Creek; a model recognises dependence but cannot create independent units. |
+| 34 | new | Section divider | Jak dostat nádrže do modelu? | Replaces the dividers "Nádrž jako další prediktor?", "Každá nádrž má vlastní výchozí úroveň" and "Pevný, nebo náhodný faktor?". |
+| 35 | 30 | Prediction vote with visible code | Co model vypíše pro vyschnutí, když přidáme nádrž? | Unchanged. |
+| 36 | 31+32 | Evidence reveal plus rule, two panels | Vyschnutí a nádrž nesou stejnou informaci | Left: the coefficient table ending in `NA`; right: the design-matrix grid. Fixed factor named. |
+| 37 | 33 | Counter-example (thought experiment) | Kdy může nádrž zůstat v modelu jako pevný faktor? | Tank halves fed and unfed; the treatment changes within tanks; **block** is named here (it was named on the removed slide 36). |
+| 38 | 38 | Groups as a sample (G4) | Zajímá nás konkrétní nádrž, nebo nádrže obecně? | Unchanged. |
+| 39 | 39–41 | Data built in layers, one slide with fragments | Z čeho se skládají délky žabek? | Treatment means, tank shifts, froglet residuals on one figure, revealed in three fragments (the PDF shows the last state). Random factor and random effects named after the shifts. |
+| 40 | 42+43 | Words and numbers for one froglet, naming | Z čeho se skládá délka jedné žabky | The decomposition in words and numbers; random intercept and mixed model named. Symbols stay in the skripta. |
+| 41 | 44 | Software step | Model s náhodným interceptem v R | Unchanged. |
+| 42 | 45 | Prediction vote | Bude standardní chyba blíž modelu žabek, nebo modelu nádrží? | Unchanged. |
+| 43 | 46 | Evidence reveal (fixed effect) | Jak velký je rozdíl a jak přesně ho známe | Adds one sentence: the skripta checks the residuals of this model (right tail from late froglets). |
+| 44 | 47 | Variance components | Liší se víc nádrže, nebo žabky v jedné nádrži? | Now framed as "how strongly froglets of one tank resemble each other", the quantity behind dependence. |
+| 45 | 48 | Effective sample size | Kolik nezávislé informace je v `r pocet_nadrzi` nádržích? | Unchanged; answers the section question of row 14 with a number. |
+| 46 | 54 | Synthesis table | Čtyři způsoby, jak odpovědět na stejnou otázku | No longer optional. Reasons for the mixed model reduced to what the deck has shown: keeps every froglet, counts tanks, allows predictors that change within tanks (row 37). Unequal group sizes and partial pooling stay in the skripta. |
+| 47 | 56 | Decision rule card (G9) | Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní? | Unchanged. |
+| 48 | 57 | Small-group transfer | Pevný, nebo náhodný? Šest situací z biologie | Unchanged cards. |
+| 49 | 59 | Section divider | Závěr | — |
+| 50 | 60 | Silent write, then pair | Napište závěr o žabkách dvěma větami | Unchanged. |
+| 51 | 61 | Spine answer (G1 callback) | Vylézají z vyschlých nádrží menší žabky? | Note drops the residual skew (no longer on a slide); keeps variance shares and confounding with tadpole density. |
+| 52 | 62 | Section divider | Paralelní studie: larvy vážek v lesních a polních tůních | — |
+| 53 | 63 | Design step 1 (G5) | Krok 1: Jakou otázku si položíme a co budeme měřit? | Unchanged. |
+| 54 | 64 | Design step 2 (G6) | Krok 2: Kolik nezávislých odpovědí dá který návrh? | Uses the three questions of row 29 explicitly. |
+| 55 | 65 | Design step 3 (G6) | Krok 3: Co se mění uvnitř tůní a dá se to využít? | Within-unit example now the fed tank halves (row 37), not the day of metamorphosis. |
+| 56 | 66+67 | Design step 4 (G6) | Krok 4: Které faktory budou náhodné a jak zapíšeme model? | The two-random-factor formula; not fitted. |
+| 57 | 68 | Design checklist (G6) | Sedm otázek před prvním měřením | Step references renumbered to four steps; questions 2–4 are the three questions of row 29. |
+| 58 | 69 | Section divider | Shrnutí lekce | — |
+| 59 | 70 | Key-ideas summary, detection first | Co si odnést | First bullet: before any model, ask whether the observations are independent; it is decided by how the data were collected and the level at which the predictor changes, not by the number of rows. Random-intercept bullet shortened. |
+| 60 | 71 | Closing transfer to the GLM lesson | Co když nás nezajímá délka, ale přežití pulců? | Unchanged; it is a detection question in a new setting. |
+
+Heading strip read as one narrative: title question; prediction; retrieval; outcomes; the experiment; how many independent answers (hierarchy, unit of replication, failed assumption, wider interval, pseudoreplication, more tanks not more froglets, crabs and knotweed); when observations are independent (three questions, six designs, data collection decides, one treated watershed); how to get tanks into the model (`NA`, same information, when a fixed tank works, tanks in general, layers, one froglet, R, SE vote, size and precision, tanks or froglets, independent information, four approaches, fixed or random rule and six situations); the conclusion; the parallel study in four steps and the checklist; the summary and the closing question. No row relies on a later concept; "blok" moves to row 37, before row 48 (card 3) and row 55.
+
+### Knowledge-state ledger (changed blocks only)
+
+Blocks 1–3 (rows 1–27) and the conclusion, parallel study and summary (rows 49–60) keep the ledger of the deck as built, with the changes in the notes above.
+
+| Concept block | May assume before | Introduced or earned here | Must not assume yet | Evidence or experience |
+|---|---|---|---|---|
+| 3b — When observations are independent (28–33) | Block 3: hierarchy, unit of independent replication, pseudoreplication and its effect on SE; crab and knotweed averaging. | Three detection questions; judging independence in six new designs, three of them independent; independence depends on data collection and on the question; one treated unit per treatment cannot be rescued. | Fixed versus random factors; mixed models. | Rule card with froglet answers, six scenario cards in groups, contrasted card pairs, G10. |
+| 4 — Getting tanks into the model (34–48) | Blocks 3 and 3b; multiple and categorical predictors; predictor correlation; population and sample; SD; `glm()` and `family` from the GLM lesson. | `NA` for drying with the tank as a factor; fixed factor; block; tanks as a sample; random factor and random effects; random intercept and mixed model in words and numbers; `glmmTMB()` and `(1 \| nadrz)`; fixed effect with tank-means-like SE; between-tank share; effective number of independent froglets; four approaches; fixed or random rule. | Symbolic notation, partial pooling, mixed-model diagnostics, R² (all skripta only); random slopes; likelihood-ratio tests. | Vote with code, two-panel output and grid, thought experiment, G4, layered figure, one-froglet decomposition, code, vote, output excerpts, effective-sample curve, synthesis table, G9, six situations. |
+
+### Audits before approval
+
+- Heading strip: read above; result headings (17, 23, 32, 36) follow a vote or evidence.
+- Visible copy: the new headings (28–32, 34, 56) contain none of the banned sequencing words and no lesson codes.
+- First use: "nezávislá pozorování" in row 20 before the drill; "blok" in row 37 before rows 48 and 55; "pevný faktor" in row 36 before row 47.
+- Time: the drill (rows 29–32) takes about 10 min; removing 17 slides frees about 15 min.
+
+### Open decisions for the author (each with a recommendation)
+
+1. **Outcomes text.** Recommended: merge the first two outcomes in `_internal/osnova_lekci.md` into „Z toho, jak data vznikla, poznat, zda jsou pozorování nezávislá: pojmenovat hierarchii, určit, na které úrovni se mění zkoumaný prediktor, a určit jednotku nezávislé replikace“, keep pseudoreplication as the second, and align the skripta list (line 221) and row 7. The deck, skripta and course outline then match; this is a separate `_internal` commit.
+2. **The six drill designs (rows 30–31).** Recommended: approve as listed. Three independent and three dependent designs, none repeating the fixed-or-random cards of row 48.
+3. **Skripta.** Recommended: add the three questions and the six designs as one self-check box after „Proč jsme u krabů a křídlatky pracovali s průměry“, so students can practise again before the credit test; no other skripta change. It is a learning-materials change and needs its own approval.
+4. **Mixed-model diagnostics (old 51).** Recommended: drop from the deck, with one sentence on row 43 pointing to the skripta; checking residuals is practised throughout the course, and here it does not serve the detection outcome.
+5. **Where to build.** Recommended: in the same branch and PR (https://github.com/CUNI-NATUR-Biostatistics/L12/pull/6), still a draft; the quiz slides do not change, so the poll needs no new questions, only the usual sync render before merge.
+
+### Decision and implementation (2026-12-09)
+
+Ondřej Mottl approved the revision-4 story map and ledger on 2026-12-09 („Approved, go with all five recommendations“). Decisions as recommended: (1) the first two outcomes merged into one detection outcome in `_internal/osnova_lekci.md`, the skripta list and slide 7; (2) the six drill designs as listed; (3) one self-check box with the three questions and the six designs in the skripta, after „Proč jsme u krabů a křídlatky pracovali s průměry“; (4) mixed-model diagnostics dropped from the deck, with one sentence in the notes of the fixed-effect reveal; (5) built on the same branch and PR.
+
+Implemented on 2026-12-09 in `Presentation/presentation.qmd` exactly as the rows above (60 slides): new section with rows 28–33, merged slides 36, 39, 40 and 56, removed slides 28, 34–36, 40–41 (folded into 39), 43, 49–53 and the two dividers; speaker notes changed as listed. The unused helper `nakreslit_tri_nadrze()` is no longer sourced by the deck (the skripta still uses it). The quiz slides and their inputs are unchanged.
+
+### Independent review of revision 4 and batch of fixes (2026-12-09)
+
+A separate read-only `vision-corrector` subagent (Sonnet) reviewed the complete deck, the rendered PDF (60 slides), this revision and the skripta outcomes and self-check box. Verdict: the deck achieves the revised vision (detection is the spine, about 20 slides against 15 for the model; nothing relies on removed slides; no banned sequencing words; no overflow), but was not review-ready because of three findings. The authoring assistant checked those three against the deck; all held. 24 findings in all (3 high, 9 medium, 12 low); report kept outside the repository.
+
+- H1: step 4 of the dragonfly study said forest and field ponds must be several *in each area*; a valid block design has one of each per area, and the trap is one unit per treatment in the whole study.
+- H2: the SE vote offered „kolem 0,6 mm“ and „víc než 0,6 mm“ while the SE is 0,604 mm; both were true.
+- H3: all three dependent drill designs had the predictor changing between groups; none had it changing within groups, so the rule was half-stated.
+
+Ondřej Mottl decided on 2026-12-09: replace drill design 5 (soil sites) with a within-tree design („Replace design 5“), and apply the whole batch („Apply the whole batch“). Applied:
+
+- H1 reworded („několik celkem, nejlépe v několika oblastech … jedna lesní a jedna polní tůň na celou studii“); H2 option D „víc než 1 mm“; H3 design 5 now 15 beeches with a sunlit and a shaded leaf (not independent; tree, 15; side changes within trees), with the slide-32 takeaway naming between- and within-group change.
+- Drill headings „Situace 1–3“ and „Situace 4–6“; answers in plain text with the unit in orange; design 6 „vždy aspoň 10 m od sebe“ (clonal plants).
+- Slide 44 states that a larger share means more similar froglets of one tank and less independent information per froglet; slide 46 gives the visible reason for the mixed model; slide 20 no longer defers to an unnamed model; slide 29 „naznačí“; slide 17 unit definition covers predictors in observational studies; slide 15 „plochy na jednom poli“ (block is named on 37); slide 56 grammar; slide 40 equation spacing; a hard-coded tank count in a note computed; layout of slides 39, 43 and 50; Hubbard Brook source footer from the Stage 1 dataset record.
+- Skripta: the self-check box follows the deck (design 5, design 6 spacing, closing sentence), and the first outcome uses „jednotku nezávislé replikace“ as in the course outline.
+- Left as they are (author's decision): the heading „Proč 16 nádrží nevydá za 485 žabek“, `REML = TRUE` explained in the notes only, unused columns in the `str()` output on slide 11.
+
+A second read-only `vision-corrector` pass (Sonnet) on the changed slides confirmed the six designs (answers and unit counts; between-group, within-group and individual-level predictors all covered), the agreement of slides 30–32 with the skripta box, and every listed change except one. Applied, as completion of the approved items: the SE vote option B was also true for 0,604 mm and now reads „kolem 0,4 mm, uprostřed mezi oběma“ (computed); step 4 shows the two-random-factor formula `delka_larvy_mm ~ okoli + (1 | oblast) + (1 | tun)` promised in row 56; design 3 says „v různých lesích … v různých parcích“ (deck and skripta), so habitats are replicated; slide 20 „posoudíme ho u správného modelu“; step 4 wording; the two SDs on slide 44 rounded to one decimal; slide numbers in `Presentation/Materials/GENERATED_IMAGES.md`. Left for the author: a third panel on slide 32 contrasting designs 3 and 5, and the remaining empty space on slides 30–32, 40, 43, 44 and 50. Glossary check of the skripta change (Haiku, read-only): no high findings; the three medium links (hierarchicka-data, opakovana-mereni, prediktor) added.
+
 ## PollsLive retrieval quiz for L12: retrieving the GLM lesson (approved 2026-12-09)
 
 Replaces the L10 quiz that moved to L11 with the lesson swap. Approval: Ondřej Mottl approved the integration map and the three exact questions below as written on 2026-12-09 („Approved as written, build the quiz“); the October approval covered the L10 questions only.
@@ -995,19 +1131,20 @@ Slide numbers of the deck as built (2026-12-09, 71 slides).
 
 ## Stage 5 - Human review gate
 
-- Finished slide headings compared with the story map: [x] (2026-12-09, "Deck as built" above)
+- Finished slide headings compared with the story map: [x] (2026-12-09, "Deck as built" above; revision 4 compared row by row by the independent review, 2026-12-09)
 - Heading-strip, visible-copy, and first-use audits completed: [x] (2026-12-09; read-aloud pass left for the author)
-- Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above)
-- Human review completed: [ ]
-- Credible findings resolved: [ ]
-- Presentation rendered and checked: [x] (2026-12-09: synchronised render from `3c90cb9` exit 0, 71 slides; quiz slides checked in HTML screenshots and PDF pages)
-- Reviewer decision:
+- Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above; revision 4: full review and a second pass on the changed slides, 2026-12-09)
+- Human review completed: [x] (Ondřej Mottl, 2026-12-09, Stage 5 read of the revision-4 deck as phone sheets of the render of 21:40)
+- Credible findings resolved: [x] (both independent passes and the glossary check; the remaining layout points and the optional third panel on slide 32 were left as they are by the author's approval)
+- Presentation rendered and checked: [x] (2026-12-09: revision 4 offline render exit 0, 60 slides, changed slides checked in PDF pages; the synchronised render with PollsLive is still to run after the push, because the quiz needs pushed inputs)
+- Reviewer decision: approved (Ondřej Mottl, 2026-12-09: „I approve“)
 
 ## Decision
 
-- [ ] Slides ready for review
+- [x] Slides ready for review (approved by Ondřej Mottl, 2026-12-09)
 - [x] Story-map status is `complete`
 - [x] Human story-map approval is `approved` and recorded (Ondřej Mottl, 2026-10-22)
+- [x] Revision 4 story map (detection of non-independence as the spine) approved and recorded (Ondřej Mottl, 2026-12-09, with all five open decisions as recommended)
 - [x] PollsLive integration map and exact questions approved and recorded (Ondřej Mottl, 2026-12-09, GLM quiz; the approval of 2026-10-22 covered the L10 quiz, which moved to L11)
 - [x] Generated illustration plan (T, G1–G6) approved (Ondřej Mottl, 2026-10-22)
 - [ ] Diff contains only Stages 4-5 sources, records, and corresponding outputs

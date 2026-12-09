@@ -14,20 +14,20 @@ Every slot uses `include_optional_figure()`: until a file exists in this folder,
 
 ## Plan
 
-| ID | File | Slide (deck of 2026-12-09) | Teaching role | Source | Status |
+| ID | File | Slide (deck of 2026-12-09, revision 4) | Teaching role | Source | Status |
 |---|---|---|---|---|---|
 | T | `zabky_titulni.png` | 1 | Introduce the drying pool, the tanks and the cast without implying a result. | New | generated locally; human review pending |
 | G1 | `zabky_vysychajici_tun.png` | 2 | Make the biological question concrete: a pool that dried out and refilled, froglets leaving the water. | Reuse of skripta S1 (v2) | in place |
 | G2 | `zabky_pokusne_nadrze.png` | 9 | Show a tank mesocosm as a physical object before the schematic. | Reuse of skripta S2 (v2) | in place |
-| G5 | `vazky_tune_les_pole.png` | 63 | Introduce the dragonfly reference example of the study-design thread. | Reuse of skripta S4 (v2) | in place |
+| G5 | `vazky_tune_les_pole.png` | 53 | Introduce the dragonfly reference example of the study-design thread. | Reuse of skripta S4 (v2) | in place |
 | G3 | `zabky_jedna_nadrz_mnoho_zabek.png` | 26 | Metaphor after the MCQ: more froglets from one tank refine that tank; the question needs more tanks. | New | generated locally; human review pending |
 | G4 | `zabky_tune_v_krajine.png` | 38 | Metaphor for a random factor: a few tanks stand for many possible pools. | Reuse of skripta S3 (v2) | in place |
-| G6 | `zabky_planovani_studie.png` | 64–68 | Recurring icon of the study-design thread: the cast planning a study before fieldwork. | New | generated locally; human review pending |
+| G6 | `zabky_planovani_studie.png` | 54–57 | Recurring icon of the study-design thread: the cast planning a study before fieldwork. | New | generated locally; human review pending |
 | G7 | `zabky_jednotka_replikace.png` | 17 „Žabka je jednotka pozorování, nádrž jednotka nezávislé replikace“ | Two levels made visible: one froglet measured (unit of observation) versus the whole tank seen from above (unit of replication). | New (human review batch 1) | generated locally; human review pending |
 | G8 | `zabky_sbor_jedne_nadrze.png` | 24 „Proč 16 nádrží nevydá za 485 žabek“ | Metaphor for non-independence: froglets of one tank sing in unison, many voices but one opinion. | New (human review batch 1) | generated locally; human review pending |
-| G9 | `zabky_pevny_nahodny.png` | 56 „Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní?“ | Fixed versus random: picking three specific flowers versus drawing pebbles from a bag. | New (human review batch 1) | generated locally; human review pending |
-| G10 | `povodi_vapnik.png` | 58 „Když nepomůže ani model: jedno ošetřené povodí“ | Makes the design limit concrete: one whole valley treated, one untreated. | New (human review batch 1) | generated locally; human review pending |
-| G1 (callback) | `zabky_vysychajici_tun.png` | 61 „Vylézají z vyschlých nádrží menší žabky?“ | The opening picture returns with the answer. | Reuse of G1 | in place |
+| G9 | `zabky_pevny_nahodny.png` | 47 „Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní?“ | Fixed versus random: picking three specific flowers versus drawing pebbles from a bag. | New (human review batch 1) | generated locally; human review pending |
+| G10 | `povodi_vapnik.png` | 33 „Když nepomůže ani model: jedno ošetřené povodí“ | Makes the design limit concrete: one whole valley treated, one untreated. | New (human review batch 1) | generated locally; human review pending |
+| G1 (callback) | `zabky_vysychajici_tun.png` | 51 „Vylézají z vyschlých nádrží menší žabky?“ | The opening picture returns with the answer. | Reuse of G1 | in place |
 
 ## Reused images (G1, G2, G4, G5)
 
