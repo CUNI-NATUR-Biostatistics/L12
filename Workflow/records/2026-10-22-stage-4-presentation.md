@@ -670,6 +670,26 @@ Images in place (2026-10-22): the title image, G1–G10 and the reused skripta i
      - prior knowledge that now includes GLM.
   2. Merge `main` into this branch and continue Stage 4 here, with the branch renamed to `lesson/l12-presentation`.
 
+## Resumed: `main` merged into this branch (Ondřej Mottl authorised, 2026-12-09)
+
+Resumed before the GLM release, at the author's request to work on L11 and L12 in parallel. `main` at `d6a4786` brings the course conventions for boxes, figures and numbers ([L12#4](https://github.com/CUNI-NATUR-Biostatistics/L12/pull/4)), the content renumbering ([L12#5](https://github.com/CUNI-NATUR-Biostatistics/L12/pull/5)) and the repository identity renumbering ([L12#3](https://github.com/CUNI-NATUR-Biostatistics/L12/pull/3)). The October skripta revisions on this branch (tank labels, figures, removed illustrations and random-slope figure) were made after the skripta was approved and had not reached `main`, so both lines changed `skripta.qmd`.
+
+Conflict resolution in `Learning_materials/skripta.qmd`:
+
+- Alt text of the tanks-by-mean figure: this branch's treatment colour ("cihlově červené") with `main`'s corrected overlap clause ("průměry se překrývají jen u několika nádrží uprostřed").
+- The `stripchart()` box from this branch is kept, now `box-data` as the conventions require; the question "Co mají společného žabky z jedné nádrže?" follows `main`'s order (hidden chunk, question, collapsed "Možná odpověď").
+- Random-effect explanation after the three-layer figure, and the residual-shape section of the mixed model: this branch's text, which describes the October figures; `main`'s renumbering ("lekce o tvaru rozdělení" for L10) applied to it.
+- Random slope: this branch's single sentence (the author removed the random-slope figure and model on 2026-10-23), not `main`'s collapsed box.
+- Conclusion: `main`'s open "Odpověď na hlavní otázku" before "Napište závěr" with its collapsed "Možná odpověď".
+- `Workflow/STAGE_LOG.md`: both histories kept, with PR numbers; `theme/brand_manifest.json`: `main`'s fingerprint (newer brand sync).
+
+Applied to the October additions after the merge, so that the whole skripta follows the conventions and the renumbering:
+
+- three more references to "předchozí lekce" that meant L10 (residual shape and the normal distribution, checking residual shape, the skewness coefficient) now say "lekce o tvaru rozdělení";
+- the box "Doplňující: jak se počet nádrží s jedinou žabkou odhaduje" changed from `box-extra` to `box-data`.
+
+Checked: every figure chunk has `fig-cap` and `fig-alt`; no duplicate chunk labels; every question box has an answer box except the deliberate ones (the crab hook, the prediction questions answered by the next output, including the two October "Odhadněte předem" questions before the effective-sample-size figure and the three-tank figure, and the own-study prompt "Váš návrh na jedné stránce"). `Rscript R/render_skripta.R` with R 4.5.1: exit 0; the HTML contains no "předchozí lekc" or "následující lekc"; the five `NA` occurrences are the intended ones (prose about R's `NA` output and code). Not checked: the PDF by eye; glossary coverage of the October additions.
+
 ## Visual workflow checks
 
 - Story map completed and explicitly human-approved before full slide copy: [x] (Ondřej Mottl, 2026-10-22, revision 2)

@@ -326,3 +326,70 @@ Classified as lesson-specific feedback unless noted.
   - The diff also carries render infrastructure synced from L10 so the skripta renders with glossary definitions and the current semantic boxes (`R/Functions/render_glossary_term.R`, `R/Functions/render_presentation_outputs.R`, `theme/semantic-boxes.lua`, `theme/presentation_components.scss`, `theme/brand_manifest.json`); the other modified theme and R files differ only in line endings.
   - Open before the PR: `renv::snapshot()` for `glmmTMB`, `glossary`, `showtext` and `sysfonts`; the size of the four generated images (PDF about 17 MB).
   - Open after the PR, in `slovnik`: slugs for the new terms marked with TODO comments in `skripta.qmd`.
+
+## Course conventions for boxes, figures and numbers (2026-12-09)
+
+Decided by Ondřej Mottl on 2026-12-08, after the same departures from the L09 and L10 conventions were found in L11. The conventions are written in `.ai/authoring/quarto.md` (section "Boxes, figures and numbers in `skripta.qmd`") and `.ai/authoring/glossary.md` (row "Summary sections too"). This entry brings the L12 skripta in line; the teaching content is unchanged.
+
+Changes in `Learning_materials/skripta.qmd`:
+
+- Answer boxes: seven collapsed `box-result` boxes titled "Možná odpověď" follow the questions "Co vidíte?", "Co mají společného žabky z jedné nádrže?", "Kolik nezávislých odpovědí máme?", "Než se podíváte na srovnání", "Kde je víc variability?", "Odhadněte předem" and "Napište závěr". Where the answer already stood as prose after the question ("Co vidíte?", "Co mají společného žabky z jedné nádrže?", "Kde je víc variability?", "Odhadněte předem"), only the answering sentences moved into the box and the bridge to the next step stayed in the main text. For the other questions a one- to two-sentence answer was written from the text and from inline R values.
+- Hidden chunks `spocitat-prumery-skupin`, `shrnout-prumery-nadrzi` and `spocitat-r2-smiseneho-modelu` moved above their question boxes so that the answer boxes can use their inline values; the code is unchanged.
+- The existing open box "Závěr" is now the collapsed "Možná odpověď" to "Napište závěr", so students write their own conclusion first. Its wrappers `prumer` and `interval-spolehlivosti` were removed because the new main-question box is now the first occurrence in that section.
+- New open `box-result` "Odpověď na hlavní otázku" before "Napište závěr": the difference with its 95% confidence interval, and the point that the 16 tanks, not the 485 froglets, determine certainty (standard error of the mixed model about three times that of the model counting every froglet).
+- Optional material: three `box-extra` boxes became `box-data`; "Extra: Když se nádrže liší i ve sklonu" is now "Doplňující: když se nádrže liší i ve sklonu". No text in `skripta.qmd` cites a renamed title; the story-map table above keeps the old title as history.
+- Figures: eight visible chunks (residual histograms, residuals against fitted values, residuals by tank, two Q-Q plots) gained a one-sentence `fig-cap`; all other figure chunks already had `fig-cap` and `fig-alt`. No visible chunk drew two figures, so none was split. The `fig-alt` of `nakreslit-zabky-podle-nadrzi` was corrected, because the blue and brown tank means overlap for two tanks.
+- Setup chunk: the `desetinna_carka` knit hook block was copied from L10.
+- "Shrnutí": first occurrences of `prediktor`, `pseudoreplikace`, `efekt`, `nejistota`, `standardni-chyba`, `stupne-volnosti`, `prumer`, `pevny-faktor` and `nahodny-faktor` are wrapped in `render_glossary_term()` with the exact displayed form; all slugs exist in `slovnik/pojmy.yaml`.
+
+Questions left without an answer box:
+
+- "Zkuste odpovědět dřív, než budete číst dál" (crabs): a deliberate hook; the text states that the answer comes later in the lesson.
+- "Předpovězte výsledek" (tank as predictor) and "Předpovězte směr vztahu" (day of metamorphosis): the answer is the output of the next code chunk.
+- "Co by pomohlo víc?" and "Rozhodněte": already followed by a collapsed "Řešení" box (multiple-choice and classification tasks).
+- Five "Vaše vlastní studie" prompts and "Váš návrh na jedné stránce": the student's own study, no single answer; all five "Vaše vlastní studie" prompts already carry an "Ukázka" box.
+
+Render: `Rscript R/render_skripta.R` with R 4.5.1 (as pinned in `renv.lock`), exit 0, no R errors; HTML checked for NA, NaN and unrendered inline R (only the intended `NA` in the `lm()` output with singularities). Rendering rewrote shared theme and render files synced from the brand source (not only line endings); these were left untouched in the working tree and are not part of this change.
+
+After the render, the author renamed the two collapsed "Řešení" boxes (after "Co by pomohlo víc?" and "Rozhodněte") to "Možná odpověď", as the convention requires (2026-12-09).
+
+Independent review (2026-12-09): separate read-only subagent (Sonnet, default effort, because a bounded lesson review against fixed rules is the capable general-purpose tier in `.ai/core/behaviour.md`), prompts `vision-corrector.md` and `glossary-coverage-reviewer.md` on the changed prose. Every listed change confirmed, no unlisted edits, numbers checked against the render, no must-change. Resolution:
+
+- Should change: the collapsed answer to "Napište závěr" now also names the unit of independent replication and the main limitation, which the prompt asks for, and the prompt says "porovnejte s možnou odpovědí"; the open answer to the main question starts "V našem pokusu ano", because the limitations below say that drying and tadpole density are confounded.
+- Minor: "Obě skupiny se částečně překrývají, rozdíl je ale zřetelný." in the first answer; the alt text of the tank figure no longer states a hard-coded count of overlapping tanks; glossary links for "interceptem" in the summary and "variability" in the conclusion answer.
+- Kept as is: the crab question "Zkuste odpovědět dřív, než budete číst dál" has no answer box, because the text deliberately answers it in the later section on crabs and knotweed; the open "Závěr" box is now the collapsed answer to "Napište závěr", as in L10.
+
+Rendered again after these fixes with `R/render_skripta.R` (R 4.5.1).
+
+## Content renumbering after the L11/L12 swap (2026-12-09)
+
+Context: for 2026/27 the hierarchical-data lesson moved from L11 to L12 (lecture 4. 1. 2027, lecture only) and GLM became L11 (`_internal/obecne/nove/plan_zapocet_a_prohozeni_L11_L12_2026-27.md`, Phase 3a step 2). The repository identity was renumbered on 2026-11-16; this pass renumbers the content. Branch `lesson/l12-renumber-content`, created from `main` at `5a0c9db` with Ondřej Mottl's authorization (2026-12-09).
+
+Changes in `Learning_materials/skripta.qmd`:
+
+- Opening callback: heading "Co zůstalo otevřené u krabů, ostrovů a dubů?", "dvakrát" changed to "třikrát". The Galapagos paragraph now says "Před dvěma lekcemi" (L10). A new paragraph recalls the question that closes L11 ("Jsou kmeny jednoho stromu nezávislá pozorování?", section of the same name in `L11/Learning_materials/skripta.qmd`): stems from one coppice stool share roots and crown.
+- Learning outcome 4: "odhadnout lineární model s náhodným interceptem, interpretovat jeho výsledek …" changed to "interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin", as the plan requires for a lecture-only lesson. The fitting code stays in the text as a worked example.
+- Package choice: "Funkce `lm()`, se kterou jsme dosud pracovali …" now names `lm()` and `glm()`; the bullet on one function for several response types now points back to `glm()` in L11 and to the shared `family` argument instead of forward to "následující lekce".
+- Closing section on survival: "Modely pro počty a pro odezvy typu ano/ne probereme v následující lekci" replaced by a backward reference to the generalised linear model of L11; `glmmTMB()` takes the response distribution through `family` "stejně jako funkci `glm()`".
+- Three references to "předchozí lekce" that meant L10 (right-skewed sizes, the normal distribution, the Q–Q shape of sizes produced by growth) now say "lekce o tvaru rozdělení" (L10 title: "Tvar rozdělení, transformace a nelinearita").
+
+Other files:
+
+- `Exercises/cviceni.R` removed. It was the untouched `_L-template` scaffold ("LXX — téma lekce"). This lecture-only lesson has no exercise by decision of Ondřej Mottl (2026-10-29, plan Phase 3a step 2); it is a deliberate exception to the three-artifact rule in `_internal/.ai/authoring/lesson-workflow.md` and the exercise requirement in `_internal/.ai/core/publication.md`. The release packager treats `resources.exercises` as optional (`CUNI-NATUR-Biostatistics.github.io/.github/actions/package-website-release/package_website_release.rb`), so the manifest without it is valid.
+- `website-release.yml`: the `exercises` entry removed.
+- `README.md`: the exercise paragraph and the `Exercises/` line removed; the bridge sentence now builds on linear and generalised linear models; the learning outcome matches the skripta.
+
+Prior knowledge (`_internal/.ai/authoring/prior-knowledge.md`): the lesson can now assume L11, summarised in `_internal/moodle/knowledge/L11.yaml` (`glm()`, `family`, link function, binomial and Poisson response, observed against expected counts, overdispersion, Cook's distance for GLM). `Rscript R/check_prior_practices.R L12` (from `_internal`, 2026-12-09): 19 applied, 24 not triggered, 3 missing. `standing_practices.csv` has no rows from L09–L11 yet, so GLM habits are not checked.
+
+| Practice | File | Result |
+| --- | --- | --- |
+| `check_influential_observations` (L03) | `skripta.qmd` | open: no Cook's distance for the fitted models; predates this pass; decision for the author (apply in a `Doplňující` box or record an omission reason) |
+| `check_predictor_correlation` (L07) | `skripta.qmd` | open: predates this pass; likely a false positive or a short omission reason (the models with two predictors combine a tank-level treatment with a froglet-level day), to be confirmed by the author |
+| `stay_within_observed_range` (L03) | `Presentation/presentation.qmd` | not applicable on `main`: the file is the template; the deck lives on `lesson/l12-presentation` and is checked in Stage 4 |
+
+Render: `Rscript R/render_skripta.R` with R 4.5.1 (as pinned in `renv.lock`), exit 0, no R errors; the rendered HTML contains every changed sentence and no "následující lekci"; `NaN` occurs only in embedded JavaScript. The render rewrote four synced theme files (`Learning_materials/skripta_theme.typ`, `R/render_presentation.R`, `theme/brand_manifest.json`, `theme/presentation_components.scss`) with line-ending changes only.
+
+Independent review (2026-12-09): separate read-only subagent (Sonnet, default effort, because a bounded check of changed passages against fixed rules is the capable general-purpose tier in `.ai/core/behaviour.md`), prompts `vision-corrector.md` and `glossary-coverage-reviewer.md` on the changed passages, plus a search of the whole skripta and README for references made wrong by the swap. It confirmed every backward reference against `L10` and `L11` `skripta.qmd`, found no must-change and no remaining stale reference, and found the learning outcome identical in skripta and README and consistent with the text (no task asks students to fit the model). Applied: glossary wrappers `standardni-chyba` and `interval-spolehlivosti` in the oak paragraph and `glm` in the survival section; the survival sentence reworded to "Stejně jako v minulé lekci bychom použili zobecněný lineární model …"; "se jí zadává stejným argumentem `family`"; README `lm` changed to `lm()`. Rendered again with `R/render_skripta.R` (R 4.5.1), exit 0; the three glossary links appear in the HTML. Not checked: the PDF by eye; glossary coverage of unchanged prose.
+
+Note for Stage 4: the skripta revisions made on `lesson/l12-presentation` in October (tank labels `N2`–`N54`, illustrations removed, new figures, the `stripchart()` box) are not on `main`. A read-only test merge of `main` into that branch (`git merge-tree`, 2026-12-09, before this branch) conflicts in four places in `skripta.qmd` and in `STAGE_LOG.md`, `theme/brand_manifest.json` and the rendered skripta. The box, figure and decimal-comma conventions of 2026-12-08 were applied only to the `main` version, so the October additions still need that check after the merge.
+

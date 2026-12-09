@@ -1,6 +1,6 @@
 schema_version: 1
 course: MB120P163
-lesson: L11
+lesson: L12
 academic_year: "2026-27"
 title: "Hierarchická data a náhodné efekty"
 subtitle: "Kolik nezávislých odpovědí dává 485 žabek z 16 pokusných nádrží?"
@@ -13,9 +13,6 @@ resources:
     html: Presentation/presentation.html
     pdf: Presentation/presentation.pdf
     source: Presentation/presentation.qmd
-  exercises:
-    - label: "R skript ke cvičení"
-      path: Exercises/cviceni.R
   data:
     - label: "Žabky z pokusných nádrží"
       path: data/zabky_nadrze.csv
