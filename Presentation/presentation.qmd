@@ -65,7 +65,7 @@ barvy_vyschnuti <-
     "vyschla" = "#C2613A"
   )
 
-theme_l11 <-
+theme_l12 <-
   theme_biostat(base_size = 19) +
   ggplot2::theme(
     text = ggplot2::element_text(family = ""),
@@ -133,7 +133,7 @@ slides_url <-
 :::
 
 ::: {.course-title-number}
-L11
+L12
 :::
 
 ::: {.course-title-formal}
@@ -230,7 +230,7 @@ Po lekci dokážete:
 - pojmenovat [hierarchii v datech]{.text-hgl-orange} (opakovaná měření, lokality, bloky) a určit, na které úrovni se mění zkoumaný prediktor;
 - určit [jednotku nezávislé replikace]{.text-hgl-orange} a vysvětlit, jak pseudoreplikace zkresluje standardní chybu, intervaly spolehlivosti a p-hodnoty;
 - rozhodnout, zda má být skupinová proměnná [pevným, nebo náhodným faktorem]{.text-hgl-indigo_velvet}, a zdůvodnit to biologickou otázkou;
-- odhadnout lineární model s [náhodným interceptem]{.text-hgl-indigo_velvet}, interpretovat jeho výsledek a porovnat variabilitu mezi skupinami a uvnitř skupin;
+- interpretovat výstup lineárního modelu s [náhodným interceptem]{.text-hgl-indigo_velvet} a porovnat variabilitu mezi skupinami a uvnitř skupin;
 - popsat, kdy je potřeba [smíšený model]{.text-hgl-indigo_velvet} místo jednoduchého `lm()` a kdy stačí jednodušší řešení.
 :::
 
@@ -241,41 +241,18 @@ Pojmy jsou zde jen cíle; každý z nich přijde až po datech, která ho potře
 # Žabky z pokusných nádrží
 
 ```{r}
-#| label: nacist-data-zabek-skryte
+#| label: spocitat-pocet-nadrzi
 #| include: false
-# Hidden copy of the lesson table. It is loaded on the section divider
-#    because the heading of the next slide states the number of tanks
-#    (an inline value in a heading must exist before the heading).
-data_zabky_skryte <-
+# The heading of the next slide states the number of tanks, and an inline
+#    value in a heading must exist before the heading; only this count is
+#    computed here, the table itself is loaded on the slide that uses it
+pocet_nadrzi <-
   readr::read_csv(
     file = here::here("data", "zabky_nadrze.csv"),
     show_col_types = FALSE
   ) |>
-  dplyr::mutate(
-    vyschnuti = factor(
-      .data$vyschnuti,
-      levels = c("nevyschla", "vyschla")
-    ),
-    # Tank labels ("N2", "N14") sort as text; the factor keeps the
-    #    numeric order of the original experiment in tables and figures
-    nadrz = forcats::fct_reorder(
-      .f = .data$nadrz,
-      .x = readr::parse_number(.data$nadrz)
-    )
-  )
-
-data_nadrze_skryte <-
-  data_zabky_skryte |>
-  dplyr::group_by(.data$nadrz, .data$vyschnuti) |>
-  dplyr::summarise(
-    pocet_zabek = dplyr::n(),
-    prumerna_delka_mm = mean(.data$delka_tela_mm),
-    prumerny_den = mean(.data$den_pokusu),
-    .groups = "drop"
-  )
-
-pocet_nadrzi <- nrow(data_nadrze_skryte)
-pocet_zabek <- nrow(data_zabky_skryte)
+  dplyr::pull(.data$nadrz) |>
+  dplyr::n_distinct()
 ```
 
 ## Pokus se `r pocet_nadrzi` nádržemi
@@ -322,6 +299,39 @@ Pokus K. J. Warda a kol. na terénní stanici Wichita State University; každou 
 :::
 
 ## Které nádrže vyschly a kolik žabek z nich vylezlo?
+
+```{r}
+#| label: nacist-data-zabek-skryte
+#| include: false
+# Hidden copy of the lesson table for the figures and inline values
+data_zabky_skryte <-
+  readr::read_csv(
+    file = here::here("data", "zabky_nadrze.csv"),
+    show_col_types = FALSE
+  ) |>
+  dplyr::mutate(
+    vyschnuti = factor(
+      .data$vyschnuti,
+      levels = c("nevyschla", "vyschla")
+    ),
+    # Tank labels ("N2", "N14") sort as text; the factor keeps the
+    #    numeric order of the original experiment in tables and figures
+    nadrz = forcats::fct_reorder(
+      .f = .data$nadrz,
+      .x = readr::parse_number(.data$nadrz)
+    )
+  )
+
+data_nadrze_skryte <-
+  data_zabky_skryte |>
+  dplyr::group_by(.data$nadrz, .data$vyschnuti) |>
+  dplyr::summarise(
+    pocet_zabek = dplyr::n(),
+    prumerna_delka_mm = mean(.data$delka_tela_mm),
+    prumerny_den = mean(.data$den_pokusu),
+    .groups = "drop"
+  )
+```
 
 ```{r}
 #| label: nakreslit-usporadani-pokusu
@@ -479,13 +489,17 @@ Který sloupec říká, ze které nádrže žabka vylezla?
 #| label: vypsat-kontrolu-dat
 #| echo: false
 #| comment: ""
-#| class-output: text-size-tiny
-# Output of the visible chunk, printed beside the code so that it fits
+# Output of the visible chunk, printed beside the code; lines are cut at
+#    the column width so that the column names stay readable
 vypsat_vystup(
   c(
-    utils::capture.output(str(data_zabky, vec.len = 2)),
+    utils::capture.output(
+      str(data_zabky, vec.len = 2, strict.width = "cut", width = 50)
+    ),
     "",
-    utils::capture.output(colSums(x = is.na(x = data_zabky)))
+    utils::capture.output(
+      print(colSums(x = is.na(x = data_zabky)), width = 50)
+    )
   )
 )
 ```
@@ -500,7 +514,7 @@ pocet_chybejicich <- sum(is.na(data_zabky_skryte))
 ```
 
 ::: {.fragment .text-size-smaller}
-Sloupec [`nadrz`]{.text-hgl-orange} · `r pocet_chybejicich` chybějících hodnot · délka `r delka_min`–`r delka_max` mm
+Sloupec [`nadrz`]{.text-hgl-orange}; `r pocet_chybejicich` chybějících hodnot; délka `r delka_min`–`r delka_max` mm
 :::
 :::
 :::
@@ -540,7 +554,7 @@ ggplot2::ggplot(
     x = NULL,
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_violin(
     alpha = 0.25,
     adjust = 1.4,
@@ -655,7 +669,7 @@ ggplot2::ggplot(
     x = "Nádrž",
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_jitter(
     width = 0.2,
     height = 0.25,
@@ -812,11 +826,11 @@ ggplot2::ggplot() +
 Žabky jsou seskupené v nádržích a úpravu dostaly celé nádrže. Takovým datům říkáme [hierarchická data]{.text-hgl-orange}.
 
 ::: {.fragment .text-size-smaller}
-Stejně vypadá řada biologických dat: [opakovaná měření]{.text-hgl-graphite} jednoho jedince, organismy z jedné [lokality]{.text-hgl-graphite}, plochy v jednom [bloku]{.text-hgl-graphite}. Pozorování ze stejné skupiny si jsou podobnější než pozorování z různých skupin.
+Stejně vypadá řada biologických dat: [opakovaná měření]{.text-hgl-graphite} jednoho jedince, organismy z jedné [lokality]{.text-hgl-graphite}, plochy v jednom [bloku]{.text-hgl-graphite}, kmeny jednoho [dubu]{.text-hgl-graphite} z minulé lekce. Pozorování ze stejné skupiny si jsou podobnější než pozorování z různých skupin.
 :::
 
 ::: {.notes}
-Schéma ukazuje jen několik nádrží a žabek. Pojem hierarchická data přichází až po grafu podle nádrží, ve kterém studenti podobnost žabek jedné nádrže sami viděli.
+Schéma ukazuje jen několik nádrží a žabek. Pojem hierarchická data přichází až po grafu podle nádrží, ve kterém studenti podobnost žabek jedné nádrže sami viděli. Minulá lekce skončila otázkou, zda jsou kmeny jednoho dubu v pařezině nezávislá pozorování: sdílejí kořeny i korunu, takže ne úplně. Podobnou otázku jsme položili u ostrovů jednoho souostroví v lekci o tvaru rozdělení.
 :::
 
 ## Na které úrovni se rozhodovalo o vyschnutí?
@@ -825,6 +839,7 @@ Schéma ukazuje jen několik nádrží a žabek. Pojem hierarchická data přich
 #| label: spocitat-moznosti-hlasovani
 #| include: false
 pocet_uprav <- nlevels(dplyr::pull(data_zabky_skryte, .data$vyschnuti))
+pocet_zabek <- nrow(data_zabky_skryte)
 ```
 
 :::: {.layout-stack .layout-center-y}
@@ -894,13 +909,13 @@ include_optional_figure(data_source = "zabky_jednotka_replikace.png")
 ::: {.panel-data}
 [Jednotka pozorování]{.panel-title}
 
-jeden řádek tabulky: [žabka · `r pocet_zabek`]{.text-hgl-graphite}
+jeden řádek tabulky: [žabka: `r pocet_zabek`]{.text-hgl-graphite}
 :::
 
 ::: {.panel-result}
 [Jednotka nezávislé replikace]{.panel-title}
 
-dostala úpravu nezávisle na ostatních: [nádrž · `r pocet_nadrzi`]{.text-hgl-orange}
+dostala úpravu nezávisle na ostatních: [nádrž: `r pocet_nadrzi`]{.text-hgl-orange}
 :::
 :::
 :::
@@ -924,7 +939,6 @@ Víc žabek zpřesní nádrž, ale nepřidá další nádrž.
 ```{r}
 #| label: odhadnout-model-vsech-zabek
 #| echo: true
-#| class-output: text-size-tiny
 # Každá žabka je samostatným pozorováním
 mod_vsechny_zabky <-
   lm(
@@ -968,7 +982,7 @@ data_primka_vsechny <-
 #| echo: false
 #| fig-width: 4.6
 #| fig-height: 3.2
-#| fig-alt: "Body všech žabek ve dvou sloupcích, modrý pro nevyschlé a cihlově červený pro vyschlé nádrže. Jedna fialová úsečka spojuje průměry obou skupin a klesá o 3,5 mm; u levého konce je popsán intercept, u úsečky rozdíl."
+#| fig-alt: !expr 'stringr::str_glue("Body všech žabek ve dvou sloupcích, modrý pro nevyschlé a cihlově červený pro vyschlé nádrže. Jedna fialová úsečka spojuje průměry obou skupin a klesá o {format_cz(abs(odhad_vsechny), 1)} mm; u levého konce je popsán intercept, u úsečky rozdíl.")'
 set.seed(seed_kurz)
 
 ggplot2::ggplot(
@@ -991,7 +1005,7 @@ ggplot2::ggplot(
     x = NULL,
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_jitter(
     mapping = ggplot2::aes(color = .data$vyschnuti),
     width = 0.15,
@@ -1109,7 +1123,7 @@ ggplot2::ggplot(
     x = "Odhadnutá délka (mm)",
     y = "Residuum (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_jitter(
     width = 0.08,
     height = 0,
@@ -1148,7 +1162,7 @@ ggplot2::ggplot(
     x = "Nádrž",
     y = "Residuum (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     axis.text.x = ggplot2::element_text(size = 12)
   ) +
@@ -1179,11 +1193,11 @@ Levý graf vypadá v pořádku: dva sloupce, podobné rozptýlení. Jak jsme vid
 ::: columns
 ::: {.column width="50%"}
 ::: {.box-rule .text-size-smaller}
-[Co musí platit, aby lineární model odpovídal na otázku (L03)]{.panel-title}
+[Co musí platit, aby lineární model odpovídal na otázku]{.panel-title}
 
 1. **Tvar vztahu**: u dvou skupin v pořádku.
 2. **Rozptýlení kolem odhadu**: v obou skupinách podobné.
-3. **Tvar residuí** (normalita, L10): zkontrolujeme u správného modelu.
+3. **Tvar residuí** (normalita, lekce o tvaru rozdělení): zkontrolujeme u správného modelu.
 4. **Nezávislost pozorování**: [žabky jedné nádrže si jsou podobné]{.text-hgl-orange}.
 :::
 :::
@@ -1205,7 +1219,7 @@ R tento model spočítá, ale jeho SE, interval i p-hodnota [neplatí]{.text-hgl
 :::
 
 ::: {.notes}
-Návrat ke čtyřem otázkám z L03: tvar vztahu, rozptýlení, tvar residuí a nezávislost. V L10 jsme podrobně kontrolovali tvar residuí; tady selhává nezávislost. Model můžeme spočítat a odhad rozdílu je rozumný, ale nejistota předpokládá `r pocet_zabek` nezávislých žabek. Tvar residuí zkontrolujeme u smíšeného modelu.
+Návrat ke čtyřem otázkám od přímky pro kosatce: tvar vztahu, rozptýlení, tvar residuí a nezávislost. V lekci o tvaru rozdělení jsme podrobně kontrolovali tvar residuí; tady selhává nezávislost. Model můžeme spočítat a odhad rozdílu je rozumný, ale nejistota předpokládá `r pocet_zabek` nezávislých žabek. Tvar residuí zkontrolujeme u smíšeného modelu.
 :::
 
 ## Model, který počítá každou nádrž jednou
@@ -1215,7 +1229,6 @@ Návrat ke čtyřem otázkám z L03: tvar vztahu, rozptýlení, tvar residuí a 
 ```{r}
 #| label: odhadnout-model-prumeru-nadrzi
 #| echo: true
-#| class-output: text-size-tiny
 # Průměrná délka žabek v každé nádrži
 data_nadrze <-
   aggregate(
@@ -1382,7 +1395,7 @@ ggplot2::ggplot(
     x = "Rozdíl vyschlých nádrží (mm)",
     y = NULL
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_errorbar(
     mapping = ggplot2::aes(
       xmin = .data$lwr_95,
@@ -1680,8 +1693,6 @@ Hlasování rukou. Nabízí se to z lekcí o více prediktorech: model by „vě
 
 ## Pro vyschnutí zbylo jen `NA`
 
-::: columns
-::: {.column width="44%"}
 ```{r}
 #| label: odhadnout-model-s-nadrzi
 #| echo: true
@@ -1694,13 +1705,11 @@ mod_nadrz_pevne <-
 
 summary(object = mod_nadrz_pevne)
 ```
-:::
-::: {.column width="54%"}
+
 ```{r}
 #| label: vypsat-konec-souhrnu-s-nadrzi
 #| echo: false
 #| comment: ""
-#| class-output: text-size-tiny
 vec_souhrn_nadrz <-
   utils::capture.output(summary(mod_nadrz_pevne))
 
@@ -1720,11 +1729,9 @@ vypsat_vystup(
 ```
 
 Řádek vyschnutí: [`NA`]{.rn-box-orange}. Jeden koeficient nešel odhadnout (*singularities*).
-:::
-:::
 
 ::: {.notes}
-Vpravo je jen začátek a konec tabulky koeficientů; celý souhrn je ve skriptech. Doplňující (jen ústně): při opačném pořadí prediktorů R vypíše pro vyschnutí číslo, které je ve skutečnosti jen rozdíl dvou nádrží.
+Pod kódem je jen začátek a konec tabulky koeficientů; celý souhrn je ve skriptech. Doplňující (jen ústně): při opačném pořadí prediktorů R vypíše pro vyschnutí číslo, které je ve skutečnosti jen rozdíl dvou nádrží.
 :::
 
 ## Vyschnutí a nádrž nesou stejnou informaci
@@ -1815,7 +1822,7 @@ ggplot2::ggplot(
     x = "Sloupce modelu: koeficient každé nádrže a vyschnutí",
     y = "Žabky z nádrže"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     panel.grid = ggplot2::element_blank(),
     axis.text.x.top = ggplot2::element_text(
@@ -1865,7 +1872,7 @@ Prediktor, který se mění jen mezi skupinami, nemůže být v modelu zároveň
 :::
 
 ::: {.notes}
-Každý řádek zastupuje všechny žabky jedné nádrže, každý sloupec jeden koeficient modelu s nádrží jako pevným faktorem. Sloupec vyschla má jedničky přesně tam, kde je mají sloupce osmi vyschlých nádrží: je to jejich součet. Jakmile má každá nádrž vlastní koeficient, pro samostatný koeficient vyschnutí nezbývá žádná informace. Pevný faktor: každá úroveň má vlastní koeficient a zajímají nás právě tyto úrovně. Tím je limit pevného faktoru zažitý, ne jen tvrzený.
+Krajní případ korelace prediktorů z lekce o více prediktorech: vyschnutí se dá z nádrže dopočítat beze zbytku. Každý řádek zastupuje všechny žabky jedné nádrže, každý sloupec jeden koeficient modelu s nádrží jako pevným faktorem. Sloupec vyschla má jedničky přesně tam, kde je mají sloupce osmi vyschlých nádrží: je to jejich součet. Jakmile má každá nádrž vlastní koeficient, pro samostatný koeficient vyschnutí nezbývá žádná informace. Pevný faktor: každá úroveň má vlastní koeficient a zajímají nás právě tyto úrovně. Tím je limit pevného faktoru zažitý, ne jen tvrzený.
 :::
 
 ## Kdy může nádrž zůstat v modelu jako pevný faktor?
@@ -1888,8 +1895,8 @@ data_navrh_poloviny <-
   dplyr::mutate(
     radek = dplyr::if_else(
       condition = .data$prikrmeno,
-      true = stringr::str_glue("{.data$nadrz} · přikrmená"),
-      false = stringr::str_glue("{.data$nadrz} · bez krmení")
+      true = stringr::str_glue("{.data$nadrz}, přikrmená"),
+      false = stringr::str_glue("{.data$nadrz}, bez krmení")
     ),
     y = dplyr::n() + 1 - dplyr::row_number()
   )
@@ -1949,7 +1956,7 @@ ggplot2::ggplot(
     x = "Sloupce modelu: koeficient každé nádrže a přikrmení",
     y = NULL
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     panel.grid = ggplot2::element_blank(),
     axis.text = ggplot2::element_text(size = 14),
@@ -2123,7 +2130,7 @@ plot_den <-
     x = "Den, kdy žabka vylezla z vody",
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_jitter(
     width = 0.3,
     height = 0.25,
@@ -2333,7 +2340,7 @@ plot_vrstva_1 <-
     x = "Nádrž",
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_segment(
     data = data_vrstvy_usecky,
     mapping = ggplot2::aes(
@@ -2405,7 +2412,7 @@ Posuny si můžeme představit jako náhodné tahy z rozdělení podobného norm
 :::
 
 ::: {.notes}
-Normální rozdělení jako referenční tvar známe z minulé lekce. Pojem náhodný faktor přichází až po obrázku posunů.
+Normální rozdělení jako referenční tvar známe z lekce o tvaru rozdělení. Pojem náhodný faktor přichází až po obrázku posunů.
 :::
 
 ## Z čeho se skládají délky žabek?
@@ -2583,7 +2590,7 @@ mod_smiseny <-
 ::: {.panel-data .text-size-smaller}
 [Proč `glmmTMB()`]{.card-title}
 
-`lm()` náhodné efekty odhadnout neumí. `glmmTMB()` má stejný zápis vzorce a je dostatečně flexibilní i pro složitější modely.
+`lm()` ani `glm()` náhodné efekty odhadnout neumějí. `glmmTMB()` má stejný zápis vzorce, rozdělení odezvy se mu zadává stejným argumentem `family` jako u `glm()` a je dostatečně flexibilní i pro složitější modely.
 :::
 :::
 ::: {.column width="41%" .fragment}
@@ -2592,7 +2599,7 @@ mod_smiseny <-
 #| echo: false
 #| fig-width: 4.8
 #| fig-height: 4.9
-#| fig-alt: "Šedé body žabek podle nádrží ve stejném pořadí jako na snímcích s vrstvami. Přerušované čáry v barvách úprav ukazují odhad modelu pro průměrnou nádrž každé úpravy; krátké fialové úsečky ukazují výchozí úroveň každé nádrže podle modelu, výš nebo níž než čára její úpravy."
+#| fig-alt: "Šedé body žabek podle nádrží ve stejném pořadí jako na snímcích s vrstvami. Přerušované čáry v barvách úprav ukazují odhad modelu pro průměrnou nádrž každé úpravy a téměř splývají s plnými čarami průměrů úprav; krátké fialové úsečky ukazují výchozí úroveň každé nádrže podle modelu, výš nebo níž než čára její úpravy."
 koef_smiseny_r <-
   glmmTMB::fixef(mod_smiseny) |>
   purrr::chuck("cond")
@@ -2666,7 +2673,7 @@ plot_vrstva_1 +
   )
 ```
 
-[Přerušovaná v barvě úpravy: průměrná nádrž úpravy · [fialová: výchozí úroveň nádrže]{.text-hgl-indigo_velvet}]{.text-size-tiny}
+[Čára v barvě úpravy: průměrná nádrž úpravy; [fialová: výchozí úroveň nádrže]{.text-hgl-indigo_velvet}]{.text-size-tiny}
 :::
 :::
 
@@ -2751,7 +2758,6 @@ summary(object = mod_smiseny)
 #| label: vypsat-pevne-efekty
 #| echo: false
 #| comment: ""
-#| class-output: text-size-tiny
 vec_souhrn_smiseny <-
   utils::capture.output(summary(mod_smiseny))
 
@@ -2769,7 +2775,6 @@ vypsat_vystup(vec_souhrn_smiseny[index_pevne:(index_konec - 1)])
 ```{r}
 #| label: spocitat-interval-smiseneho-modelu
 #| echo: true
-#| class-output: text-size-tiny
 confint(
   object = mod_smiseny,
   parm = "beta_"
@@ -2887,7 +2892,7 @@ ggplot2::ggplot(
     x = "Rozptyl, který zbývá po vyschnutí (mm²)",
     y = NULL
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     axis.text.y = ggplot2::element_blank(),
     panel.grid = ggplot2::element_blank(),
@@ -2942,12 +2947,16 @@ pomer_se_smiseny <- se_smiseny / se_vsechny
 ::: columns
 ::: {.column width="48%"}
 ::: {.card-data .text-size-smaller}
-**Návrh A** · mnoho malých nádrží, v každé [jediná žabka]{.text-hgl-graphite}: každá žabka je nezávislá.
+[Návrh A]{.card-title}
+
+Mnoho malých nádrží, v každé [jediná žabka]{.text-hgl-graphite}: každá žabka je nezávislá.
 :::
 :::
 ::: {.column width="48%"}
 ::: {.card-data .text-size-smaller}
-**Návrh B** · náš pokus: `r pocet_nadrzi` nádrží, v každé průměrně `r format_cz(prumer_zabek_v_nadrzi, 0)` žabek.
+[Návrh B]{.card-title}
+
+Náš pokus: `r pocet_nadrzi` nádrží, v každé průměrně `r format_cz(prumer_zabek_v_nadrzi, 0)` žabek.
 :::
 :::
 :::
@@ -2960,7 +2969,7 @@ Kolik malých nádrží s jedinou žabkou by dalo stejně přesný odhad jako n�
 ```{r}
 #| label: nakreslit-efektivni-pocet-zabek
 #| echo: false
-#| fig-height: 3.1
+#| fig-height: 2.8
 #| fig-alt: !expr 'stringr::str_glue("Fialová křivka ukazuje, kolika nádržím s jedinou žabkou odpovídá {pocet_nadrzi} nádrží podle počtu žabek v každé. Strmě stoupá a postupně se zplošťuje pod přerušovanou čárou ve výšce asi {format_cz(strop_efektivni, 0)}. Oranžový bod pro náš pokus leží na křivce ve výšce asi {format_cz(efektivni_pocet_zabek, 0)} nádrží.")'
 data_efektivni_krivka <-
   tibble::tibble(
@@ -2982,9 +2991,9 @@ ggplot2::ggplot(
   ) +
   ggplot2::labs(
     x = stringr::str_glue("Počet žabek v každé z {pocet_nadrzi} nádrží"),
-    y = "Odpovídá nádržím\ns jedinou žabkou"
+    y = "Nádrží\ns 1 žabkou"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_hline(
     yintercept = strop_efektivni,
     linetype = "dashed",
@@ -3022,7 +3031,7 @@ ggplot2::ggplot(
   )
 ```
 
-[Asi [`r format_cz(efektivni_pocet_zabek, 0)` nádrží s jedinou žabkou]{.text-hgl-orange}, ne `r pocet_zabek`. Ani s nekonečně mnoha žabkami v nádrži by to nebylo víc než asi `r format_cz(strop_efektivni, 0)`. Proto je SE smíšeného modelu asi `r format_cz(pomer_se_smiseny, 1)`krát větší než u modelu všech žabek.]{.text-size-smaller}
+[Asi [`r format_cz(efektivni_pocet_zabek, 0)` nádrží s jedinou žabkou]{.text-hgl-orange}, ne `r pocet_zabek`. Proto je SE smíšeného modelu asi `r format_cz(pomer_se_smiseny, 1)`krát větší než u modelu všech žabek.]{.text-size-smaller}
 :::
 
 ::: {.notes}
@@ -3090,7 +3099,7 @@ nakreslit_tri_nadrze <- function(s_modelem) {
       x = NULL,
       y = "Délka těla (mm)"
     ) +
-    theme_l11 +
+    theme_l12 +
     ggplot2::geom_point(
       data = data_tri_zabky,
       mapping = ggplot2::aes(
@@ -3138,7 +3147,7 @@ nakreslit_tri_nadrze <- function(s_modelem) {
 ```{r}
 #| label: nakreslit-tri-nadrze-bez-modelu
 #| echo: false
-#| fig-height: 3.3
+#| fig-height: 2.6
 #| fig-alt: "Tři panely pro nejmenší, střední a největší nádrž: šedé body žabek, černá přerušovaná čára průměru úpravy a plná čára průměru nádrže v barvě úpravy."
 set.seed(seed_kurz)
 nakreslit_tri_nadrze(s_modelem = FALSE)
@@ -3148,7 +3157,7 @@ nakreslit_tri_nadrze(s_modelem = FALSE)
 ```{r}
 #| label: nakreslit-tri-nadrze-s-modelem
 #| echo: false
-#| fig-height: 3.3
+#| fig-height: 2.6
 #| fig-alt: "Stejné tři panely s fialovou čarou odhadu modelu. U nejmenší nádrže je fialová čára znatelně posunutá od průměru nádrže k průměru úpravy, u největší nádrže fialová čára téměř splývá s průměrem nádrže."
 set.seed(seed_kurz)
 nakreslit_tri_nadrze(s_modelem = TRUE)
@@ -3156,10 +3165,14 @@ nakreslit_tri_nadrze(s_modelem = TRUE)
 :::
 :::
 
-[Přerušovaná čára: průměr úpravy · plná barevná: průměr žabek z nádrže]{.text-size-tiny} [· [fialová: odhad modelu]{.text-hgl-indigo_velvet}]{.fragment .text-size-tiny fragment-index="1"}
+[Přerušovaná čára: průměr úpravy; plná barevná: průměr žabek z nádrže;]{.text-size-tiny} [[fialová: odhad modelu]{.text-hgl-indigo_velvet}]{.fragment .text-size-tiny fragment-index="1"}
 
 ::: {.panel-question .text-size-smaller}
 **Ve dvojici:** Kam model umístí výchozí úroveň malé a kam velké nádrže? Na průměr nádrže, na průměr úpravy, nebo mezi ně?
+:::
+
+::: {.fragment fragment-index="2" .text-size-smaller}
+Mezi ně, ale posun je malý: i u nejmenší nádrže jen [`r format_cz(dplyr::pull(data_tri_panely, .data$posun)[1], 2)` mm]{.text-hgl-orange}. S `r min(dplyr::pull(data_vychozi_urovne, .data$pocet_zabek))` až `r max(dplyr::pull(data_vychozi_urovne, .data$pocet_zabek))` žabkami v nádrži model průměrům nádrží věří skoro úplně.
 :::
 
 ::: {.notes}
@@ -3172,7 +3185,7 @@ Fialová čára leží vždy mezi průměrem nádrže a přerušovaným průměr
 #| label: nakreslit-vychozi-urovne
 #| echo: false
 #| fig-height: 4.6
-#| fig-alt: "Pro každou nádrž, seřazenou podle průměrné délky jejích žabek a popsanou počtem žabek, prázdný kruh průměru nádrže a fialový bod odhadu modelu spojené oranžovou šipkou. Přerušované čáry průměrů úprav jsou v barvách úprav. Fialové body leží o něco blíž k čáře své úpravy; nejdelší šipky mají nádrže s nejmenším počtem žabek."
+#| fig-alt: "Dva panely, vlevo nevyschlé a vpravo vyschlé nádrže, každý s vlastní osou. Pro každou nádrž, seřazenou podle průměrné délky jejích žabek a popsanou počtem žabek, prázdný kruh průměru nádrže a fialový bod odhadu modelu spojené oranžovou šipkou. Přerušovaná čára průměru úpravy je v barvě úpravy. Fialové body leží o něco blíž k čáře své úpravy; nejdelší šipky mají nádrže s nejmenším počtem žabek."
 data_urovne_uprav <-
   tibble::tibble(
     vyschnuti = factor(
@@ -3196,6 +3209,30 @@ data_vychozi_urovne_graf <-
     )
   )
 
+# Both panels get a y range of the same width (centred on each panel's
+#    data), so the shifts are drawn on the same scale in both treatments
+data_rozsah_panelu <-
+  data_vychozi_urovne_graf |>
+  dplyr::group_by(.data$vyschnuti) |>
+  dplyr::summarise(
+    y_min = min(.data$prumerna_delka_mm, .data$uroven_modelu),
+    y_max = max(.data$prumerna_delka_mm, .data$uroven_modelu),
+    .groups = "drop"
+  ) |>
+  dplyr::mutate(
+    y_stred = (.data$y_min + .data$y_max) / 2,
+    pul_sirka = max(.data$y_max - .data$y_min) / 2
+  ) |>
+  tidyr::pivot_longer(
+    cols = c("y_min", "y_max"),
+    names_to = "mez",
+    values_to = "y_puvodni"
+  ) |>
+  dplyr::mutate(
+    y = .data$y_stred +
+      dplyr::if_else(.data$mez == "y_min", -1, 1) * .data$pul_sirka
+  )
+
 ggplot2::ggplot(
   data = data_vychozi_urovne_graf,
   mapping = ggplot2::aes(
@@ -3207,13 +3244,26 @@ ggplot2::ggplot(
     values = barvy_vyschnuti,
     name = NULL
   ) +
+  # One panel per treatment with its own axes, so that the small shifts
+  #    are drawn on about twice the vertical scale
+  ggplot2::facet_wrap(
+    ggplot2::vars(.data$vyschnuti),
+    nrow = 1,
+    scales = "free"
+  ) +
   ggplot2::labs(
     x = "Nádrž (počet žabek)",
     y = "Délka těla (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
-    axis.text.x = ggplot2::element_text(size = 12)
+    axis.text.x = ggplot2::element_text(size = 11),
+    legend.position = "none"
+  ) +
+  ggplot2::geom_blank(
+    data = data_rozsah_panelu,
+    mapping = ggplot2::aes(y = .data$y),
+    inherit.aes = FALSE
   ) +
   ggplot2::geom_hline(
     data = data_urovne_uprav,
@@ -3264,7 +3314,7 @@ posun_velke_nadrze <-
   max()
 ```
 
-[Prázdný kruh: průměr žabek z nádrže · fialový bod: odhad modelu · oranžová šipka: posun mezi nimi · přerušovaná čára: průměr úpravy]{.text-size-tiny}
+[Kruh: průměr nádrže; fialový bod: odhad modelu; šipka: posun; přerušovaná čára: průměr úpravy]{.text-size-tiny}
 
 ::: columns
 ::: {.column width="44%"}
@@ -3273,7 +3323,7 @@ posun_velke_nadrze <-
 :::
 :::
 ::: {.column width="54%" .fragment .text-size-smaller}
-Nejvíc nádrž `r dplyr::pull(nadrz_posun_max, .data$nadrz)` (`r dplyr::pull(nadrz_posun_max, .data$pocet_zabek)` žabek): [`r format_cz(dplyr::pull(nadrz_posun_max, .data$posun), 2)` mm]{.text-hgl-orange}. Nádrže se `r prah_velka_nadrz` a více žabkami nanejvýš `r format_cz(posun_velke_nadrze, 2)` mm. Malá nádrž si „půjčí“ část informace od ostatních.
+Nejvíc nádrž `r dplyr::pull(nadrz_posun_max, .data$nadrz)` (`r dplyr::pull(nadrz_posun_max, .data$pocet_zabek)` žabek): [`r format_cz(dplyr::pull(nadrz_posun_max, .data$posun), 2)` mm]{.text-hgl-orange}. Nádrže se `r prah_velka_nadrz` a více žabkami nanejvýš `r format_cz(posun_velke_nadrze, 2)` mm. Malá nádrž si „půjčí“ jen malou část informace od ostatních.
 :::
 :::
 
@@ -3308,7 +3358,7 @@ plot_histogram_residui <-
     x = "Residuum (mm)",
     y = "Četnost"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::geom_histogram(
     bins = 20,
     fill = barva_data,
@@ -3325,7 +3375,7 @@ plot_qq_residui <-
     x = "Teoretické kvantily",
     y = "Residuum (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::stat_qq(
     color = barva_data,
     alpha = 0.5
@@ -3345,7 +3395,7 @@ plot_qq_nadrzi <-
     x = "Teoretické kvantily",
     y = "Posun nádrže (mm)"
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::stat_qq(
     color = barva_fokus,
     size = 3
@@ -3387,7 +3437,7 @@ Smíšený model už počítá s tím, že žabky jedné nádrže nejsou nezávi
 :::
 ::: {.column width="54%" .text-size-smaller}
 ::: {.fragment}
-[Tvar residuí]{.text-hgl-graphite} (L10). [Neplatí]{.text-hgl-orange}: residua mají dlouhý pravý chvost (šikmost `r format_cz(sikmost_residui, 1)`). Posuny nádrží leží přibližně na přímce, ale je jich jen `r pocet_nadrzi`.
+[Tvar residuí]{.text-hgl-graphite} (lekce o tvaru rozdělení). [Neplatí]{.text-hgl-orange}: residua mají dlouhý pravý chvost (šikmost `r format_cz(sikmost_residui, 1)`). Posuny nádrží leží přibližně na přímce, ale je jich jen `r pocet_nadrzi`.
 :::
 
 ::: {.fragment}
@@ -3397,7 +3447,7 @@ Chvost tvoří několik pozdě vylezlých, velkých žabek. Závěr o vyschnutí
 :::
 
 ::: {.notes}
-Slovník tvarů z minulé lekce: šikmost, chvost, Q–Q graf. Největší kladná residua mají žabky, které vylezly pozdě (den 72–82): uvnitř nádrží jsou pozdější žabky větší. Kdybychom do modelu přidali den metamorfózy, chvost téměř zmizí (šikmost asi 0,4), ale odhad vyschnutí se změní asi na −5,5 mm, protože vyschnutí metamorfózu oddaluje: model by pak odpovídal na jinou otázku. Stejný tvar mají často velikosti, které vznikají růstem.
+Vliv jednotlivých nádrží: Cookova vzdálenost v modelu průměrů nádrží (`cooks.distance()`, rámeček ve skriptech) je největší u jedné nádrže, a bez ní se rozdíl po vyschnutí změní jen málo; závěr na jediné nádrži nestojí. Slovník tvarů z lekce o tvaru rozdělení: šikmost, chvost, Q–Q graf. Největší kladná residua mají žabky, které vylezly pozdě (den 72–82): uvnitř nádrží jsou pozdější žabky větší. Kdybychom do modelu přidali den metamorfózy, chvost téměř zmizí (šikmost asi 0,4), ale odhad vyschnutí se změní asi na −5,5 mm, protože vyschnutí metamorfózu oddaluje: model by pak odpovídal na jinou otázku. Stejný tvar mají často velikosti, které vznikají růstem.
 :::
 
 ## Kolik variability zachytí vyschnutí a kolik nádrže?
@@ -3521,7 +3571,7 @@ ggplot2::ggplot(
     x = NULL,
     y = NULL
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     legend.text = ggplot2::element_text(size = 13)
   ) +
@@ -3602,7 +3652,7 @@ ggplot2::ggplot(
     x = NULL,
     y = NULL
   ) +
-  theme_l11 +
+  theme_l12 +
   ggplot2::theme(
     panel.grid = ggplot2::element_blank()
   ) +
@@ -3765,36 +3815,36 @@ Metafora: tři konkrétní květiny z kytice = pevný faktor (zajímají nás pr
 ::: columns
 ::: {.column width="32%"}
 ::: {.card-question .text-size-smaller}
-**1** · Pokus v květináčích porovnává růst tří konkrétních druhů trav.
+**1.** Pokus v květináčích porovnává růst tří konkrétních druhů trav.
 
 **druh:** [pevný]{.fragment fragment-index=1 .text-hgl-indigo_velvet}
 :::
 ::: {.card-question .text-size-smaller}
-**4** · Každého z 30 netopýrů zvážíte v pěti různých měsících.
+**4.** Každého z 30 netopýrů zvážíte v pěti různých měsících.
 
 **netopýr:** [náhodný]{.fragment fragment-index=4 .text-hgl-indigo_velvet}
 :::
 :::
 ::: {.column width="32%"}
 ::: {.card-question .text-size-smaller}
-**2** · Na 20 lokalitách podél řeky měříte pstruhy a zajímá vás teplota vody.
+**2.** Na 20 lokalitách podél řeky měříte pstruhy a zajímá vás teplota vody.
 
 **lokalita:** [náhodný]{.fragment fragment-index=2 .text-hgl-indigo_velvet}
 :::
 ::: {.card-question .text-size-smaller}
-**5** · Porovnáváte délku křídla samců a samic.
+**5.** Porovnáváte délku křídla samců a samic.
 
 **pohlaví:** [pevný]{.fragment fragment-index=5 .text-hgl-indigo_velvet}
 :::
 :::
 ::: {.column width="32%"}
 ::: {.card-question .text-size-smaller}
-**3** · Na poli je 8 bloků a v každém jsou všechny čtyři dávky hnojiva.
+**3.** Na poli je 8 bloků a v každém jsou všechny čtyři dávky hnojiva.
 
 **blok:** [náhodný]{.fragment fragment-index=3 .text-hgl-indigo_velvet}
 :::
 ::: {.card-question .text-size-smaller}
-**6** · Velikost ryb měříte jen ve třech jezerech.
+**6.** Velikost ryb měříte jen ve třech jezerech.
 
 **jezero:** [opatrně, spíš pevný]{.fragment fragment-index=6 .text-hgl-orange}
 :::
@@ -3888,14 +3938,14 @@ include_optional_figure(data_source = "zabky_vysychajici_tun.png")
 :::
 ::: {.column width="64%"}
 ::: {.box-result}
-Ano: v průměru o [`r format_cz(abs(odhad_smiseny), 1)` mm kratší]{.text-hgl-indigo_velvet} (95% CI `r format_cz(abs(ci_smiseny[2]), 1)` až `r format_cz(abs(ci_smiseny[1]), 1)` mm), odpověď z `r pocet_nadrzi` nezávislých nádrží.
+V našem pokusu ano: v průměru o [`r format_cz(abs(odhad_smiseny), 1)` mm kratší]{.text-hgl-indigo_velvet} (95% CI `r format_cz(abs(ci_smiseny[2]), 1)` až `r format_cz(abs(ci_smiseny[1]), 1)` mm), odpověď z `r pocet_nadrzi` nezávislých nádrží.
 :::
 
 ::: {.fragment}
 ::: {.panel-warning}
 [Omezení]{.panel-title}
 
-- víc přeživších pulců ve vyschlých nádržích (`r pocet_zabek_vyschla` vs. `r pocet_zabek_nevyschla` žabek);
+- vyschnutí se překrývá s hustotou pulců (`r pocet_zabek_vyschla` vs. `r pocet_zabek_nevyschla` žabek): nevíme, která z obou příčin žabky zmenšila;
 - jen `r pocet_nadrzi` nádrží;
 - nádrže nejsou divoké tůně.
 :::
@@ -3966,12 +4016,16 @@ Stejných `r larev_celkem` larev lze nasbírat dvěma způsoby:
 ::: columns
 ::: {.column width="48%"}
 ::: {.card-data}
-**Návrh 1** · `r pocet_tuni_navrh` tůní po `r larev_v_tuni` larvách
+[Návrh 1]{.card-title}
+
+`r pocet_tuni_navrh` tůní po `r larev_v_tuni` larvách
 :::
 :::
 ::: {.column width="48%"}
 ::: {.card-data}
-**Návrh 2** · `r tuni_maly_navrh` tůně po `r larev_v_tuni_maly` larvách
+[Návrh 2]{.card-title}
+
+`r tuni_maly_navrh` tůně po `r larev_v_tuni_maly` larvách
 :::
 :::
 :::
@@ -4145,6 +4199,7 @@ Hodí se na začátek semestrální práce i na první konzultaci se školitelem
 - Počet řádků ≠ počet nezávislých opakování: rozhoduje [úroveň prediktoru]{.text-hgl-orange}.
 - [Pseudoreplikace]{.text-hgl-orange} podhodnotí nejistotu.
 - Průměry skupin jsou poctivé, ale ztrácejí informaci.
+- [Pevný, nebo náhodný faktor]{.text-hgl-indigo_velvet}: zajímají nás konkrétní skupiny, nebo jen to, jak moc se skupiny liší? Pevný faktor pomůže jen u prediktorů, které se mění uvnitř skupin.
 - [Náhodný intercept]{.text-hgl-indigo_velvet}: vlastní výchozí úroveň pro každou skupinu, nejistota podle počtu skupin.
 - Chybějící jednotky žádný model nenahradí: [o návrhu se rozhoduje před měřením]{.text-hgl-orange}.
 :::
@@ -4164,11 +4219,11 @@ U každého z `r pulcu_v_nadrzi` pulců v nádrži zapíšeme, zda [přežil do 
 :::
 
 ::: {.fragment}
-Řádek je pulec, jednotkou replikace zůstává [nádrž]{.text-hgl-orange} a `(1 | nadrz)` do modelu patří dál: hierarchie dat vzniká tím, [jak data sbíráme]{.text-hgl-indigo_velvet}, ne tím, co měříme. Změní se jen typ odezvy, a ten přinese příští lekce.
+Řádek je pulec, jednotkou replikace zůstává [nádrž]{.text-hgl-orange} a `(1 | nadrz)` do modelu patří dál: hierarchie dat vzniká tím, [jak data sbíráme]{.text-hgl-indigo_velvet}, ne tím, co měříme. Změní se jen rozdělení odezvy: jako u napadení dubů v minulé lekci binomické, které `glmmTMB()` zadáme stejně jako `glm()` argumentem `family = binomial`.
 :::
 
 ::::
 
 ::: {.notes}
-Most do příští lekce: odezva typu ano/ne potřebuje jiné rozdělení; `glmmTMB()` zvládne i takový model se stejným náhodným členem. Žádný obsah GLM zde.
+Návrat k minulé lekci: odezva typu ano/ne potřebuje binomické rozdělení a logit, stejně jako napadení kmenů ochmetem. `glmmTMB()` ji zvládne se stejným náhodným členem `(1 | nadrz)`. Model zde neodhadujeme.
 :::

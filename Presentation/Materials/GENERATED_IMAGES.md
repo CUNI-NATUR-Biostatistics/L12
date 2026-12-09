@@ -1,4 +1,6 @@
-# L11 generated images for the presentation
+# L12 generated images for the presentation
+
+The illustrations were made in October 2026, when this lesson was numbered L11; prompts and file paths below keep the number and paths of that time.
 
 Record of every AI-generated illustration in `Presentation/presentation.qmd`. The plan (title image T and in-deck illustrations G1–G6) was approved by Ondřej Mottl on 2026-10-22 together with the Stage 4 story map (`Workflow/records/2026-10-22-stage-4-presentation.md`). Quantitative figures are drawn in R from the data and are never replaced by a generated image.
 
