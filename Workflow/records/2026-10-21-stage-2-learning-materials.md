@@ -363,7 +363,7 @@ Rendered again after these fixes with `R/render_skripta.R` (R 4.5.1).
 
 ## Content renumbering after the L11/L12 swap (2026-12-09)
 
-Context: for 2026/27 the hierarchical-data lesson moved from L11 to L12 (lecture 4. 1. 2027, lecture only) and GLM became L11 (`_internal/obecne/nove/plan_zapocet_a_prohozeni_L11_L12_2026-27.md`, Phase 3a step 2). The repository identity was renumbered on 2026-11-16; this pass renumbers the content. Branch `lesson/l12-renumber-content`, created from `main` at `5a0c9db` with Ondřej Mottl's authorization (2026-12-09).
+Context: for 2026/27 the hierarchical-data lesson moved from L11 to L12 (lecture 4. 1. 2027, lecture only) and GLM became L11 (`_internal/obecne/nove/plan_zapocet_a_prohozeni_L11_L12_2026-27.md`, Phase 3a step 2). The repository identity was renumbered on 2026-11-16; this round renumbers the content. Branch `lesson/l12-renumber-content`, created from `main` at `5a0c9db` with Ondřej Mottl's authorization (2026-12-09).
 
 Changes in `Learning_materials/skripta.qmd`:
 
@@ -383,8 +383,8 @@ Prior knowledge (`_internal/.ai/authoring/prior-knowledge.md`): the lesson can n
 
 | Practice | File | Result |
 | --- | --- | --- |
-| `check_influential_observations` (L03) | `skripta.qmd` | open: no Cook's distance for the fitted models; predates this pass; decision for the author (apply in a `Doplňující` box or record an omission reason) |
-| `check_predictor_correlation` (L07) | `skripta.qmd` | open: predates this pass; likely a false positive or a short omission reason (the models with two predictors combine a tank-level treatment with a froglet-level day), to be confirmed by the author |
+| `check_influential_observations` (L03) | `skripta.qmd` | resolved 2026-12-09: Cook's distance of the tank-means model added in a collapsed `box-data` (see the Stage 4 record) |
+| `check_predictor_correlation` (L07) | `skripta.qmd` | resolved 2026-12-09: the singular fixed-tank model is now named an extreme case of predictor correlation (see the Stage 4 record) |
 | `stay_within_observed_range` (L03) | `Presentation/presentation.qmd` | not applicable on `main`: the file is the template; the deck lives on `lesson/l12-presentation` and is checked in Stage 4 |
 
 Render: `Rscript R/render_skripta.R` with R 4.5.1 (as pinned in `renv.lock`), exit 0, no R errors; the rendered HTML contains every changed sentence and no "následující lekci"; `NaN` occurs only in embedded JavaScript. The render rewrote four synced theme files (`Learning_materials/skripta_theme.typ`, `R/render_presentation.R`, `theme/brand_manifest.json`, `theme/presentation_components.scss`) with line-ending changes only.

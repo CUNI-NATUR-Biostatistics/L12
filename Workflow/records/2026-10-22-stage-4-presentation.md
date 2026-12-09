@@ -690,6 +690,77 @@ Applied to the October additions after the merge, so that the whole skripta foll
 
 Checked: every figure chunk has `fig-cap` and `fig-alt`; no duplicate chunk labels; every question box has an answer box except the deliberate ones (the crab hook, the prediction questions answered by the next output, including the two October "Odhadněte předem" questions before the effective-sample-size figure and the three-tank figure, and the own-study prompt "Váš návrh na jedné stránce"). `Rscript R/render_skripta.R` with R 4.5.1: exit 0; the HTML contains no "předchozí lekc" or "následující lekc"; the five `NA` occurrences are the intended ones (prose about R's `NA` output and code). Not checked: the PDF by eye; glossary coverage of the October additions.
 
+## Deck renumbering and inventory round (Ondřej Mottl approved the inventory, 2026-12-09)
+
+A 13-item inventory of the deck against the renumbered skripta and the current rules was approved by the author on 2026-12-09. Changes in `Presentation/presentation.qmd`:
+
+- Title-slide number L11 to L12; the plot theme object renamed from `theme_l11` to `theme_l12`; `Presentation/Materials/GENERATED_IMAGES.md` heading renumbered, with a note that the images were made in October 2026 when the lesson was L11.
+- Learning outcome changed from fitting to interpreting a random-intercept model, matching the skripta.
+- GLM callbacks: the `glmmTMB()` card says that `lm()` and `glm()` cannot estimate random effects and that `glmmTMB()` takes the response distribution through the same `family` argument as `glm()`; the hierarchy examples add the stems of one oak from the previous lesson; the closing survival slide points to the binomial distribution used for the oak infestation and to `family = binomial`.
+- Lesson codes removed from visible text and notes ("(L03)", L10 references now "lekce o tvaru rozdělení").
+- Conclusion slide: "V našem pokusu ano" and the limitation rewritten to name the overlap of drying with tadpole density (association, not causation).
+- Speaker notes: the collinearity slide links to predictor correlation from the multiple-predictor lesson; the residual slide mentions Cook's distance of the tank means and the new skripta box.
+- Layout: the coefficient and `confint()` outputs on "Model, který počítá každou žabku zvlášť" and "Model, který počítá každou nádrž jednou" were cut at the right edge; the output class `text-size-tiny` (which enlarged the output beyond the code font) was removed. "Pro vyschnutí zbylo jen `NA`" changed from two columns to one, so the code and the output excerpt fit.
+- Figure captions: "·" separators replaced by semicolons on the random-intercept figure, the three-tank figure and the shrinkage figure (author preference recorded 2026-11-27); the random-intercept caption no longer says "Přerušovaná", because the solid treatment-mean line of the first layer covers the dashed model line; the alt text says that the two lines nearly coincide.
+
+Changes in `Learning_materials/skripta.qmd` made in the same round, because the standing-practice check found them missing in both files:
+
+- after the singular fixed-tank model, one sentence naming it an extreme case of predictor correlation (glossary `korelace-predikatoru`);
+- a collapsed `box-data` "Doplňující: nestojí závěr na jediné nádrži?" with Cook's distance of the tank-means model (`cooks.distance()`), the most influential tank (N45, 0,29 against the guide value 4/n = 0,25) and the model refitted without it (−3,4 mm, 95% interval −4,6 to −2,2 mm), so the conclusion does not change.
+
+Deferred:
+
+- Item 7, PollsLive: the deck still embeds the old L10 retrieval quiz (`pollslive/config.json`, `quiz.json`, `assets/l10-*.png`), which now belongs to L11. A new retrieval quiz on GLM is a separate step that needs approval of the exact questions; until then the deck is rendered only with `POLLSLIVE_RENDER_MODE=offline` and never synced.
+- Item 12, glossary: resolved later the same day (see "Glossary entries" below).
+- The other 15 "·" separators in visible text (data-overview slide, observation-unit labels, the two design cards, the six classification cards, the two study-design cards, the facet labels of the feeding figure) were not swept in this round.
+
+Checked: `Rscript R/render_presentation.R` with R 4.5.1 first on `PATH`, `POLLSLIVE_RENDER_MODE=offline` and a process-local `safe.directory` for the PollsLive client cache: exit 0, 71 slides; DeckTape works with `--headless shell` and gave screenshots of all 71 slides; changed and layout slides (1, 7, 15, 18, 20, 21, 31, 44, 49, 50, 51, 61, 71) checked by eye. `Rscript R/check_prior_practices.R L12` from `_internal`: 0 missing practices (42 applied, 4 not triggered; before the round 3 were missing). `Rscript R/render_skripta.R`: exit 0 after the skripta additions. ### Independent reviews of this round (2026-12-09)
+
+Two read-only reviewer subagents, each with only the canonical prompt, the artifact paths and the recorded decisions: `vision-corrector.md` on the complete deck, the slide screenshots and the two skripta additions (Sonnet, as the complete-presentation tier); `glossary-coverage-reviewer.md` on the changed skripta prose (Haiku, as the narrow-check tier). Reports kept outside the repository.
+
+Resolved:
+
+- Glossary: the first "interval spolehlivosti" in the Cook's distance box now links to `interval-spolehlivosti`.
+- Object locality (slide 8): the divider chunk created the whole hidden frog table, the tank summary and the froglet count; it now computes only `pocet_nadrzi`, which the next heading needs. The hidden table and tank summary move to "Které nádrže vyschly a kolik žabek z nich vylezlo?", and `pocet_zabek` to "Na které úrovni se rozhodovalo o vyschnutí?", where they are first used.
+- Cut-off output on "Jeden řádek tabulky představuje jednu žabku" (`str()` lines now cut at 50 characters, `colSums()` printed at width 50) and "Jak velký je rozdíl a jak přesně ho známe" (output class `text-size-tiny` removed).
+- "Co si odnést": new bullet on fixed versus random factors (learning outcome 3), with the within-group condition for a fixed factor.
+- Alt text of the all-froglets line figure: the slope is now computed instead of the hard-coded "3,5 mm".
+
+Not adopted, with reason:
+
+- Slide 61 limitation "vyschnutí se překrývá s hustotou pulců" as unsupported: the approved skripta states the same limitation with its reasoning (equal 50 tadpoles per tank, more survivors in the dried tanks, more competition), and the deck shows the counts on slide 10.
+- Slide 47 shows the variance output together with the question: the question asks students to read that output, it is not a prediction.
+
+Left for the author (see the report to Ondřej Mottl, 2026-12-09): the nearly invisible shrinkage on the three-tank and shift figures (add a sentence, zoom the axis or add a shift-by-tank-size panel); empty lower third on slides 28, 31, 42, 46, 47, 54, 57, 61, 70 and 71; orange for the feeding half on slide 33, while orange elsewhere means focus or tank shift; the out-of-date per-slide story-map table (59 rows, revision 2), to be regenerated with the PollsLive replacement; illustration on slide 58 shown before the prediction; eight section dividers; `REML = TRUE` and `parm = "beta_"` unexplained on the slides; the two SE ratios (3,1 and 3,0) from different models; hard-coded numbers in three speaker notes; slide numbers in `GENERATED_IMAGES.md` from before the renumbering; Czech plural in the latent `paste()` branch of the Cook's distance sentence (only reached if two to four tanks exceed the guide value).
+
+Re-checked after the fixes: `Rscript R/render_presentation.R` exit 0 (71 slides, same 13 warnings as before the fixes), `Rscript R/render_skripta.R` exit 0, screenshots of slides 10, 11, 44, 46, 50 and 70 checked by eye.
+
+### Author decisions on the review (Ondřej Mottl, 2026-12-09)
+
+Approved as recommended:
+
+- A fresh `Publish preview` run on `main` (`workflow_dispatch`): [run 48294847032](https://github.com/CUNI-NATUR-Biostatistics/L12/actions/runs/48294847032) succeeded; the earlier push run had failed with two `github-pages` artifacts.
+- The remaining 15 "·" separators replaced: semicolons on the data-overview slide, colons in the observation-unit labels, commas in the feeding-figure labels, `card-title` headings for the two design cards on "Kolik nezávislé informace je v 16 nádržích?" and on "Krok 2", and "1." to "6." on the classification cards. The deck has no "·" left.
+- Shrinkage made visible: on "Malá, střední a velká nádrž: čemu model věří?" a fragment sentence gives the pull of the smallest tank (computed, 0,47 mm) and the range of froglets per tank; on "Kde leží odhadnuté výchozí úrovně nádrží?" the figure is split into one panel per treatment with free axes, which about doubles the vertical scale (a single zoomed axis is not possible, because the tank means span 8 mm). Figure heights on the three-tank slide (3,3 to 2,6) and on the effective-sample-size slide (3,1 to 2,8) reduced so the text clears the slide number.
+
+Left for the author's Stage 5 read, as recommended: the empty lower third on about ten slides and the orange on slide 33. The per-slide story-map table is to be regenerated together with the PollsLive replacement.
+
+Checked: render exit 0 (71 slides); screenshots of slides 16, 17, 33, 48, 49, 50, 57, 64 and 66 by eye.
+
+Verification of the corrections by the same deck reviewer: corrections 1–5 (locality, cut-off outputs, summary bullet, computed alt text, no "·") confirmed. Three new points, all resolved:
+
+- Slide 50: free y axes exaggerated the pull and made the panels incomparable; both panels now span a y range of the same width (an invisible `geom_blank()` layer centred on each panel's data), and the tanks stay ordered by mean length.
+- Slides 49 and 50 read as contradictory ("věří skoro úplně" against "půjčí část informace"); slide 50 now says "jen malou část informace".
+- Slide 48: the y title touched the plot frame and the last line reached the slide number; the title is now "Nádrží s 1 žabkou" and the sentence about the ceiling of about 60 tanks, which the figure labels, is left to the speaker.
+
+Checked: render exit 0 (71 slides, same warnings), slides 48 and 50 by eye.
+
+### Glossary entries (Ondřej Mottl approved the drafts, 2026-12-09)
+
+Six new entries added to `slovnik/glossary_data.yaml` (uncommitted, next to other pending slovnik changes) and `pojmy.yaml` and the HTML glossary regenerated with `source("R/render_slovnik.R")`: `blok`, `jednotka-nezavisle-replikace`, `smiseny-model`, `nahodny-intercept`, `marginalni-r2`, `podminene-r2`. No `nahodny-efekt` or `pevny-efekt` slug: the existing entries `nahodny-faktor` ("Náhodný faktor (náhodný efekt)") and `pevny-faktor` cover them. `nahodny-faktor` now says it is introduced in L12 and gives the `glmmTMB()` syntax; both factor entries link to `smiseny-model`.
+
+In the skripta, all five TODO notes about missing slugs are removed and 47 first occurrences per `##` section are linked (the six new slugs, and "náhodné/pevné efekty" to the factor entries), skipping callout titles. Checked: `Rscript R/render_skripta.R` exit 0, the links render with their definitions. The release build reads `pojmy.yaml` from slovnik `main`, so the slovnik change must be merged before the L12 release.
+
 ## Visual workflow checks
 
 - Story map completed and explicitly human-approved before full slide copy: [x] (Ondřej Mottl, 2026-10-22, revision 2)
