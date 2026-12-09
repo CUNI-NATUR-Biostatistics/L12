@@ -54,6 +54,7 @@ The slides distil the approved 51-block skripta (plus its five R² sections) and
 - Approved by: Ondřej Mottl
 - Approval date: 2026-10-22
 - Approval decision and requested revisions: Ondřej Mottl approved revision 2 of the story map and the knowledge-state ledger on 2026-10-22 („I approve the story map“), after requesting revision 1 (study-design thread, pictures, colours, easier Q1) and choosing the five random-intercept visuals of revision 2 from a mock-up. This approval did not cover the PollsLive block, the illustration plan or the cuts; those were decided separately the same day (below).
+- Deck as built: the table below is the approved revision-2 plan. The 71 slides as rendered on 2026-12-09 are mapped, with their own ledger and audits, under "Deck as built: story map, ledger and audits".
 - Separate decisions (Ondřej Mottl, 2026-10-22): **PollsLive** integration map and the three exact questions approved as written (key C–B–A). **Illustration plan** (T, G1–G6) approved as written. **Cuts:** none; the deck keeps all 66 slides, and the five cut candidates are marked as optional in their speaker notes so they can be skipped live.
 
 Revision 1 (2026-10-22), requested by Ondřej Mottl after reading the first map: (1) reuse the skripta pictures and add more where useful; (2) give students a study-design thread in the deck; (3) show the treatment colours side by side before deciding; (4) Q1 needs no mental arithmetic. Applied: the five „Vaše vlastní studie“ steps now close Parts A–E (rows 13a, 27, 35a, 49a, 53a) with one new recurring illustration (G6); slide 40 is folded into 39 as a fragment; Q1 asks for the calculation, not its result. After a side-by-side comparison figure (`l11_barvy_uprav_srovnani.png`, scratchpad, with a deuteranopia simulation), the author chose the `_brand` steel blue and terracotta for the treatments and asked for the same change in the skripta. That change was made on this branch (`barvy_vyschnuti` and four alt texts in `Learning_materials/skripta.qmd`), and the skripta outputs were re-rendered. Lettered rows keep the original slide numbers stable for discussion.
@@ -567,6 +568,7 @@ Changes:
 Still open:
 
 - The PollsLive slides 5–6 still overflow in the static fallback with all fragments shown. The long question stems in the headings are the cause, and shortening them would change approved questions.
+
 Validation: live-variant render exit 0, 67 slides; full-canvas screenshots of all slides inspected.
 
 Images in place (2026-10-22): the title image, G1–G10 and the reused skripta images are all in `Presentation/Materials/`, with provenance in `GENERATED_IMAGES.md` and the prompt JSON. The live variant renders with exit 0 and 67 slides. Full-canvas screenshots of every slide were checked again. Slide 60 had its warning box touching the slide number, so the image column was narrowed from 50 % to 44 %. No other layout problems were found besides the open PollsLive overflow. The self-contained live HTML is about 80 MB because of the large illustrations.
@@ -714,7 +716,9 @@ Deferred:
 - Item 12, glossary: resolved later the same day (see "Glossary entries" below).
 - The other 15 "·" separators in visible text (data-overview slide, observation-unit labels, the two design cards, the six classification cards, the two study-design cards, the facet labels of the feeding figure) were not swept in this round.
 
-Checked: `Rscript R/render_presentation.R` with R 4.5.1 first on `PATH`, `POLLSLIVE_RENDER_MODE=offline` and a process-local `safe.directory` for the PollsLive client cache: exit 0, 71 slides; DeckTape works with `--headless shell` and gave screenshots of all 71 slides; changed and layout slides (1, 7, 15, 18, 20, 21, 31, 44, 49, 50, 51, 61, 71) checked by eye. `Rscript R/check_prior_practices.R L12` from `_internal`: 0 missing practices (42 applied, 4 not triggered; before the round 3 were missing). `Rscript R/render_skripta.R`: exit 0 after the skripta additions. ### Independent reviews of this round (2026-12-09)
+Checked: `Rscript R/render_presentation.R` with R 4.5.1 first on `PATH`, `POLLSLIVE_RENDER_MODE=offline` and a process-local `safe.directory` for the PollsLive client cache: exit 0, 71 slides; DeckTape works with `--headless shell` and gave screenshots of all 71 slides; changed and layout slides (1, 7, 15, 18, 20, 21, 31, 44, 49, 50, 51, 61, 71) checked by eye. `Rscript R/check_prior_practices.R L12` from `_internal`: 0 missing practices (42 applied, 4 not triggered; before the round 3 were missing). `Rscript R/render_skripta.R`: exit 0 after the skripta additions. 
+
+### Independent reviews of this round (2026-12-09)
 
 Two read-only reviewer subagents, each with only the canonical prompt, the artifact paths and the recorded decisions: `vision-corrector.md` on the complete deck, the slide screenshots and the two skripta additions (Sonnet, as the complete-presentation tier); `glossary-coverage-reviewer.md` on the changed skripta prose (Haiku, as the narrow-check tier). Reports kept outside the repository.
 
@@ -757,9 +761,192 @@ Checked: render exit 0 (71 slides, same warnings), slides 48 and 50 by eye.
 
 ### Glossary entries (Ondřej Mottl approved the drafts, 2026-12-09)
 
-Six new entries added to `slovnik/glossary_data.yaml` (uncommitted, next to other pending slovnik changes) and `pojmy.yaml` and the HTML glossary regenerated with `source("R/render_slovnik.R")`: `blok`, `jednotka-nezavisle-replikace`, `smiseny-model`, `nahodny-intercept`, `marginalni-r2`, `podminene-r2`. No `nahodny-efekt` or `pevny-efekt` slug: the existing entries `nahodny-faktor` ("Náhodný faktor (náhodný efekt)") and `pevny-faktor` cover them. `nahodny-faktor` now says it is introduced in L12 and gives the `glmmTMB()` syntax; both factor entries link to `smiseny-model`.
+Six new entries added to `slovnik/glossary_data.yaml` (committed and pushed to slovnik `main` as `fa0a91a`, together with other pending glossary entries) and `pojmy.yaml` and the HTML glossary regenerated with `source("R/render_slovnik.R")`: `blok`, `jednotka-nezavisle-replikace`, `smiseny-model`, `nahodny-intercept`, `marginalni-r2`, `podminene-r2`. No `nahodny-efekt` or `pevny-efekt` slug: the existing entries `nahodny-faktor` ("Náhodný faktor (náhodný efekt)") and `pevny-faktor` cover them. `nahodny-faktor` now says it is introduced in L12 and gives the `glmmTMB()` syntax; both factor entries link to `smiseny-model`.
 
-In the skripta, all five TODO notes about missing slugs are removed and 47 first occurrences per `##` section are linked (the six new slugs, and "náhodné/pevné efekty" to the factor entries), skipping callout titles. Checked: `Rscript R/render_skripta.R` exit 0, the links render with their definitions. The release build reads `pojmy.yaml` from slovnik `main`, so the slovnik change must be merged before the L12 release.
+In the skripta, all five TODO notes about missing slugs are removed and 47 first occurrences per `##` section are linked (the six new slugs, and "náhodné/pevné efekty" to the factor entries), skipping callout titles. Checked: `Rscript R/render_skripta.R` exit 0, the links render with their definitions. The release build reads `pojmy.yaml` from slovnik `main`, where the entries now are.
+
+### Fixes after the pull-request review (Ondřej Mottl approved, 2026-12-09)
+
+An independent two-reviewer check of [L12#6](https://github.com/CUNI-NATUR-Biostatistics/L12/pull/6) (purpose and instruction compliance) led to these changes. The author decided that the merge waits for the GLM retrieval quiz, and that the inline deck helpers move to `R/Functions/` in this pull request.
+
+- Helpers: `format_cz_minus()`, `vypsat_vystup()`, `spocitat_efektivni_pocet()` and `nakreslit_tri_nadrze()` moved from the deck setup chunk to one file each in `R/Functions/`, with the standard header and roxygen, ASCII only (`\u` escapes); the two plotting and counting helpers now take their data, colours and theme as arguments instead of reading deck objects. `ai_disclosure.R` and `include_optional_figure.R` got the same header and roxygen and an L12 header line.
+- Assignment style: hidden-chunk assignments whose right-hand side is a function call now break after `<-` (62 in the deck, 14 in the skripta).
+- Speaker note on "Co prozradí residua a výchozí úrovně nádrží?": the three hard-coded numbers are computed. The day range "72–82" was wrong: the 22 froglets with a residual above two SDs left the water between day 46 and 82. The note now gives the median day of these froglets (72) against the median of all froglets (53). The skewness with the day in the model (0,4) and the changed drying estimate (−5,5 mm) are unchanged. The froglet-count range on the shrinkage slide is computed too.
+- Skripta: the Cook's distance sentence chooses the Czech form for one, two to four, or five and more tanks; the panel labels of the three-tank figure keep their order through `forcats::fct_inorder()`; the second `nahodny-faktor` link in "Larvy vážek v tůních: návrh od otázky po model" is plain text again. The review also flagged the link in the summary as a repeat, but "Shrnutí" is its own section, so that link stays.
+- `Presentation/Materials/GENERATED_IMAGES.md`: the plan table and the first-series headings give the current slide numbers (illustrations on slides 1, 2, 9, 17, 24, 26, 38, 56, 58, 61, 63 and 64–68). The archive README of illustration revision 2 now says L12 and that its PNG files are kept only locally (`.gitignore`), while the installed images match its hashes.
+
+Checked: `Rscript R/render_presentation.R` (R 4.5.1, offline PollsLive) exit 0, 71 slides, the same 13 warnings; `Rscript R/render_skripta.R` exit 0; the rendered note values and the Cook's distance sentence ("přesahuje jen ona") read in the HTML; slides 11, 49 and 50 by eye. Not checked: the PDF of the skripta by eye.
+
+## Deck as built: story map, ledger and audits (2026-12-09)
+
+The approved story map above is the revision-2 plan (59 rows with lettered inserts); revision 3 and the December rounds changed the deck after it. This section maps the deck as built and rendered on 2026-12-09, one row per rendered slide: 71 slides, of which 8 are H1 dividers (8, 14, 29, 37, 55, 59, 62, 69), 4 are PollsLive slides (3–6) and 1 has a blank heading (25). Rows 3–6 are the retrieval quiz on the GLM lesson, approved and built on 2026-12-09. Speaker notes are summarised, not quoted; numbers in the deck are computed inline.
+
+| Order | Internal role | Student-facing heading | Speaker note |
+|---|---|---|---|
+| 1 | Question-first title (T) | Vylézají z tůní, které vyschly, menší žabky? | Title question carries the lecture; the illustration shows the cast, a dried pool and the tanks, no result. |
+| 2 | Visual hook plus personal prediction (G1) | Jak velké žabky vylezou z tůně, která vyschla? | Show of hands (menší, stejně velké, větší); remember the choice; slide 12 answers the first half, the lecture the second (how sure). |
+| 3 | PollsLive collection | Co si pamatujete z minulé lekce? | Generated by the PollsLive include: QR/link plus three self-paced questions on the GLM lesson. |
+| 4 | Retrieval Q1 (generated) | Graf ukazuje, kolik kmenů dubu nese 0, 1, 2, … keřů ochmetu. Jaký model zvolíte pro počet keřů na kmeni podle průměru kmene? | Exact text under the L12 PollsLive section; key A. |
+| 5 | Retrieval Q2 (generated) | Logistický model předpověděl pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne? | As above; key D. |
+| 6 | Retrieval Q3 (generated) | Výstup Poissonova modelu počtu keřů ochmetu podle průměru kmene (dbh_cm, v cm). Co znamená hodnota 1,163 v řádku dbh_cm? | As above; key B. |
+| 7 | Learning outcomes | Výsledky učení | Terms are destinations only; the lecture ends with the parallel dragonfly study. |
+| 8 | Section divider | Žabky z pokusných nádrží | — |
+| 9 | Source and design (G2) | Pokus se `r pocet_nadrzi` nádržemi | Ward et al. (2023); froglets measured as they left the water; only fish-free tanks; the tank as a physical object before the schematic. |
+| 10 | Design schematic, noticing task | Které nádrže vyschly a kolik žabek z nich vylezlo? | Drying decided per tank; unequal froglet counts planted for the limitation on slide 61. |
+| 11 | Data inspection habit | Jeden řádek tabulky představuje jednu žabku | Unit of observation, variable types, missing values and ranges before any model; `summary()` and dry mass in the skripta. |
+| 12 | First data moment, answers slide 2 | Jak velké jsou žabky z vyschlých a nevyschlých nádrží? | How to read the violin plot; answers the first half of the title question; "how sure" stays open. |
+| 13 | Same data by tank, think–pair–share (anchor graph) | Stejné žabky rozdělené podle nádrží | Tank means as ticks; each tank shared water, algae and density; this graph returns as residuals by tank. |
+| 14 | Section divider | Kolik nezávislých odpovědí máme? | — |
+| 15 | Hierarchy named from the design | Žabky v nádržích, nádrže v pokusu | Term after the tank plot; callback to the oak stems that closed the GLM lesson and to the islands of the distribution-shape lesson. |
+| 16 | Prediction vote, partner convince | Na které úrovni se rozhodovalo o vyschnutí? | Chance differences between tanks are balanced only by more tanks; circle C after the vote. |
+| 17 | Concept naming, contrasted panels (G7) | Žabka je jednotka pozorování, nádrž jednotka nezávislé replikace | Definition of the unit of independent replication; more froglets refine a tank; the crabs met the same situation. |
+| 18 | Familiar model on all rows | Model, který počítá každou žabku zvlášť | Read as a categorical predictor; optional merge with slide 21. |
+| 19 | Residual check, pair, reveal by tank (anchor graph returns) | Vypadají residua tohoto modelu v pořádku? | A residual plot alone cannot see groups (iris callback); right panel in the tank order of slide 13. |
+| 20 | Assumption callback | Lineární model potřebuje nezávislá pozorování | Four checks from the iris line; residual shape was checked in the distribution-shape lesson; here independence fails; shape is checked on the mixed model. |
+| 21 | Familiar model on unit means | Model, který počítá každou nádrž jednou | Optional slide; residuals of this model are fine (skripta). |
+| 22 | Prediction vote | Který model dá širší interval spolehlivosti? | Show of hands, answer on the next slide. |
+| 23 | Evidence reveal and interpretation | Stejný rozdíl, mnohem větší nejistota | Answer B; neither model is "right", they differ in how much independent information they assume. |
+| 24 | Explanation and naming (G8) | Proč `r pocet_nadrzi` nádrží nevydá za `r pocet_zabek` žabek | Choir metaphor; pseudoreplication defined; too small SE leads to more false alarms than the significance level. |
+| 25 | Misconception MCQ (blank heading) | *(prázdný nadpis)* | Main understanding check; circle B after discussion; reasons on the next slide. |
+| 26 | Interpretation with metaphor (G3) | Víc žabek zpřesní nádrž, víc nádrží zpřesní odpověď | Why A, C and D fall short; slide 48 gives the number. |
+| 27 | Callback that fulfils an earlier promise | Proč jsme u krabů a křídlatky pracovali s průměry | Crab SE ratio and knotweed populations; optional slide. |
+| 28 | Spine return (mid-lecture) | Co už o žabkách víme? | Means also block predictors measured on single froglets; that comes next. |
+| 29 | Section divider | Nádrž jako další prediktor? | — |
+| 30 | Prediction vote with visible code | Co model vypíše pro vyschnutí, když přidáme nádrž? | Tempting after the multiple-predictor lessons; answer on the next slide. |
+| 31 | Evidence reveal | Pro vyschnutí zbylo jen `NA` | Only the start and end of the coefficient table; reversed order gives a number that is only a difference of two tanks (spoken only). |
+| 32 | Explanation and naming, rule | Vyschnutí a nádrž nesou stejnou informaci | Extreme case of predictor correlation; the `vyschla` column is the sum of the dried-tank columns; fixed factor defined. |
+| 33 | Counter-example (thought experiment) | Kdy může nádrž zůstat v modelu jako pevný faktor? | Divided tanks with feeding inside each tank; the tank becomes a block (named after the day of metamorphosis); no data. |
+| 34 | Prediction vote (within-tank predictor) | Souvisí den metamorfózy s délkou žabky? | Longer in water, more time to grow; ask about within-tank afterwards. |
+| 35 | Evidence reveal, two panels | Uvnitř nádrží jsou pozdější žabky větší | Within-tank lines from the tank-as-factor model; tank means as large circles show the reverse pattern between tanks. |
+| 36 | Interpretation and generalisation, contrasted panels | Proč se vztah ukázal až uvnitř nádrží | Blocks in field trials; confounding callback; drying still needs a model that keeps froglets but counts tanks. |
+| 37 | Section divider | Každá nádrž má vlastní výchozí úroveň | — |
+| 38 | Groups as a sample (G4) | Zajímá nás konkrétní nádrž, nebo nádrže obecně? | Quick hall question; the illustration appears with the answer because it gives the answer away. |
+| 39 | Data built in layers, step 1 | Z čeho se skládají délky žabek? | Same axis and tank order on the next two slides; treatment mean is the mean of tank means. |
+| 40 | Data built in layers, step 2 (repeated heading) | Z čeho se skládají délky žabek? | Normal reference shape from the distribution-shape lesson; random factor and random effects named after the picture of shifts. |
+| 41 | Data built in layers, step 3 (repeated heading) | Z čeho se skládají délky žabek? | A random effect gives the error term structure; next slide the same decomposition for one froglet. |
+| 42 | Words → numbers for one froglet | Z čeho se skládá délka jedné žabky | Values from the mixed model fitted on the next slides; froglet from the middle tank of slide 49. |
+| 43 | Symbols and naming (repeated heading) | Z čeho se skládá délka jedné žabky | Every symbol in words; $x_j$ has only $j$; $u_j$ comes from a distribution whose SD is estimated; random intercept and mixed model named. |
+| 44 | Software step | Model s náhodným interceptem v R | `REML = TRUE` likened to dividing by n − 1; `glmmTMB()` without the random term equals `lm()`; install once. |
+| 45 | Prediction vote | Bude standardní chyba blíž modelu žabek, nebo modelu nádrží? | Circle C after the reveal. |
+| 46 | Evidence reveal (fixed effect) | Jak velký je rozdíl a jak přesně ho známe | AIC, BIC and logLik not needed yet; z instead of t, slightly optimistic with 16 tanks; answer C. |
+| 47 | Variance components, question then reveal | Liší se víc nádrže, nebo žabky v jedné nádrži? | How to read the two SD rows; the share uses variances of what is left after drying. |
+| 48 | Effective sample size | Kolik nezávislé informace je v `r pocet_nadrzi` nádržích? | 100 froglets per tank would give about 58; ceiling about 60; design A is a thought experiment; formula in the skripta only. |
+| 49 | Prediction then reveal: three tanks | Malá, střední a velká nádrž: čemu model věří? | The model line always lies between tank mean and treatment mean; small tanks are trusted less. |
+| 50 | Partial-pooling overview, pair (anchor graph returns) | Kde leží odhadnuté výchozí úrovně nádrží? | The pull is small with 11–47 froglets per tank, said honestly; arrow length depends on froglet count and on distance from the treatment line. |
+| 51 | Diagnostics in known terms, pair | Co prozradí residua a výchozí úrovně nádrží? | Cook's distance of the tank means (skripta box); large residuals from late froglets (median day computed); adding the day removes the tail but changes the drying estimate, a different question. |
+| 52 | Prediction, stacked-bar reveal | Kolik variability zachytí vyschnutí a kolik nádrže? | Why the tank share here differs from slide 47; optional merge with slide 53. |
+| 53 | Naming and caveat | Marginální a podmíněné R² | Same-response rule for R²; Nakagawa and Schielzeth (2013); the estimate with its interval says most about drying. |
+| 54 | Synthesis table | Čtyři způsoby, jak odpovědět na stejnou otázku | Optional slide; the mixed model pays off with unequal group sizes or within-group predictors. |
+| 55 | Section divider | Pevný, nebo náhodný faktor? | — |
+| 56 | Decision rule card (G9) | Zajímají nás konkrétní úrovně, nebo celý soubor možných úrovní? | Bouquet versus pebbles metaphor; reasons for each of the four questions. |
+| 57 | Small-group transfer | Pevný, nebo náhodný? Šest situací z biologie | Reasons for all six cards from the skripta. |
+| 58 | Design limit, warning (G10) | Když nepomůže ani model: jedno ošetřené povodí | Optional slide; Hubbard Brook and Mack Creek; a model recognises but cannot create independent units. |
+| 59 | Section divider | Závěr | — |
+| 60 | Silent write, then pair | Napište závěr o žabkách dvěma větami | 40 s silent writing, then pairs; answer on the next slide. |
+| 61 | Spine answer (G1 callback) | Vylézají z vyschlých nádrží menší žabky? | Back to the opening vote; variance shares; drying overlaps with tadpole density (confounding); right-skewed residuals. |
+| 62 | Section divider | Paralelní studie: larvy vážek v lesních a polních tůních | — |
+| 63 | Design step 1 (G5) | Krok 1: Jakou otázku si položíme a co budeme měřit? | The same questions as for the froglets, asked before data collection; skripta has an own-study box per step and a one-page template. |
+| 64 | Design step 2 (G6) | Krok 2: Kolik nezávislých odpovědí dá který návrh? | More larvae refine a pool, more pools refine the answer. |
+| 65 | Design step 3 (G6) | Krok 3: Co se mění uvnitř tůní a dá se to využít? | Within-unit predictors (like the day of metamorphosis); a block contains all treatments. |
+| 66 | Design step 4 (G6) | Krok 4: Které faktory budou pevné a které náhodné? | The two-random-factor model is not fitted in this lesson. |
+| 67 | Design step 5 (G6) | Krok 5: Jak zapíšeme model? | Same structure as the froglet model; region enters if pools are chosen within regions (skripta). |
+| 68 | Design checklist (G6) | Sedm otázek před prvním měřením | Useful for a semester project or a first meeting with a supervisor. |
+| 69 | Section divider | Shrnutí lekce | — |
+| 70 | Key-ideas summary | Co si odnést | Full wording of the bullets from the skripta summary. |
+| 71 | Closing transfer to the GLM lesson | Co když nás nezajímá délka, ale přežití pulců? | Back to the previous lesson: a yes/no response needs the binomial distribution and logit, as the oak-stem infestation; `glmmTMB()` takes the same `(1 \| nadrz)`; no model fitted. |
+
+### Knowledge-state ledger of the deck as built
+
+L12 is the last lecture, so no forward reference to a later lesson remains; the closing slide points back to GLM.
+
+| Concept block | May assume before | Introduced or earned here | Must not assume yet | Evidence or experience |
+|---|---|---|---|---|
+| 1 — Hook, retrieval, outcomes (1–7) | GLM lesson: binomial response, logit, `glm(family = ...)`, Cook's distance, the open question about stems of one oak; distribution-shape lesson: normal reference shape, skewness, Q–Q plots. | Lesson question; personal prediction; retrieved GLM ideas (model by response type, probabilities on a logistic curve, Poisson multiplier). | Hierarchy vocabulary, froglet data, mixed models. | G1, show of hands, three retrieval questions. |
+| 2 — Experiment and data (8–13) | Observations, variables, `NA`, `str()`, reference group; graphs by group; violin plot. | Design with drying per tank; froglet as the row; clear treatment difference; froglets of one tank resemble each other. | Unit of replication; the word hierarchie; uncertainty of the difference. | G2, schematic, inspection code, violin plot, tank strip plot. |
+| 3 — Independence and pseudoreplication (14–28) | Block 2; SE and the number of independent observations; CI, df, p, type I error; `lm(y ~ skupina)`; group means; residual plots; the four model checks. | Hierarchical data; unit of independent replication; all-froglet and tank-means models; independence as the failed assumption; same estimate with about three times the SE; pseudoreplication; more froglets ≠ more tanks; why crabs and knotweed were averaged; what tank means lose. | Fixed versus random factors; mixed models. | Diagram, votes, contrasted panels, two code-and-output pairs, residuals by tank, comparison table, MCQ, G3, G7, G8, crab SEs, spine card. |
+| 4 — Tank as a fixed factor (29–36) | Multiple and categorical predictors; predictor correlation; confounding; block 3. | `NA` for drying with the tank as a factor; fixed factor; a between-group predictor cannot sit beside the group; a within-group treatment or predictor can; block. | Random factors, random intercepts. | Visible code and vote, output excerpt, design-matrix grid, thought experiment, two-panel figure, contrasted panels. |
+| 5 — Random intercept (37–54) | Population and sample; normal reference shape; model notation; SD; R² and its comparability rule; histogram and Q–Q reading; `glm()` and `family` from the GLM lesson. | Tanks as a sample; three-layer decomposition; random factor and random effects; the decomposition in words, numbers and symbols; random intercept and mixed model; `glmmTMB()` and `(1 \| nadrz)`; fixed effect with tank-means-like SE; two SDs and the between-tank share; effective number of independent froglets; small tanks pulled towards the treatment mean; residual shape of the mixed model; three variance parts; marginal and conditional R²; when the simpler route suffices. | Random slopes (skripta sentence only); likelihood-ratio tests; the ICC term; the design-effect formula on a slide. | G4, layered build, one-froglet equations, code, votes, output excerpts, effective-sample curve, three-tank panels, shrinkage figure, diagnostic panels, stacked bar, synthesis table. |
+| 6 — Fixed or random (55–58) | Blocks 4–5. | Four decision questions; classification of new designs; one treated unit per treatment cannot be rescued. | — | Rule card with G9, six scenario cards, Hubbard Brook with G10. |
+| 7 — Conclusion (59–61) | Blocks 2–6; confounding. | Conditional answer with the unit of replication and limitations. | — | Silent write, evidence card, result box with G1. |
+| 8 — Parallel study (62–68) | Blocks 2–6. | The froglet reasoning applied before data collection; seven design questions. | Fitting the two-random-factor model; power analysis. | Five planning steps with G5 and G6, checklist. |
+| 9 — Summary and close (69–71) | Complete lesson; binomial GLM. | Key ideas; the hierarchy stays when the response changes. | Fitting a binomial mixed model (named, not fitted). | Summary bullets, closing pair question. |
+
+### Audits of the deck as built
+
+Run on the render of 2026-12-09 (`Presentation/presentation.html`), slide by slide.
+
+- **Heading strip (71 headings in order):** the title question leads to the prediction, retrieval and outcomes; the experiment (tanks, drying, one froglet per row, sizes, by tank); independence (how many answers, hierarchy, level of drying, the two units, the all-froglet model and its residuals, independence as an assumption, the tank-means model, the interval vote, same difference with more uncertainty, why 16 tanks are not 485 froglets, the MCQ, more froglets versus more tanks, crabs and knotweed, what we know); the tank as a predictor (what the model prints, only `NA`, same information, when a fixed tank works, day of metamorphosis, later froglets larger, why only within tanks); the random intercept (concrete tank or tanks in general, the three-layer build, one froglet twice, the model in R, the SE vote, size and precision, tanks or froglets, independent information in 16 tanks, three tanks, baselines, residuals, variability, R², four approaches); fixed or random (the decision question, six situations, one treated watershed); the conclusion; the parallel study in five numbered planning questions and the checklist; the summary and the closing question. It reads as a content narrative. Headings that state a result (17, 23, 31, 35) follow a vote or an evidence slide. The "Krok 1–5" prefixes number the planning steps of the parallel study, not the lecture sequence.
+- **Visible copy:** no heading, prompt, caption, card or answer option contains nejdřív, nejprve, potom, pak, teď, nyní, dnes, znovu, nakonec, teprve or "ukážeme" (scripted search of the rendered text without speaker notes). Facilitation cues (show of hands, when to circle an answer, optional slides) are in the speaker notes. No lesson codes in visible text; earlier lessons are named by topic.
+- **First use (outside the title-slide subtitle and the outcomes, which name destinations):** hierarchická data 15 (after the tank plot on 13); jednotka nezávislé replikace 17 (after the vote on 16); pseudoreplikace 24 (after the comparison on 23); pevný faktor 32 (after the `NA` on 31); blok named 36 (after the within-tank lines on 35); náhodný faktor and náhodné efekty 40 (after the question on 38 and the first layer on 39); náhodný intercept and smíšený model 43 (after the numeric decomposition on 42); marginální and podmíněné R² 53 (after the stacked bar on 52). One earlier use: "plochy v jednom bloku" on 15, an everyday example in a list, as planned in revision 2 (row 15); kept. `glm()` and `family` on 44 and the binomial callback on 71 rely on the GLM lesson, which now precedes this one. `REML = TRUE` and `parm = "beta_"` remain visible in code and explained only in the notes (left for the author, see the review round above).
+- **Read-aloud pass:** not done by the assistant; left for the author's Stage 5 read.
+- **Comparison with the approved map:** every row of the revision-2 map is present except the five "Vaše vlastní studie" steps, which revision 3 moved into the parallel-study block (62–68), and slide 40 of revision 1, folded into the layered decomposition. Added after the approved map: 20 (assumption callback, revision 3), 33 (fixed-tank counter-example, revision 3), the second one-froglet slide (43) and the parallel-study divider (62).
+
+## PollsLive retrieval quiz for L12: retrieving the GLM lesson (approved 2026-12-09)
+
+Replaces the L10 quiz that moved to L11 with the lesson swap. Approval: Ondřej Mottl approved the integration map and the three exact questions below as written on 2026-12-09 („Approved as written, build the quiz“); the October approval covered the L10 questions only.
+
+Implementation (2026-12-09):
+
+- `pollslive/quiz.json` rewritten (L12, retrieves L11, lecture date 2027-01-04; key A–D–B). Two typographic changes against the approved text: code is written without Markdown backticks, because PollsLive shows plain text (as the October quiz did), and the space before „%“ is non-breaking, so a number and its sign stay on one line.
+- `data/ochmet_duby.csv` copied byte for byte from L11 `main` (SHA-256 `a930455340957c4d91644df3cf0945a2536374518dc958a22e6e69af997dc7f1`, the value pinned in the L11 README); its section in `data/README.md` replaces the Galápagos section; `data/druhy_galapagy.csv` and the three `l10-*.png` removed.
+- `R/render_pollslive_assets.R` refits the two L11 models from the copy, stops unless every number used in the questions, explanations and alt texts is reproduced (counts 919, 58, 17, 12, 5, 1, 1, 2; thickest stem 48 cm; probabilities and intervals; multiplier 1,163 and 1,139–1,188), and draws `l11-pocet-keru-ochmetu.png`, `l11-pravdepodobnost-napadeni.png` and `l11-nasobek-poissonova-modelu.png`. The console image prints R's default output, identical to the L11 slide. `R/verify_pollslive_assets.R` pins the three hashes.
+
+Checked: `Rscript R/render_pollslive_assets.R` (all checks pass), `Rscript R/verify_pollslive_assets.R` exit 0, `node pollslive/validate.mjs` passes, `Rscript R/render_presentation.R` offline exit 0 (71 slides, the same 13 warnings), slides 3–6 checked by eye in screenshots. Not done: the synchronised render, which needs the quiz inputs committed and pushed; the independent review of the quiz; activation in `_pollslive` after the merge.
+
+### Integration map
+
+- Position unchanged: the include stays after the hook (slide 2) and before "Výsledky učení" (slide 7); it generates slides 3–6 (collection slide, three questions). No other slide changes. The speaker note on "Žabky v nádržích, nádrže v pokusu" (slide 15) already bridges to the open question that closed the GLM lesson (stems of one oak), so the quiz itself stays on GLM reading skills.
+- `pollslive/quiz.json`: `lesson` L12, `retrievesLesson` L11, `lectureDate` 2027-01-04, new question and option IDs.
+- Evidence, reproduced in this repository from the CC0 data of the GLM lesson (Matula et al. 2015, Dryad): a copy of `L11/data/ochmet_duby.csv` in `data/` with its README section (provenance, licence, SHA-256 pinned to the L11 file); `R/render_pollslive_assets.R` draws three `l11-*.png` images; `R/verify_pollslive_assets.R` pins their hashes.
+- Removed: `pollslive/assets/l10-*.png`, `data/druhy_galapagy.csv` and its README section "Galapágy z předchozí lekce".
+- Activation stays a separate `_pollslive` step after the lesson PR is merged.
+
+### Exact questions
+
+Each question reads an artefact that the GLM lecture showed. Values are from the L11 skripta and deck on `main`.
+
+#### 1. Which model for the number of mistletoe shrubs? (correct A)
+
+- Evidence: the L11 bar chart "Počet kmenů podle počtu keřů ochmetu na kmeni" (919 stems with 0 shrubs, then 58, 17, 12, 5, 1, 1, 2 stems with 1–7 shrubs), as on the L11 slide "Na většině kmenů neroste žádný ochmet".
+- Alt text: „Sloupcový graf počtu kmenů dubu podle počtu keřů ochmetu na kmeni: nejvyšší sloupec u nuly (919 kmenů), dál rychle klesající sloupce od jednoho do sedmi keřů.“
+- Stem: „Graf ukazuje, kolik kmenů dubu nese 0, 1, 2, … keřů ochmetu. Jaký model zvolíte pro počet keřů na kmeni podle průměru kmene?“
+- A ✓ „Poissonův model, `glm(..., family = poisson)`: počet nabývá jen hodnot 0, 1, 2, …“
+- B „Lineární model `lm()`: počet keřů je číslo, takže stačí přímka.“ (count treated as a measurement)
+- C „Logistický model, `family = binomial`: většina kmenů má nulu.“ (many zeros read as a yes/no response)
+- D „Lineární model pro logaritmus počtu, jako u ostrovů v lekci o tvaru rozdělení.“ (the island habit; log(0) is undefined)
+- Explanation: „Počet keřů je početní odezva, proto Poissonův model s logaritmem jako link funkcí. Přímka by u tenkých kmenů odhadla záporné počty, logaritmus nuly nejde spočítat a logistický model by počet zúžil na ano/ne.“
+
+#### 2. Reading predicted probabilities of infection (correct D)
+
+- Evidence: the L11 table "Predikovaná pravděpodobnost napadení pro tři průměry kmene" (20 cm: 3,0 %, 95% interval 1,8–4,3 %; 30 cm: 14,4 %, 11,6–17,1 %; 40 cm: 47,3 %, 35,7–59,0 %), as on the L11 slides with the three predictions and "Stejných 10 cm, jiný přírůstek pravděpodobnosti".
+- Alt text: „Tabulka se třemi řádky: průměr kmene 20, 30 a 40 cm, predikovaná pravděpodobnost napadení 3,0 %, 14,4 % a 47,3 % a 95% intervaly spolehlivosti 1,8–4,3 %, 11,6–17,1 % a 35,7–59,0 %.“
+- Stem: „Logistický model předpověděl pravděpodobnost napadení kmene ochmetem pro tři průměry kmene. Co z tabulky plyne?“
+- A „Každých 10 cm průměru zvýší pravděpodobnost napadení o stejný počet procentních bodů.“ (straight-line reading)
+- B „Kmen o průměru 50 cm bude napaden asi s pravděpodobností 80 %, protože křivka dál stoupá.“ (extrapolation beyond the thickest stem, 48 cm)
+- C „Každých 10 cm průměru vynásobí pravděpodobnost napadení stejným číslem.“ (Poisson multiplier carried over to probabilities)
+- D ✓ „Stejných 10 cm navíc zvýší pravděpodobnost napadení u tlustších kmenů víc než u tenkých.“
+- Explanation: „Mezi 20 a 30 cm vzroste pravděpodobnost asi o 11 procentních bodů, mezi 30 a 40 cm asi o 33. Logistická křivka je v různých místech různě strmá; násobky se také liší (4,8krát, pak 3,3krát) a za nejtlustší kmen v datech (48 cm) model předpovídat nemá.“
+
+#### 3. Reading `exp()` of a Poisson coefficient (correct B)
+
+- Evidence: the L11 console output of `exp(x = coef(object = mod_pocet))` and `exp(x = confint(object = mod_pocet))` (row `dbh_cm`: 1.163243259; interval 1.138540415 to 1.188261614), as on the L11 slide "O kolik procent víc ochmetů čekáme na kmeni tlustším o 1 cm?".
+- Alt text: „Výstup R: exp(coef) Poissonova modelu počtu keřů ochmetu podle průměru kmene, v řádku dbh_cm 1,163; exp(confint) v řádku dbh_cm od 1,139 do 1,188.“
+- Stem: „Výstup Poissonova modelu počtu keřů ochmetu podle průměru kmene (`dbh_cm`, v cm). Co znamená hodnota 1,163 v řádku `dbh_cm`?“
+- A „Na kmeni tlustším o 1 cm roste v průměru o 1,163 keře ochmetu víc.“ (additive reading)
+- B ✓ „Na kmeni tlustším o 1 cm čekáme asi o 16 % víc keřů ochmetu, u tenkého i u tlustého kmene.“
+- C „Kmen tlustší o 1 cm bude napaden s pravděpodobností o 16 % vyšší.“ (count model read as a probability)
+- D „Na kmeni o průměru 1 cm čekáme 1,163 keře ochmetu.“ (row read as a prediction at 1 cm)
+- Explanation: „`exp(sklon)` je násobek očekávaného počtu: každý centimetr navíc znásobí očekávaný počet asi 1,163krát, tedy o 16 %, a to stejně u tenkého i tlustého kmene. S 95% spolehlivostí leží násobek mezi 1,139 a 1,188.“
+
+### Correct-answer balance
+
+Key A–D–B. Four-option retrieval quizzes L02–L11 on `main` give A 8, B 7, C 8, D 7 (30 questions). With A–D–B: A 9, B 8, C 8, D 8 (33), counts within one. Per question after adding: Q1 A 3, B 2, C 3, D 3; Q2 A 3, B 3, C 2, D 3; Q3 A 3, B 3, C 3, D 2. The key uses three distinct positions and repeats no earlier lesson's key. No evidence image carries option letters.
+
+### Retrieval-block knowledge state
+
+| Block | May assume before | Retrieved here | Must not assume yet | Evidence |
+|---|---|---|---|---|
+| Slides 3–6 | GLM lesson outcomes: response types and their distributions, `glm()` with `family`, predicted probabilities with intervals, `exp(sklon)` as a multiplier, predictions only within the data. | Choosing a model by response type; reading probabilities on a logistic curve; reading a Poisson coefficient as a multiplier. | Any hierarchy vocabulary or the froglet data. | Three L11 artefacts reproduced from the CC0 oak data. |
 
 ## Visual workflow checks
 
@@ -772,19 +959,21 @@ In the skripta, all five TODO notes about missing slugs are removed and 47 first
 
 ## Slide-role rhythm
 
-- Main interaction slide form used: prediction votes on equal cards (2, 16, 21, 30, 33, 42, 44, 47), one blank-heading MCQ (24), pair prompts beside figures or code (12, 13, 19, 27, 45, 46), small-group classification (52), silent write (55).
-- Main evidence reveal form used: same data, new layer (13, 19), code plus output excerpt (18, 20, 31, 43, 44), two-panel figure (34), comparison table and interval plot (22).
-- Main interpretation form used: contrasted panels (17, 35), graph plus takeaway (25, 38), the spine card (28), the result box (43, 56).
-- Where the bridge to the next concept happens: 28 (to the fixed factor), 35 (to the random intercept), 49 (to the fixed-versus-random decision), 59 (to the next lesson).
+Slide numbers of the deck as built (2026-12-09, 71 slides).
+
+- Main interaction slide form used: prediction votes on equal cards (2, 16, 22, 30, 34, 45, 52), one blank-heading MCQ (25), quick hall questions (11, 27, 38, 47, 58), pair prompts beside figures or code (12, 13, 19, 49, 50, 51), small-group classification (57), silent write (60), pair planning questions (63–67, 71).
+- Main evidence reveal form used: same data, new layer (13, 19, 39–41), code plus output excerpt (11, 18, 21, 31, 46, 47), two-panel figure (35), comparison table and interval plot (23), figure reveals (48, 49, 50, 52).
+- Main interpretation form used: contrasted panels (17, 36), graph plus takeaway (24, 26, 38), rule boxes (20, 32, 56, 68), the spine card (28), result boxes (46, 61).
+- Where the bridge to the next concept happens: 28 (to the fixed factor), 36 (to the random intercept), 54 (to the fixed-versus-random decision), 61 (to the parallel study), 71 (back to the GLM lesson: a yes/no response with the same random term).
 
 ## Stage 5 - Human review gate
 
-- Finished slide headings compared with the story map: [ ]
-- Heading-strip, visible-copy, and first-use audits completed: [ ]
-- Lesson-vision review completed: [ ]
+- Finished slide headings compared with the story map: [x] (2026-12-09, "Deck as built" above)
+- Heading-strip, visible-copy, and first-use audits completed: [x] (2026-12-09; read-aloud pass left for the author)
+- Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above)
 - Human review completed: [ ]
 - Credible findings resolved: [ ]
-- Presentation rendered and checked: [ ]
+- Presentation rendered and checked: [ ] (offline render exit 0 with 71 slides and the GLM quiz on 2026-12-09; the sync render needs the quiz inputs pushed)
 - Reviewer decision:
 
 ## Decision
