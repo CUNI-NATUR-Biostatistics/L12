@@ -326,3 +326,38 @@ Classified as lesson-specific feedback unless noted.
   - The diff also carries render infrastructure synced from L10 so the skripta renders with glossary definitions and the current semantic boxes (`R/Functions/render_glossary_term.R`, `R/Functions/render_presentation_outputs.R`, `theme/semantic-boxes.lua`, `theme/presentation_components.scss`, `theme/brand_manifest.json`); the other modified theme and R files differ only in line endings.
   - Open before the PR: `renv::snapshot()` for `glmmTMB`, `glossary`, `showtext` and `sysfonts`; the size of the four generated images (PDF about 17 MB).
   - Open after the PR, in `slovnik`: slugs for the new terms marked with TODO comments in `skripta.qmd`.
+
+## Course conventions for boxes, figures and numbers (2026-12-09)
+
+Decided by Ondřej Mottl on 2026-12-08, after the same departures from the L09 and L10 conventions were found in L11. The conventions are written in `.ai/authoring/quarto.md` (section "Boxes, figures and numbers in `skripta.qmd`") and `.ai/authoring/glossary.md` (row "Summary sections too"). This entry brings the L12 skripta in line; the teaching content is unchanged.
+
+Changes in `Learning_materials/skripta.qmd`:
+
+- Answer boxes: seven collapsed `box-result` boxes titled "Možná odpověď" follow the questions "Co vidíte?", "Co mají společného žabky z jedné nádrže?", "Kolik nezávislých odpovědí máme?", "Než se podíváte na srovnání", "Kde je víc variability?", "Odhadněte předem" and "Napište závěr". Where the answer already stood as prose after the question ("Co vidíte?", "Co mají společného žabky z jedné nádrže?", "Kde je víc variability?", "Odhadněte předem"), only the answering sentences moved into the box and the bridge to the next step stayed in the main text. For the other questions a one- to two-sentence answer was written from the text and from inline R values.
+- Hidden chunks `spocitat-prumery-skupin`, `shrnout-prumery-nadrzi` and `spocitat-r2-smiseneho-modelu` moved above their question boxes so that the answer boxes can use their inline values; the code is unchanged.
+- The existing open box "Závěr" is now the collapsed "Možná odpověď" to "Napište závěr", so students write their own conclusion first. Its wrappers `prumer` and `interval-spolehlivosti` were removed because the new main-question box is now the first occurrence in that section.
+- New open `box-result` "Odpověď na hlavní otázku" before "Napište závěr": the difference with its 95% confidence interval, and the point that the 16 tanks, not the 485 froglets, determine certainty (standard error of the mixed model about three times that of the model counting every froglet).
+- Optional material: three `box-extra` boxes became `box-data`; "Extra: Když se nádrže liší i ve sklonu" is now "Doplňující: když se nádrže liší i ve sklonu". No text in `skripta.qmd` cites a renamed title; the story-map table above keeps the old title as history.
+- Figures: eight visible chunks (residual histograms, residuals against fitted values, residuals by tank, two Q-Q plots) gained a one-sentence `fig-cap`; all other figure chunks already had `fig-cap` and `fig-alt`. No visible chunk drew two figures, so none was split. The `fig-alt` of `nakreslit-zabky-podle-nadrzi` was corrected, because the blue and brown tank means overlap for two tanks.
+- Setup chunk: the `desetinna_carka` knit hook block was copied from L10.
+- "Shrnutí": first occurrences of `prediktor`, `pseudoreplikace`, `efekt`, `nejistota`, `standardni-chyba`, `stupne-volnosti`, `prumer`, `pevny-faktor` and `nahodny-faktor` are wrapped in `render_glossary_term()` with the exact displayed form; all slugs exist in `slovnik/pojmy.yaml`.
+
+Questions left without an answer box:
+
+- "Zkuste odpovědět dřív, než budete číst dál" (crabs): a deliberate hook; the text states that the answer comes later in the lesson.
+- "Předpovězte výsledek" (tank as predictor) and "Předpovězte směr vztahu" (day of metamorphosis): the answer is the output of the next code chunk.
+- "Co by pomohlo víc?" and "Rozhodněte": already followed by a collapsed "Řešení" box (multiple-choice and classification tasks).
+- Five "Vaše vlastní studie" prompts and "Váš návrh na jedné stránce": the student's own study, no single answer; all five "Vaše vlastní studie" prompts already carry an "Ukázka" box.
+
+Render: `Rscript R/render_skripta.R` with R 4.5.1 (as pinned in `renv.lock`), exit 0, no R errors; HTML checked for NA, NaN and unrendered inline R (only the intended `NA` in the `lm()` output with singularities). Rendering rewrote shared theme and render files synced from the brand source (not only line endings); these were left untouched in the working tree and are not part of this change.
+
+After the render, the author renamed the two collapsed "Řešení" boxes (after "Co by pomohlo víc?" and "Rozhodněte") to "Možná odpověď", as the convention requires (2026-12-09).
+
+Independent review (2026-12-09): separate read-only subagent (Sonnet, default effort, because a bounded lesson review against fixed rules is the capable general-purpose tier in `.ai/core/behaviour.md`), prompts `vision-corrector.md` and `glossary-coverage-reviewer.md` on the changed prose. Every listed change confirmed, no unlisted edits, numbers checked against the render, no must-change. Resolution:
+
+- Should change: the collapsed answer to "Napište závěr" now also names the unit of independent replication and the main limitation, which the prompt asks for, and the prompt says "porovnejte s možnou odpovědí"; the open answer to the main question starts "V našem pokusu ano", because the limitations below say that drying and tadpole density are confounded.
+- Minor: "Obě skupiny se částečně překrývají, rozdíl je ale zřetelný." in the first answer; the alt text of the tank figure no longer states a hard-coded count of overlapping tanks; glossary links for "interceptem" in the summary and "variability" in the conclusion answer.
+- Kept as is: the crab question "Zkuste odpovědět dřív, než budete číst dál" has no answer box, because the text deliberately answers it in the later section on crabs and knotweed; the open "Závěr" box is now the collapsed answer to "Napište závěr", as in L10.
+
+Rendered again after these fixes with `R/render_skripta.R` (R 4.5.1).
+
