@@ -997,7 +997,7 @@ Blocks 1–3 (rows 1–27) and the conclusion, parallel study and summary (rows 
 
 Ondřej Mottl approved the revision-4 story map and ledger on 2026-12-09 („Approved, go with all five recommendations“). Decisions as recommended: (1) the first two outcomes merged into one detection outcome in `_internal/osnova_lekci.md`, the skripta list and slide 7; (2) the six drill designs as listed; (3) one self-check box with the three questions and the six designs in the skripta, after „Proč jsme u krabů a křídlatky pracovali s průměry“; (4) mixed-model diagnostics dropped from the deck, with one sentence in the notes of the fixed-effect reveal; (5) built on the same branch and PR.
 
-Implemented on 2026-12-09 in `Presentation/presentation.qmd` exactly as the rows above (60 slides): new section with rows 28–33, merged slides 36, 39, 40 and 56, removed slides 28, 34–36, 40–41 (folded into 39), 43, 49–53 and the two dividers; speaker notes changed as listed. The unused helper `nakreslit_tri_nadrze()` is no longer sourced by the deck (the skripta still uses it). The quiz slides and their inputs are unchanged.
+Implemented on 2026-12-09 in `Presentation/presentation.qmd` exactly as the rows above (60 slides): new section with rows 28–33, merged slides 36, 39, 40 and 56, removed slides 28, 34–36, 40–41 (folded into 39), 43, 49–53 and the two dividers; speaker notes changed as listed. The deck no longer sources the helper `nakreslit_tri_nadrze()`; nothing else used it, and its file was removed after the pull-request review of 2026-12-10. The quiz slides and their inputs are unchanged.
 
 ### Independent review of revision 4 and batch of fixes (2026-12-09)
 
@@ -1016,6 +1016,23 @@ Ondřej Mottl decided on 2026-12-09: replace drill design 5 (soil sites) with a 
 - Left as they are (author's decision): the heading „Proč 16 nádrží nevydá za 485 žabek“, `REML = TRUE` explained in the notes only, unused columns in the `str()` output on slide 11.
 
 A second read-only `vision-corrector` pass (Sonnet) on the changed slides confirmed the six designs (answers and unit counts; between-group, within-group and individual-level predictors all covered), the agreement of slides 30–32 with the skripta box, and every listed change except one. Applied, as completion of the approved items: the SE vote option B was also true for 0,604 mm and now reads „kolem 0,4 mm, uprostřed mezi oběma“ (computed); step 4 shows the two-random-factor formula `delka_larvy_mm ~ okoli + (1 | oblast) + (1 | tun)` promised in row 56; design 3 says „v různých lesích … v různých parcích“ (deck and skripta), so habitats are replicated; slide 20 „posoudíme ho u správného modelu“; step 4 wording; the two SDs on slide 44 rounded to one decimal; slide numbers in `Presentation/Materials/GENERATED_IMAGES.md`. Left for the author: a third panel on slide 32 contrasting designs 3 and 5, and the remaining empty space on slides 30–32, 40, 43, 44 and 50. Glossary check of the skripta change (Haiku, read-only): no high findings; the three medium links (hierarchicka-data, opakovana-mereni, prediktor) added.
+
+### Independent review of the pull request and fixes (2026-12-10)
+
+Two read-only reviewers (Opus, because the pull request changes more than 1500 lines) checked pull request #6 at `a0767ac`: one against its stated purpose, one against the course and user rules. Model numbers, the quiz (asset script, verifier, validator), the oak-data copy and the tank relabelling were confirmed. Applied, as the author asked on 2026-12-10:
+
+- Dragonfly step 3 (deck slide 55, skripta study-design section and the planning table): only the sampling date is named as a predictor that changes within a pond. Larval size and stage were removed, because size is circular for a length response and stage lies on the path from habitat to length.
+- `R/Functions/nakreslit_tri_nadrze.R` removed: neither the deck nor the skripta calls it (the skripta draws the three-tank figure inline).
+- The comment on the one-froglet example no longer says that deck and skripta show the same tank (deck: a dried tank; skripta: N45, not dried).
+- `R/render_pollslive_assets.R` sources `R/Functions/format_cz.R` instead of redefining `format_cz()`; the asset script and `R/verify_pollslive_assets.R` were rerun and the three images are unchanged (pinned hashes match).
+- Illustration statuses in `Presentation/Materials/GENERATED_IMAGES.md` and the render line of the Stage 5 checklist brought up to date.
+
+Standing practices: `Rscript R/check_prior_practices.R L12` from `_internal` on 2026-12-10: 38 applied, 4 missing, all four in `Presentation/presentation.qmd` and all four applied in `Learning_materials/skripta.qmd`.
+
+- `plot_residual_histogram`: omitted with reason. Revision-4 decision (4) moved model diagnostics to the skripta; the deck keeps the residual plots that test independence (residuals against fitted values and residuals by tank), and the skripta shows the histogram.
+- `plot_residual_qq`: omitted with reason, as above; the skripta shows the Q-Q plot.
+- `check_influential_observations`: omitted with reason, as above; the skripta box „Doplňující: nestojí závěr na jediné nádrži?“ gives Cook's distance of the tank-means model and shows that the conclusion does not change.
+- `consider_interaction`: false positive. The trigger is the fixed-tank model `delka_tela_mm ~ nadrz + vyschnuti`, in which drying is constant within each tank, so an interaction of tank and drying cannot be estimated; the deck shows this model only to explain the `NA`.
 
 ## PollsLive retrieval quiz for L12: retrieving the GLM lesson (approved 2026-12-09)
 
@@ -1122,7 +1139,7 @@ Key A–D–B. Four-option retrieval quizzes L02–L11 on `main` give A 8, B 7, 
 
 ## Slide-role rhythm
 
-Slide numbers of the deck as built (2026-12-09, 71 slides).
+Slide numbers of the deck as built (2026-12-09, 71 slides), before revision 4; the 60-slide deck of revision 4 is described in its story map above.
 
 - Main interaction slide form used: prediction votes on equal cards (2, 16, 22, 30, 34, 45, 52), one blank-heading MCQ (25), quick hall questions (11, 27, 38, 47, 58), pair prompts beside figures or code (12, 13, 19, 49, 50, 51), small-group classification (57), silent write (60), pair planning questions (63–67, 71).
 - Main evidence reveal form used: same data, new layer (13, 19, 39–41), code plus output excerpt (11, 18, 21, 31, 46, 47), two-panel figure (35), comparison table and interval plot (23), figure reveals (48, 49, 50, 52).
@@ -1136,7 +1153,7 @@ Slide numbers of the deck as built (2026-12-09, 71 slides).
 - Lesson-vision review completed: [x] (independent `vision-corrector` review, 2026-12-09, above; revision 4: full review and a second pass on the changed slides, 2026-12-09)
 - Human review completed: [x] (Ondřej Mottl, 2026-12-09, Stage 5 read of the revision-4 deck as phone sheets of the render of 21:40)
 - Credible findings resolved: [x] (both independent passes and the glossary check; the remaining layout points and the optional third panel on slide 32 were left as they are by the author's approval)
-- Presentation rendered and checked: [x] (2026-12-09: revision 4 offline render exit 0, 60 slides, changed slides checked in PDF pages; the synchronised render with PollsLive is still to run after the push, because the quiz needs pushed inputs)
+- Presentation rendered and checked: [x] (2026-12-09: revision 4 offline render exit 0, 60 slides, changed slides checked in PDF pages; 2026-12-10: synchronised render with PollsLive from the pushed head `448293f`, exit 0, 60 slides, repeated after the pull-request review fixes)
 - Reviewer decision: approved (Ondřej Mottl, 2026-12-09: „I approve“)
 
 ## Decision

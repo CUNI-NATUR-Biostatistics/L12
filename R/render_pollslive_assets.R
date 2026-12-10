@@ -21,6 +21,9 @@
 
 here::i_am("R/render_pollslive_assets.R")
 
+# Czech decimal comma and a space as the thousands separator
+source(here::here("R", "Functions", "format_cz.R"))
+
 source_path <-
   here::here("data", "ochmet_duby.csv")
 
@@ -231,20 +234,6 @@ save_quiz_plot <- function(plot, filename, height = 3.4) {
     dpi = 160,
     bg = cols[["parchment"]]
   )
-}
-
-# Czech decimal comma and a space as the thousands separator
-format_cz <- function(x, digits) {
-  res_formatted <-
-    formatC(
-      x = x,
-      format = "f",
-      digits = digits,
-      decimal.mark = ",",
-      big.mark = " "
-    )
-
-  return(res_formatted)
 }
 
 #----------------------------------------------------------#

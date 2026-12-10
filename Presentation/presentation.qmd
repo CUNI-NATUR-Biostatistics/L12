@@ -2397,8 +2397,8 @@ odchylky_nadrzi <-
   purrr::chuck("cond", "nadrz")
 
 # Teaching choice: the first froglet of a dried tank, so that the drying
-#    term is non-zero; the same tank as in the skripta (7th smallest by
-#    froglet count)
+#    term is non-zero (7th smallest by froglet count); the skripta shows a
+#    non-dried tank instead
 nadrz_ukazka <-
   data_nadrze_skryte |>
   dplyr::arrange(.data$pocet_zabek, .data$nadrz) |>
@@ -3252,7 +3252,7 @@ Tři otázky ze snímku „Tři otázky, které položíte dřív, než spustít
 :::
 
 ::: {.fragment}
-Uvnitř tůně se mění velikost a stadium larev a datum odběru; takové prediktory model dokáže využít, jako přikrmení polovin nádrže. Když lesní a polní tůně vybíráme ve stejných `r pocet_oblasti` oblastech, po `r tuni_typu_v_oblasti` lesních a `r tuni_typu_v_oblasti` polních, je [oblast blok]{.text-hgl-orange}: les a pole porovnáváme v podobném podnebí.
+Uvnitř tůně se mění datum odběru; takový prediktor model dokáže využít, jako přikrmení polovin nádrže. Když lesní a polní tůně vybíráme ve stejných `r pocet_oblasti` oblastech, po `r tuni_typu_v_oblasti` lesních a `r tuni_typu_v_oblasti` polních, je [oblast blok]{.text-hgl-orange}: les a pole porovnáváme v podobném podnebí.
 :::
 :::
 ::: {.column width="22%"}

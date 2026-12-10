@@ -2005,7 +2005,7 @@ Pro otázku o vyschnutí nám ale pevný faktor nepomůže. Potřebujeme model, 
 Co ve vaší studii se mění uvnitř jednotek nezávislé replikace (datum odběru, místo v tůni, velikostní třída, pozorovatel)? Dalo by se jednotky seskupit do bloků s podobnými podmínkami?
 
 :::: {.box-result title="Ukázka: larvy vážek v tůních" collapse="true"}
-Uvnitř tůně se mění velikost a stadium larev a datum odběru. Lesní a polní tůně můžeme vybírat ve stejných oblastech, například v `r pocet_oblasti` oblastech po `r tuni_typu_v_oblasti` lesních a `r tuni_typu_v_oblasti` polních tůních. Oblast je pak blok: lesní a polní tůně porovnáváme v podobném podnebí.
+Uvnitř tůně se mění datum odběru. Lesní a polní tůně můžeme vybírat ve stejných oblastech, například v `r pocet_oblasti` oblastech po `r tuni_typu_v_oblasti` lesních a `r tuni_typu_v_oblasti` polních tůních. Oblast je pak blok: lesní a polní tůně porovnáváme v podobném podnebí.
 ::::
 :::
 
@@ -3795,7 +3795,7 @@ Ukázkovou studii z rámečků „Vaše vlastní studie" lze složit do jednoho 
 | Prediktor | okolí tůně: `les`, nebo `pole`; mění se jen mezi tůněmi |
 | `r render_glossary_term("jednotka-nezavisle-replikace", display = "Jednotka nezávislé replikace")` | tůň |
 | Rozsah | `r pocet_oblasti` oblastí, v každé `r tuni_typu_v_oblasti` lesní a `r tuni_typu_v_oblasti` polní tůně, v každé tůni `r larev_v_tuni` larev: `r pocet_tuni_navrh` tůní, `r larev_celkem` larev |
-| Co se mění uvnitř | velikost a stadium larev, datum odběru; oblast funguje jako `r render_glossary_term("blok", display = "blok")` |
+| Co se mění uvnitř | datum odběru; oblast funguje jako `r render_glossary_term("blok", display = "blok")` |
 | Pevné a `r render_glossary_term("nahodny-faktor", display = "náhodné faktory")` | okolí `r render_glossary_term("pevny-faktor", display = "pevný faktor")`; tůň a oblast náhodné faktory |
 | Hlavní rizika | lesní a polní tůně se mohou lišit i velikostí nebo hloubkou; některé tůně mohou během léta vyschnout |
 
