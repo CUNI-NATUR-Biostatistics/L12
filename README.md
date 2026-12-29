@@ -20,8 +20,8 @@ Opakovaná měření, lokality a bloky jsou v biologických datech běžné. Roz
 
 Po prostudování této lekce dokážete:
 
-- pojmenovat hierarchii v datech (opakovaná měření, lokality, bloky) a určit, na které úrovni se mění zkoumaný prediktor;
-- určit jednotku nezávislé replikace a vysvětlit, jak pseudoreplikace zkresluje standardní chybu, intervaly spolehlivosti a p-hodnoty;
+- z toho, jak data vznikla, poznat, zda jsou pozorování nezávislá: pojmenovat hierarchii v datech (opakovaná měření, lokality, bloky), určit, na které úrovni se mění zkoumaný prediktor, a určit jednotku nezávislé replikace;
+- vysvětlit, jak pseudoreplikace zkresluje standardní chybu, intervaly spolehlivosti a p-hodnoty;
 - rozhodnout, zda má být skupinová proměnná pevným, nebo náhodným faktorem, a zdůvodnit volbu biologickou otázkou;
 - interpretovat výstup lineárního modelu s náhodným interceptem a porovnat variabilitu mezi skupinami a uvnitř skupin;
 - popsat, kdy je potřeba model s náhodnými efekty místo jednoduchého `lm()`, a kdy stačí jednodušší řešení.
@@ -47,7 +47,7 @@ Následující odkazy vedou vždy na nejnovější schválené vydání L12. Roz
 - `data/` obsahuje datové soubory specifické pro tuto lekci a popis jejich původu; `R/prepare_frog_data.R` je reprodukovatelně připravuje ze zveřejněného zdroje.
 - `R/` obsahuje podporované renderovací a tematické nástroje.
 - `theme/` obsahuje synchronizovanou lokální kopii společné vizuální identity kurzu.
-- `pollslive/` obsahuje neaktivní šablonu pro pozdější zapojení schváleného opakovacího kvízu; bez souborů `pollslive/config.json` a `pollslive/quiz.json` nijak nemění render lekce.
+- `pollslive/` obsahuje konfiguraci a otázky opakovacího kvízu z lekce L11; slidy obsahují i náhradní otázky pro výuku bez živého hlasování.
 - `Workflow/` obsahuje záznamy rozhodnutí, kontrol a schválení během přípravy lekce; není součástí veřejného release balíčku.
 
 ### Reprodukovatelné prostředí
