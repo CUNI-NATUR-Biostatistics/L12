@@ -25,7 +25,7 @@ Na tato převzatá data se nevztahuje licence původního výukového obsahu v k
 
 Soubor `pie_crab.csv` je nezměněná kopie tabulky jednotlivých krabů z lekce L05 (392 samců kraba *Minuca pugnax* ze 13 slanisek; zeměpisná šířka a šířka krunýře). V této lekci slouží jen k připomenutí, proč jsme v L05 modelovali průměry slanisek. Data pocházejí z výukového vzorku `pie_crab` v balíčku [`lterdatasampler`](https://lter.github.io/lterdatasampler/) (Plum Island Ecosystems LTER; původní dataset [doi:10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb](https://doi.org/10.6073/pasta/4c27d2e778d3325d3830a5142e3839bb), studie [doi:10.1002/ece3.5883](https://doi.org/10.1002/ece3.5883)); licenční záznam balíčku uvádí pro výukové vzorky [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Reprodukovatelnou přípravu obsahuje skript `R/prepare_crab_data.R` v repozitáři L05.
 
-SHA-256 souboru `pie_crab.csv`: `4ea1b496f05c409602b0657ca95505025c254a2f5595bfb7aa5f9fa4f85fb258`.
+SHA-256 souboru `pie_crab.csv`: `729111d2d20d3db49d665dda532915c5804e5864e50adbe37212416d2dd71b20`.
 
 ## Ochmet na dubech z předchozí lekce
 
