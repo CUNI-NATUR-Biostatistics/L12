@@ -261,13 +261,16 @@ data_nadrze_skryte <-
 
 pocet_nadrzi <- nrow(data_nadrze_skryte)
 pocet_zabek <- nrow(data_zabky_skryte)
+
+# Design input of the experiment (Ward et al. 2023), reused in the prose
+pulcu_v_nadrzi <- 50L
 ```
 
 # Žabky z pokusných nádrží
 
 ## Pokus se `r pocet_nadrzi` nádržemi
 
-Pokus provedli K. J. Ward, S. E. M. Burkhead, E. A. Stybr-Burrus a T. M. Luhring v roce 2021 na terénní stanici Wichita State University v Kansasu (Ward et al. 2023, *Freshwater Biology*). Na louce rozmístili 64 velkých plastových nádrží na vodu pro dobytek, každou o objemu 1 000 litrů, a udělali z nich malé umělé tůně. Polovina nádrží před začátkem pokusu vyschla a byla znovu napuštěna, druhá polovina zůstala celou dobu plná. Do části nádrží potom vysadili po 50 pulcích severoamerického skokana *Lithobates blairi*.
+Pokus provedli K. J. Ward, S. E. M. Burkhead, E. A. Stybr-Burrus a T. M. Luhring v roce 2021 na terénní stanici Wichita State University v Kansasu (Ward et al. 2023, *Freshwater Biology*). Na louce rozmístili 64 velkých plastových nádrží na vodu pro dobytek, každou o objemu 1 000 litrů, a udělali z nich malé umělé tůně. Polovina nádrží před začátkem pokusu vyschla a byla znovu napuštěna, druhá polovina zůstala celou dobu plná. Do části nádrží potom vysadili po `r pulcu_v_nadrzi` pulcích severoamerického skokana *Lithobates blairi*.
 
 Malé žabky po dokončení metamorfózy vylezly jen z nádrží, ve kterých byli pulci bez dravých ryb. Takových nádrží bylo `r pocet_nadrzi` a s nimi budeme pracovat. Jakmile žabka vylezla z vody, výzkumníci jí změřili délku těla a zvážili ji.
 
@@ -3100,11 +3103,11 @@ abline(
 #| label: spocitat-rozptyleni-residui-podle-upravy
 #| echo: false
 vec_sd_residui <-
-  tapply(
-    X = stats::residuals(mod_smiseny_skryty),
-    INDEX = dplyr::pull(data_zabky_skryte, .data$vyschnuti),
-    FUN = stats::sd
-  )
+  data_zabky_skryte |>
+  dplyr::mutate(residuum = stats::residuals(mod_smiseny_skryty)) |>
+  dplyr::group_by(.data$vyschnuti) |>
+  dplyr::summarise(sd_residui = stats::sd(.data$residuum)) |>
+  tibble::deframe()
 sd_residui_vyschla <- vec_sd_residui[["vyschla"]]
 sd_residui_nevyschla <- vec_sd_residui[["nevyschla"]]
 
@@ -3120,7 +3123,7 @@ odhad_smiseny_rozptyly <-
   purrr::pluck("cond", "vyschnutivyschla")
 ```
 
-V modelu se všemi žabkami tvořila residua jen dva sloupce. Ve smíšeném modelu má každá nádrž vlastní odhad, a body se proto rozprostřely po celé ose odhadnutých hodnot. Residua žabek z vyschlých nádrží (menší odhady) jsou rozptýlenější než z nevyschlých: jejich směrodatná odchylka je asi `r format_cz(sd_residui_vyschla, 1)` mm oproti `r format_cz(sd_residui_nevyschla, 1)` mm. Závěr to ale nemění: model, který různou variabilitu obou úprav dovolí, dává prakticky stejný rozdíl (`r format_cz(odhad_smiseny_rozptyly, 2)` mm místo `r format_cz(odhad_smiseny, 2)` mm).
+V modelu se všemi žabkami tvořila residua jen dva sloupce. Ve smíšeném modelu má každá nádrž vlastní odhad, a body se proto rozprostřely po celé ose odhadnutých hodnot. Residua žabek z vyschlých nádrží (menší odhady) jsou rozptýlenější než z nevyschlých: jejich směrodatná odchylka je asi `r format_cz(sd_residui_vyschla, 1)` mm oproti `r format_cz(sd_residui_nevyschla, 1)` mm. U modelu se všemi žabkami nebyl tento rozdíl tak nápadný, protože k residuím patřily i posuny celých nádrží. Závěr to ale nemění: model, který různou variabilitu obou úprav dovolí, dává prakticky stejný rozdíl (`r format_cz(odhad_smiseny_rozptyly, 2)` mm místo `r format_cz(odhad_smiseny, 2)` mm).
 
 ```{r}
 #| label: nakreslit-qq-residui
@@ -3205,7 +3208,7 @@ pocet_velkych_residui_pozdnich <-
 
 Tvar residuí ale normálnímu rozdělení neodpovídá. `r render_glossary_term("histogram", display = "Histogram")` má dlouhý chvost vpravo a na `r render_glossary_term("qq-graf", display = "Q–Q grafu")` se body vpravo nahoře zřetelně odklánějí od přímky. Residua jsou `r render_glossary_term("sikmost", display = "pravostranně šikmá")`: koeficient šikmosti z lekce o tvaru rozdělení vychází `r format_cz(sikmost_residui_smiseny, 1)`, zatímco u souměrného rozdělení by byl blízko nuly.
 
-Dlouhý chvost tvoří několik žabek, které byly mnohem větší, než odpovídá jejich nádrži. Residuum větší než `r format_cz(prah_velke_residuum_mm, 1)` mm, tedy víc než dvojnásobek typické odchylky žabky od výchozí úrovně nádrže, má `r pocet_velkych_residui` žabek a `r pocet_velkych_residui_pozdnich` z nich vylezlo z vody později než polovina žabek ze stejné nádrže. Jsou to tedy hlavně pozdní, velké žabky. U dne metamorfózy jsme viděli proč: uvnitř nádrže jsou žabky, které zůstaly ve vodě déle, větší.
+Dlouhý chvost tvoří několik žabek, které byly mnohem větší, než odpovídá jejich nádrži. Residuum větší než `r format_cz(prah_velke_residuum_mm, 1)` mm, tedy víc než `r nasobek_sd_velke_residuum`krát větší než typická odchylka žabky od výchozí úrovně nádrže, má `r pocet_velkych_residui` žabek a `r pocet_velkych_residui_pozdnich` z nich vylezlo z vody později než polovina žabek ze stejné nádrže. Jsou to tedy hlavně pozdní, velké žabky. U dne metamorfózy jsme viděli proč: uvnitř nádrže jsou žabky, které zůstaly ve vodě déle, v průměru větší.
 
 Stojí závěr o vyschnutí na tvaru residuí jednotlivých žabek? Model z `r render_glossary_term("prumer", display = "průměrů")` nádrží se o něj neopírá: jeho pozorováními jsou průměry nádrží a průměr z mnoha žabek má tvar mnohem bližší normálnímu rozdělení než jednotlivé žabky. Tento model dal rozdíl `r format_cz(odhad_prumery, 2)` mm, prakticky stejný jako `r format_cz(odhad_smiseny, 2)` mm ze smíšeného modelu, a podobnou `r render_glossary_term("standardni-chyba", display = "standardní chybu")`. **Závěr o vyschnutí proto na šikmých residuích nestojí.**
 
@@ -3819,7 +3822,7 @@ V našem pokusu ano: žabky z vyschlých nádrží byly na konci metamorfózy v 
 
 Závěr má několik omezení:
 
-- **Nevíme, jakou cestou vyschnutí působí.** Do každé z `r pocet_nadrzi` nádrží bylo vysazeno 50 pulců, ale z vyschlých vylezlo `r pocet_zabek_vyschla` žabek a z nevyschlých `r pocet_zabek_nevyschla`. Vyschnutí tedy zřejmě zvýšilo přežití a víc pulců si mohlo víc konkurovat o potravu. Celkový rozdíl po vyschnutí tím zpochybněný není; nevíme ale, jaká jeho část vznikla vyšší hustotou pulců a jaká jinými změnami v nádrži.
+- **Nevíme, jakou cestou vyschnutí působí.** Do každé z `r pocet_nadrzi` nádrží bylo vysazeno `r pulcu_v_nadrzi` pulců, ale z vyschlých vylezlo `r pocet_zabek_vyschla` žabek a z nevyschlých `r pocet_zabek_nevyschla`. Vyschnutí tedy zřejmě zvýšilo přežití a víc pulců si mohlo víc konkurovat o potravu. Celkový rozdíl po vyschnutí tím zpochybněný není; nevíme ale, jaká jeho část vznikla vyšší hustotou pulců a jaká jinými změnami v nádrži.
 - **`r pocet_nadrzi` nádrží je málo.** Odhad je proto poměrně nepřesný.
 - **`r render_glossary_term("residuum", display = "Residua")` žabek nemají normální tvar.** Dlouhý chvost vpravo tvoří pozdní, velké žabky. Prakticky stejný rozdíl ale dal i model z průměrů nádrží, který na tvaru residuí jednotlivých žabek nestojí.
 - **Nádrže nejsou divoké tůně.** Zobecnění na skutečné tůně v krajině vyžaduje opatrnost.
@@ -3885,7 +3888,7 @@ Odpovědi z pěti rámečků „Vaše vlastní studie“ můžete sepsat do jedn
 
 # Co když nás nezajímá délka, ale přežití?
 
-V pokusu se dalo sledovat i něco jiného než délka žabek: přežití pulců. U každého z 50 pulců v nádrži bychom zapsali, zda přežil do metamorfózy: ano, nebo ne. Jeden řádek tabulky je pak pulec a odezva má binomické rozdělení, stejně jako napadení dubů v minulé lekci. Použili bychom tedy opět `r render_glossary_term("glm", display = "zobecněný lineární model")` s jiným rozdělením odezvy.
+V pokusu se dalo sledovat i něco jiného než délka žabek: přežití pulců. U každého z `r pulcu_v_nadrzi` pulců v nádrži bychom zapsali, zda přežil do metamorfózy: ano, nebo ne. Jeden řádek tabulky je pak pulec a odezva má binomické rozdělení, stejně jako napadení dubů v minulé lekci. Použili bychom tedy opět `r render_glossary_term("glm", display = "zobecněný lineární model")` s jiným rozdělením odezvy.
 
 Funkce `glmmTMB()`, kterou jsme použili, takové modely umí také. Stačí jí argumentem `family` říct, jaké rozdělení má odezva, stejně jako funkci `glm()`, a člen `(1 | nadrz)` zůstává, protože pulci z jedné nádrže nejsou nezávislí. Hierarchie dat totiž nezávisí na tom, co měříme, ale na tom, jak jsme data sebrali.
 

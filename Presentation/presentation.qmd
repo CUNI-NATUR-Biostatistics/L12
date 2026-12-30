@@ -1187,7 +1187,7 @@ ggplot2::ggplot(
 Levý graf vypadá v pořádku: dva sloupce, podobné rozptýlení. Jak jsme viděli u kosatců, graf residuí sám nepozná, že několik měření pochází ze stejné skupiny. Pravý graf má nádrže ve stejném pořadí jako graf žabek podle nádrží.
 :::
 
-## Lineární model potřebuje nezávislá pozorování
+## Který předpoklad tento model porušuje?
 
 ::: columns
 ::: {.column width="50%"}
@@ -1202,7 +1202,7 @@ Levý graf vypadá v pořádku: dva sloupce, podobné rozptýlení. Jak jsme vid
 :::
 ::: {.column width="48%"}
 ::: {.panel-question .text-size-smaller}
-Který předpoklad model, který počítá každou žabku zvlášť, porušuje?
+Model počítá každou žabku zvlášť. Který ze čtyř bodů neplatí?
 :::
 
 ::: {.fragment}

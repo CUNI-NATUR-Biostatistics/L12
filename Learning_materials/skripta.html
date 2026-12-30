@@ -2839,7 +2839,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Upraveno</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">29. prosince 2026</p>
+      <p class="date-modified">30. prosince 2026</p>
     </div>
   </div>
     
@@ -4792,7 +4792,7 @@ n_{\text{ef}} = \frac{n}{1 + (m - 1)\,\rho}
 </div>
 </div>
 </div>
-<p>V modelu se všemi žabkami tvořila residua jen dva sloupce. Ve smíšeném modelu má každá nádrž vlastní odhad, a body se proto rozprostřely po celé ose odhadnutých hodnot. Residua žabek z vyschlých nádrží (menší odhady) jsou rozptýlenější než z nevyschlých: jejich směrodatná odchylka je asi 2,1 mm oproti 1,4 mm. Závěr to ale nemění: model, který různou variabilitu obou úprav dovolí, dává prakticky stejný rozdíl (-3,75 mm místo -3,73 mm).</p>
+<p>V modelu se všemi žabkami tvořila residua jen dva sloupce. Ve smíšeném modelu má každá nádrž vlastní odhad, a body se proto rozprostřely po celé ose odhadnutých hodnot. Residua žabek z vyschlých nádrží (menší odhady) jsou rozptýlenější než z nevyschlých: jejich směrodatná odchylka je asi 2,1 mm oproti 1,4 mm. U modelu se všemi žabkami nebyl tento rozdíl tak nápadný, protože k residuím patřily i posuny celých nádrží. Závěr to ale nemění: model, který různou variabilitu obou úprav dovolí, dává prakticky stejný rozdíl (-3,75 mm místo -3,73 mm).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Q–Q graf residuí</span></span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(</span>
@@ -4836,7 +4836,7 @@ n_{\text{ef}} = \frac{n}{1 + (m - 1)\,\rho}
 </div>
 </div>
 <p>Tvar residuí ale normálnímu rozdělení neodpovídá. <a class="glossary" href>Histogram<span class="def">Graf zobrazující rozdělení hodnot numerické proměnné: hodnoty jsou rozděleny do sousedních intervalů (košů), výška sloupce udává četnost v daném koši.</span></a> má dlouhý chvost vpravo a na <a class="glossary" href>Q–Q grafu<span class="def">Graf, který porovnává seřazené hodnoty (typicky residua) s kvantily očekávanými u zvoleného rozdělení, nejčastěji normálního.</span></a> se body vpravo nahoře zřetelně odklánějí od přímky. Residua jsou <a class="glossary" href>pravostranně šikmá<span class="def">Nesouměrnost rozdělení: u pravostranně šikmého rozdělení se hodnoty táhnou dlouhým chvostem vpravo k vysokým hodnotám a průměr bývá větší než medián.</span></a>: koeficient šikmosti z lekce o tvaru rozdělení vychází 1,8, zatímco u souměrného rozdělení by byl blízko nuly.</p>
-<p>Dlouhý chvost tvoří několik žabek, které byly mnohem větší, než odpovídá jejich nádrži. Residuum větší než 3,8 mm, tedy víc než dvojnásobek typické odchylky žabky od výchozí úrovně nádrže, má 22 žabek a 21 z nich vylezlo z vody později než polovina žabek ze stejné nádrže. Jsou to tedy hlavně pozdní, velké žabky. U dne metamorfózy jsme viděli proč: uvnitř nádrže jsou žabky, které zůstaly ve vodě déle, větší.</p>
+<p>Dlouhý chvost tvoří několik žabek, které byly mnohem větší, než odpovídá jejich nádrži. Residuum větší než 3,8 mm, tedy víc než 2krát větší než typická odchylka žabky od výchozí úrovně nádrže, má 22 žabek a 21 z nich vylezlo z vody později než polovina žabek ze stejné nádrže. Jsou to tedy hlavně pozdní, velké žabky. U dne metamorfózy jsme viděli proč: uvnitř nádrže jsou žabky, které zůstaly ve vodě déle, v průměru větší.</p>
 <p>Stojí závěr o vyschnutí na tvaru residuí jednotlivých žabek? Model z <a class="glossary" href>průměrů<span class="def">Součet hodnot vydělený jejich počtem; nejběžnější míra polohy (střední hodnoty).</span></a> nádrží se o něj neopírá: jeho pozorováními jsou průměry nádrží a průměr z mnoha žabek má tvar mnohem bližší normálnímu rozdělení než jednotlivé žabky. Tento model dal rozdíl -3,76 mm, prakticky stejný jako -3,73 mm ze smíšeného modelu, a podobnou <a class="glossary" href>standardní chybu<span class="def">Míra přesnosti odhadu parametru (průměru, sklonu…); odhaduje z jediného výběru, jak moc by se odhady typicky lišily mezi opakovanými výběry stejné velikosti.</span></a>. <strong>Závěr o vyschnutí proto na šikmých residuích nestojí.</strong></p>
 <p>Odhadnuté odchylky nádrží leží přibližně na přímce. Je jich ovšem jen 16, takže jejich tvar posuzujeme jen hrubě.</p>
 <div class="callout callout-style-default callout-tip no-icon callout-titled">
