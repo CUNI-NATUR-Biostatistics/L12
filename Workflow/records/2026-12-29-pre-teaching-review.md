@@ -19,7 +19,7 @@ The main statistical findings were then recomputed independently by the authorin
 
 - **R² of the mixed model.** `predict(mod, re.form = NA)` of a `glmmTMB` model fitted with `REML = TRUE` returned the raw treatment means, not the estimates of the fixed part (glmmTMB 1.1.15.2; `lme4` and `fixef()` agree with each other). The variance of the fixed part is now computed from `fixef()`, in the hidden and in the visible code. Shares of drying, tanks and froglets: 40, 16 and 44 % (before: 37, 17 and 46 %); marginal R² 0.40 and conditional R² 0.56 (before: 0.37 and 0.54). The deck prints no R².
 - **Spread of the residuals.** The skripta said that the spread is similar for small and large estimates. The residual SD is about 2.1 mm in dried and 1.4 mm in non-dried tanks; the text now says so and reports that a model with a separate residual SD for each treatment gives practically the same difference.
-- **Drying and tadpole density.** The text called the higher density in dried tanks confounding. All tanks were stocked with 50 tadpoles and the density differed only after drying, so it is a possible pathway of the effect. The limitation now says that the total difference is not in doubt, but its share caused by density is unknown. This changes a limitation approved on 2026-12-09 and needs the author's confirmation.
+- **Drying and tadpole density.** The text called the higher density in dried tanks confounding. All tanks were stocked with 50 tadpoles and the density differed only after drying, so it is a possible pathway of the effect. The limitation now says that the total difference is not in doubt, but its share caused by density is unknown. This changes a limitation approved on 2026-12-09; Ondřej Mottl approved the new wording on 2026-12-30.
 - **Rule on the number of independent answers.** It now covers predictors that change within groups (15 beeches with two leaves each are 15 pairs). The split-tank example says that half a tank is the unit and what several froglets per half would require.
 - **Metamorphosis day.** The slope within tanks is an average; it is not clear in several tanks.
 - **Survival outlook.** One row is one tadpole, as in the deck.
@@ -34,15 +34,15 @@ The main statistical findings were then recomputed independently by the authorin
 ## Not changed
 
 - The PollsLive quiz (`pollslive/quiz.json`), so the approved activation stays valid (input checksum `87cd11ec…`).
-- Length of the skripta; both timing estimates for the complete deck exceed 90 minutes, so the lecture needs a shortened route.
-- `renv.lock` lacks `glmmTMB`, `glossary`, `showtext` and `sysfonts`.
+- Length of the skripta; both timing estimates for the complete deck exceed 90 minutes. Ondřej Mottl decided on 2026-12-30 that the deck stays complete and that slides 21, 32, 45 and 52–57 (page numbers of the PDF) are not shown in the lecture on 2027-01-04. An independent reviewer estimated about 82 minutes for this route and about 111 minutes for the complete deck; neither was timed in practice.
 
 ## Validation
 
 - Independent check of the corrections by a new read-only reviewer: one high, three medium and six low findings, all resolved. The high finding concerned the new rule on predictors that change within groups, which would have counted 30 leaves instead of 15 pairs; it now counts comparisons. The reviewer also asked that the way drying was assigned to the tanks be checked in Ward et al. (2023); this has not been done.
 - `R/render_skripta.R` with R 4.5.1: exit 0, 64 pages; the changed pages checked by eye.
 - Deck rendered with the render functions of the lesson: exit 0, 60 PDF slides, `docs/index.html` identical to `Presentation/presentation.html`; the changed slides checked by eye and the reveal states of the changed layouts checked in the live HTML, with nothing below the canvas.
-- PollsLive was not synchronised again: the quiz inputs are unchanged, and the render reused the files of the synchronised render of 2026-12-10 after their input checksum was found equal to the checksum of the current quiz and of the receipt. No live test of the poll was done.
+- PollsLive was not synchronised again: the quiz inputs are unchanged, and the render reused the files of the synchronised render of 2026-12-10 after their input checksum was found equal to the checksum of the current quiz and of the receipt. Live test on 2026-12-30, approved by Ondřej Mottl: the poll was opened, the participation, embedded and results pages each loaded three times with HTTP 200 and all three questions, and the poll was closed again (voting off, results hidden). No vote was submitted.
+- `renv.lock` updated on 2026-12-30 from the R 4.5.1 library used for the render: 39 packages added (among them `glmmTMB` 1.1.15.2, `glossary`, `showtext` and `sysfonts`), `Rcpp` raised from 1.1.1 to 1.1.2, none removed. The documents were not rendered again, because the installed packages did not change.
 - `_internal/R/check_prior_practices.R L12`: 38 applied, 4 missing (deck only, reasons in the Stage 4 record), 4 not triggered.
 
 ## Use of AI
